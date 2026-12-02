@@ -34,7 +34,8 @@ h2{font-size:15px;margin:0 0 8px}
 h3{font-size:13px;margin:10px 0 6px}
 .app{display:grid;grid-template-columns:minmax(340px,500px) minmax(0,1fr);gap:16px;max-width:1600px;margin:0 auto;padding:14px 16px 40px;align-items:start}
 @media (max-width:980px){.app{grid-template-columns:minmax(0,1fr)}}
-.stage{position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;padding-right:2px}
+.stage{position:sticky;top:calc(var(--hdr,74px) + 6px);max-height:calc(100vh - var(--hdr,74px) - 16px);overflow:auto;padding-right:2px}
+@media (max-width:980px){.top{position:static}}
 @media (max-width:980px){.stage{position:static;max-height:none;overflow:visible}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px}
 .hint,.meta{color:var(--muted);font-size:12.5px;margin:4px 0 8px}
@@ -109,6 +110,31 @@ table.tx td:first-child{text-align:left}
 .swatches{display:flex;gap:2px;margin:4px 0 0;flex-wrap:wrap}
 .swatches span{width:18px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.15)}
 [hidden]{display:none !important}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;width:100%;margin-top:2px}
+.tab{font:inherit;font-size:13.5px;padding:6px 14px;border:1px solid var(--line);border-bottom-width:3px;background:var(--field);color:var(--ink);border-radius:8px 8px 4px 4px;cursor:pointer}
+.tab:hover{border-color:var(--primary)}
+.tab[aria-selected="true"]{background:var(--info-bg);color:var(--info-ink);border-color:var(--primary);font-weight:700}
+.doc{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.doc .lead{font-size:14.5px;max-width:80ch;margin:0 0 12px}
+.docgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:900px){.docgrid{grid-template-columns:minmax(0,1fr)}}
+.docgrid .card{margin:0}
+.doc .card ul,.doc .card ol{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.doc .card li{margin-bottom:5px}
+.doc .card p{font-size:13.5px;margin:6px 0}
+.doc h2{font-size:16px}
+.doc h3{font-size:13.5px;margin:12px 0 4px}
+.doc table.tx{width:100%}
+.doc table.tx th,.doc table.tx td{text-align:left;vertical-align:top}
+.doc .wide{grid-column:1/-1}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 8px;font-size:12px;color:var(--muted);margin:0 4px 4px 0}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:0 0 6px}
+.ck input{margin-top:3px}
+.ckgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+@media (max-width:700px){.ckgrid{grid-template-columns:minmax(0,1fr)}}
+details.spoil{margin-top:8px;border:1px dashed var(--line);border-radius:8px;padding:6px 10px}
+details.spoil summary{cursor:pointer;font-weight:600;font-size:13px}
+code{font-family:Consolas,Menlo,monospace;font-size:12.5px;background:color-mix(in srgb,var(--card) 85%,var(--ink) 8%);padding:0 4px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -121,9 +147,15 @@ table.tx td:first-child{text-align:left}
 </svg>
 <header class="top">
   <div><h1>Data visualization lab</h1><p class="sub">Build honest, accessible figures from your own data: group comparisons, interactions, change over time, relationships, agreement and distributions.</p></div>
-  <div class="btns"><a class="btn" href="#principles">Principles</a><button class="btn" type="button" data-act="theme" aria-label="Switch light or dark theme">Theme</button></div>
+  <div class="btns"><button class="btn" type="button" data-act="theme" aria-label="Switch light or dark theme">Theme</button></div>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" type="button" role="tab" id="tabbtn-build" aria-controls="tab-build" aria-selected="true" data-act="tab" data-tab="build">Build a figure</button>
+    <button class="tab" type="button" role="tab" id="tabbtn-guide" aria-controls="tab-guide" aria-selected="false" tabindex="-1" data-act="tab" data-tab="guide">Good practices</button>
+    <button class="tab" type="button" role="tab" id="tabbtn-data" aria-controls="tab-data" aria-selected="false" tabindex="-1" data-act="tab" data-tab="data">Practice datasets</button>
+  </div>
 </header>
-<main class="app">
+<main id="main">
+<div class="app" id="tab-build" role="tabpanel" aria-labelledby="tabbtn-build">
   <section class="editor" aria-label="Editor">
     <details class="card tips" open><summary>How to use this tool</summary>
       <ol>
@@ -202,6 +234,8 @@ table.tx td:first-child{text-align:left}
           <option value="se">Mean ± SE</option><option value="iqr">Median and IQR</option><option value="none">No summary</option></select></label>
         <label class="fld" data-for="strip">Summary position<select data-s="sumPos"><option value="beside">Beside the points</option><option value="over">Over the points</option></select></label>
         <label class="fld" data-for="strip rain box bar inter">Individual points<select data-s="points"><option value="swarm">Beeswarm (no overlap)</option><option value="jitter">Random jitter</option><option value="none">Hidden</option></select></label>
+        <label class="fld" data-for="box">Outliers (beyond the whiskers)<select data-s="boxOut"><option value="auto">Open circles when points are hidden</option><option value="ring">Always mark them (circle)</option><option value="hide">Don't mark them</option></select></label>
+        <label class="chk" data-for="spag" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="indLines"> Individual participant lines</label>
         <label class="chk" data-for="spag" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="indPts"> Points at each visit</label>
         <label class="fld" data-for="wave">Shaded band<select data-s="wband"><option value="sd">± SD (spread of participants)</option><option value="ci">95% CI of the mean</option><option value="se">± SE</option><option value="none">No band</option></select></label>
         <label class="chk" data-for="wave" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="wInd"> Individual participant curves</label>
@@ -212,7 +246,10 @@ table.tx td:first-child{text-align:left}
         <label class="fld" data-for="heat">Cells<select data-s="hTri"><option value="lower">Lower triangle (no repeats)</option><option value="full">Full matrix</option></select></label>
         <label class="chk" data-for="heat" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="hVals"> Print r in each cell</label>
         <label class="chk" data-for="heat" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="hN"> Print n in each cell</label>
-        <label class="fld" data-for="scatter inter">Statistics text<select data-s="stats"><option value="tl">Top left</option><option value="tr">Top right</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="none">Hidden</option></select></label>
+        <label class="fld" data-for="scatter inter">Statistics text<select data-s="stats"><option value="tl">Top left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="bl">Bottom left</option><option value="bc">Bottom center</option><option value="br">Bottom right</option><option value="none">Hidden</option></select></label>
+        <div class="setgrid" data-for="scatter inter" style="gap:8px">
+          <label class="fld">Nudge stats right (mm)<input type="number" data-s="statsDx" data-num="1" min="-100" max="100" step="0.5"></label>
+          <label class="fld">Nudge stats down (mm)<input type="number" data-s="statsDy" data-num="1" min="-100" max="100" step="0.5"></label></div>
         <label class="chk" data-for="scatter" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="band"> 95% CI band</label>
         <label class="chk" data-for="scatter" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="pVal"> Show p value</label>
         <label class="fld" data-for="hist">Number of bins (0 = automatic)<input type="number" data-s="bins" data-num="1" min="0" max="100" step="1"></label>
@@ -233,6 +270,14 @@ table.tx td:first-child{text-align:left}
         <label class="fld" data-for="scatter hist dens ba qq wave">X-axis minimum (blank = auto)<input data-s="xMin" inputmode="decimal"></label>
         <label class="fld" data-for="scatter hist dens ba qq wave">X-axis maximum (blank = auto)<input data-s="xMax" inputmode="decimal"></label>
         <label class="fld" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave">Group labels<select data-s="labels"><option value="auto">Automatic (direct where possible)</option><option value="direct">Direct labels</option><option value="legend">Legend</option><option value="none">None</option></select></label>
+        <label class="fld" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave">Legend position (when a legend is used)<select data-s="legPos">
+          <optgroup label="Above the plot"><option value="top-left">Top, left</option><option value="top-center">Top, centered</option><option value="top-right">Top, right</option></optgroup>
+          <optgroup label="Below the plot"><option value="bottom-left">Bottom, left</option><option value="bottom-center">Bottom, centered</option><option value="bottom-right">Bottom, right</option></optgroup>
+          <optgroup label="Right of the plot"><option value="right-top">Right, top</option><option value="right-center">Right, centered</option></optgroup>
+          <optgroup label="Inside the plot"><option value="in-tl">Inside, top left</option><option value="in-tr">Inside, top right</option><option value="in-bl">Inside, bottom left</option><option value="in-br">Inside, bottom right</option></optgroup></select></label>
+        <div class="setgrid" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave" style="gap:8px">
+          <label class="fld">Nudge legend right (mm)<input type="number" data-s="legDx" data-num="1" min="-100" max="100" step="0.5"></label>
+          <label class="fld">Nudge legend down (mm)<input type="number" data-s="legDy" data-num="1" min="-100" max="100" step="0.5"></label></div>
         <label class="fld">Title on the figure (usually leave blank)<input data-s="title"></label>
         <label class="chk" data-for="strip rain box bar inter spag paired"><input type="checkbox" data-s="showN"> Show n under each label</label>
         <label class="chk" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave"><input type="checkbox" data-s="grid"> Light horizontal grid lines</label>
@@ -355,6 +400,110 @@ table.tx td:first-child{text-align:left}
         <li>Excel files: the first sheet is used unless you pick another. Older .xls files are not supported; save as .xlsx or CSV. Decimal commas are not read.</li>
       </ul></details>
   </section>
+</div>
+
+<section class="doc" id="tab-guide" role="tabpanel" aria-labelledby="tabbtn-guide" hidden>
+  <p class="lead">General good practices for figures that are <b>effective</b> (the reader gets the point quickly and correctly) and <b>accessible</b> (they work for readers with low vision or color-vision deficiency, in greyscale print, on a projector and with a screen reader). The Checks panel in the builder tests many of these automatically; this page covers the reasoning and the parts no tool can check.</p>
+  <div class="docgrid">
+    <div class="card"><h2>1. Start with the message</h2><ul>
+      <li>Write the takeaway as one sentence before you build the figure. If a reader can't get that sentence from the figure in a few seconds, redesign it.</li>
+      <li>Decide which comparison matters most and put those things <b>next to each other on a common axis</b>. Position along a shared scale is the most accurately judged visual cue; area, angle and color shade are judged far less accurately.</li>
+      <li>Order groups meaningfully (control first, then by dose, time or severity), not alphabetically.</li>
+      <li>One main message per figure. Secondary results go in other panels, figures or the supplement.</li></ul></div>
+    <div class="card"><h2>2. Show the data and the uncertainty</h2><ul>
+      <li>With small to moderate samples, plot <b>every participant</b>. Means alone hide outliers, skew, clusters and tiny groups.</li>
+      <li><b>Name the error bars</b> in the caption. SD describes spread among participants; SE and 95% CIs describe the precision of the mean. Prefer CIs when the figure supports an inference.</li>
+      <li>Show <b>n</b> per group or timepoint, and say how missing data and exclusions were handled.</li>
+      <li><b>Keep paired data paired</b>: connect each person's values so within-person change is visible.</li>
+      <li>Prefer estimates and CIs to significance stars. If you show p values, give exact values.</li></ul></div>
+    <div class="card wide"><h2>3. Pick a chart that fits the question and the data</h2>
+      <div class="txwrap"><table class="tx"><thead><tr><th>Question</th><th>Good choices</th><th>Avoid</th></tr></thead><tbody>
+        <tr><td>Does a continuous outcome differ between groups?</td><td>Dot plot, box + points, raincloud</td><td>Bars of means with error bars only ("dynamite plots")</td></tr>
+        <tr><td>Does the group difference depend on a second factor?</td><td>Interaction plot, panels by the second factor</td><td>Grouped bars without the raw data</td></tr>
+        <tr><td>How did people change over time?</td><td>Paired plot, spaghetti plot with group means</td><td>Separate bars per timepoint (hides who changed)</td></tr>
+        <tr><td>How does a curve (joint angle, force) differ?</td><td>Mean curves with labeled SD or CI bands, individual curves</td><td>Single peak values only, when the timing matters</td></tr>
+        <tr><td>Are two variables related?</td><td>Scatter plot with fitted line and CI band</td><td>A correlation coefficient with no plot</td></tr>
+        <tr><td>Do two methods agree?</td><td>Bland–Altman plot</td><td>Correlation or R² as evidence of agreement</td></tr>
+        <tr><td>What is the shape of a variable?</td><td>Histogram, density, Q–Q plot</td><td>Mean ± SD for skewed or bounded data</td></tr>
+        <tr><td>Parts of a whole (counts, percentages)</td><td>Bars from zero, stacked bars with few parts</td><td>Pie charts with many slices, 3D charts</td></tr>
+        <tr><td>How do categories change over time (e.g. return-to-sport status)?</td><td>Sankey / alluvial plot (companion tool)</td><td>One pie chart per timepoint</td></tr>
+      </tbody></table></div></div>
+    <div class="card"><h2>4. Axes and scales</h2><ul>
+      <li><b>Bars start at zero</b>, because their length encodes the amount. Dot, line and box plots may start elsewhere when the range is honest and labeled.</li>
+      <li>Use the <b>same axis range</b> in panels that readers will compare.</li>
+      <li>Label every axis with the measure and its <b>units</b>: "Peak torque (N·m/kg)", not "pk_trq".</li>
+      <li>Use a log scale for ratios or values spanning orders of magnitude, and say so on the axis.</li>
+      <li>Avoid dual y-axes, unmarked axis breaks and 3D. All three distort comparisons.</li>
+      <li>Four to six round-number ticks are usually enough.</li>
+      <li>Never let axis limits silently cut off data points.</li></ul></div>
+    <div class="card"><h2>5. Text, labels, legends and statistics</h2><ul>
+      <li><b>Label lines and groups directly</b> where you can. If you need a legend, put it close to the data, list items in the same order as the data (top line first), and keep it from covering points or lines.</li>
+      <li>Use readers' words, not variable names, and define abbreviations in the caption.</li>
+      <li>Keep text horizontal where possible; only the y-axis title should be rotated.</li>
+      <li>At final print size, keep text at <b>7 pt or larger</b> (check the journal's rule), and use the same font and size in every panel.</li>
+      <li>Journal figures usually have no title inside the figure; the caption does that job. On slides and posters, a headline that states the finding works well.</li>
+      <li><b>Statistics on the figure</b>: keep them short (estimate, CI, p), put them where they don't cover data, and make sure they match the text and tables exactly.</li></ul></div>
+    <div class="card"><h2>6. Color</h2><ul>
+      <li>Use color for a reason: to separate groups or to highlight. Grey works well for context.</li>
+      <li>About <b>1 in 12 men and 1 in 200 women</b> have a color-vision deficiency, mostly red–green. Choose colorblind-safe palettes (Okabe–Ito, Paul Tol, viridis) and test fun palettes before using them.</li>
+      <li><b>Never rely on color alone.</b> Add shapes, line types, direct labels or position.</li>
+      <li>Match the palette to the data: <b>categorical</b> for unordered groups, <b>sequential</b> for ordered levels such as dose, <b>diverging</b> for values around a meaningful midpoint such as correlations from −1 to +1.</li>
+      <li>Give each group the <b>same color in every figure</b> of a paper or talk.</li>
+      <li>Check the figure in greyscale; many readers print on black-and-white office printers.</li>
+      <li>Contrast against the background: at least <b>3:1</b> for lines, points and bars, and <b>4.5:1</b> for normal-size text (WCAG 2 guidance).</li></ul></div>
+    <div class="card"><h2>7. Accessibility beyond color</h2><ul>
+      <li><b>Alt text</b>: say the chart type, what is plotted and the main message in 1–3 sentences. Don't start with "Image of". For complex figures, add a longer description or a data table.</li>
+      <li>Write a <b>caption that stands alone</b>: what is plotted, n, what points and error bars mean, and how missing data were handled.</li>
+      <li>Export <b>vector</b> files (SVG, PDF) when you can, so text stays sharp at any zoom.</li>
+      <li>Make marks big enough: points around 1.5 mm or larger, lines at least 0.5 pt, with space between labels.</li>
+      <li><b>Slides</b>: high contrast, large text (roughly 24 pt or more), one idea per slide, and describe the figure aloud ("on the left, the ACLR group…") for people who can't see it well.</li>
+      <li><b>Posters</b>: text should be readable from about 2 m away. Test by printing at reduced size and reading it at arm's length.</li>
+      <li>Avoid flashing or fast animation. If you animate a figure, also provide a static version.</li>
+      <li>Share the underlying data or summary tables in a supplement when possible.</li></ul></div>
+    <div class="card"><h2>8. Remove clutter</h2><ul>
+      <li>Cut what carries no information: chart borders, heavy grid lines, background shading, shadows, 3D and decorative icons.</li>
+      <li>Use light grid lines only when readers need to read values.</li>
+      <li>Choose an aspect ratio that makes slopes readable, neither flattened nor exaggerated.</li>
+      <li>A few large, clear panels beat many tiny ones.</li></ul></div>
+    <div class="card"><h2>9. Panels and multi-panel figures</h2><ul>
+      <li>Use <b>small multiples</b> with shared axes for the same measure across groups, limbs or sites instead of crowding one chart.</li>
+      <li>Align the axes across panels and put panel letters (A, B, C) in the same place and size.</li>
+      <li>Keep group order and colors the same in every panel.</li>
+      <li>When all panels share a legend, show it once, not in every panel.</li></ul></div>
+    <div class="card"><h2>10. Integrity and reproducibility</h2><ul>
+      <li>Never crop data with axis limits, and say if outliers were removed and why.</li>
+      <li>Say when values were averaged (for example trials within a participant), smoothed or transformed.</li>
+      <li>Plot the same data the analysis used. Make figures with a script or a saved settings file so you can re-make them when the data change.</li>
+      <li>A figure is not a test. Bands that separate or lines that look different still need the planned analysis.</li></ul></div>
+    <div class="card wide"><h2>Before you submit: a quick checklist</h2>
+      <p class="hint" style="margin-top:0">Tick as you go. Ticks are not saved when you close the page. <span id="ckCount" aria-live="polite">0 of 14 checked</span></p>
+      <div class="ckgrid">
+        <label class="ck"><input type="checkbox"> The main message is clear within a few seconds.</label>
+        <label class="ck"><input type="checkbox"> Individual data are shown, or there is a reason they can't be.</label>
+        <label class="ck"><input type="checkbox"> The caption says what the error bars or bands show.</label>
+        <label class="ck"><input type="checkbox"> n is shown per group or timepoint; missing data are explained.</label>
+        <label class="ck"><input type="checkbox"> Every axis has a label with units; no data are cut off.</label>
+        <label class="ck"><input type="checkbox"> Bars (if any) start at zero.</label>
+        <label class="ck"><input type="checkbox"> Text is at least 7 pt at final size, same font in every panel.</label>
+        <label class="ck"><input type="checkbox"> It reads well in greyscale and in a color-vision simulation.</label>
+        <label class="ck"><input type="checkbox"> Color is never the only cue.</label>
+        <label class="ck"><input type="checkbox"> The legend (if any) is near the data and covers nothing.</label>
+        <label class="ck"><input type="checkbox"> Statistics on the figure match the text and tables.</label>
+        <label class="ck"><input type="checkbox"> Groups have the same colors and order as in your other figures.</label>
+        <label class="ck"><input type="checkbox"> Alt text and a stand-alone caption are written.</label>
+        <label class="ck"><input type="checkbox"> Exported as SVG/PDF, or PNG at 300 dpi or more (600+ for line art), at the journal's width.</label>
+      </div></div>
+  </div>
+</section>
+
+<section class="doc" id="tab-data" role="tabpanel" aria-labelledby="tabbtn-data" hidden>
+  <p class="lead">Every dataset here is <b>simulated</b>: made up by a seeded random-number script, with every ID starting with <code>SIM-</code>. None are real participants or real findings. The groups are often silly, but the numbers sit in realistic ranges. Each card lists the variables, suggests things to try, and (behind a spoiler) says exactly what was built into the data, so you can check whether the figure shows it.</p>
+  <p class="hint">"Open in the builder" loads the dataset and switches to the Build tab. The fun datasets are also in the <code>practice-data</code> folder as CSV files, for practicing uploads.</p>
+  <h2 style="margin:16px 0 8px">Built-in samples</h2>
+  <div class="docgrid" id="dsSamples"></div>
+  <h2 style="margin:20px 0 8px">Fun practice datasets</h2>
+  <div class="docgrid" id="dsFun"></div>
+</section>
 </main>
 
 <script>
@@ -418,10 +567,11 @@ var TYPES = {
 };
 var DEF_S = {
   widthMm: 90, heightMm: 75, font: 'arial', fontPt: 8, smallPt: 7, lineW: 0.6, ptSize: 1.5, ptAlpha: 0.7, palette: 'okabe', shapes: false,
-  summary: 'sd', sumPos: 'beside', points: 'swarm', indPts: false, indAlpha: 0.35, pairColor: 'group',
+  summary: 'sd', sumPos: 'beside', points: 'swarm', boxOut: 'auto', indLines: true, indPts: false, indAlpha: 0.35, pairColor: 'group',
   fit: 'overall', corr: 'pearson', stats: 'tl', band: true, pVal: true, bins: 0, histY: 'count', bwAdj: 1,
   yMin: '', yMax: '', xMin: '', xMax: '', labels: 'auto', title: '', showN: true, grid: false, note: false,
   wband: 'sd', wInd: true, hTri: 'lower', hVals: true, hN: false,
+  legPos: 'top-left', legDx: 0, legDy: 0, statsDx: 0, statsDy: 0,
   facetCols: 0, facetShared: true, sim: 'none', zoom: 'fit', name: 'figure', dpi: 600
 };
 function freshState() {
@@ -805,23 +955,38 @@ function geom(sp) {
   var top = 1.2;
   if (S.title && !OV.panel) { g.titleY = top + (fpt + 1) * PT * 0.85; top = g.titleY + fm * 0.7; }
   if (OV.strip) { g.stripY = top + fm * 0.85; top = g.stripY + fm * 0.45; }
-  g.leg = [];
+  // Legend: position (top/bottom rows aligned left, center or right; a column on the right; or inside a plot corner).
+  g.leg = []; g.legBox = null;
+  var LP = legPos(S.legPos), legItems = null, legRows = [], legW = 0, legH = 0;
   if (sp.legend && sp.legend.length && !OV.noLegend) {
-    var x = 0, row = 0;
-    sp.legend.forEach(function (it) { var w = 4.2 + tw(it.label, fpt) + 3.5; if (x > 0 && x + w > W - 3) { row++; x = 0; } g.leg.push({ it: it, x: 1.5 + x, row: row }); x += w; });
-    g.legTop = top; top += (row + 1) * lh + 1;
+    legItems = sp.legend.map(function (it) { var w = 4.2 + tw(it.label, fpt); legW = Math.max(legW, w); return { it: it, w: w }; });
+    if (LP.side === 'top' || LP.side === 'bottom') {
+      var row = [], rw = 0;
+      legItems.forEach(function (o) {
+        var gap = row.length ? 3.5 : 0;
+        if (row.length && rw + gap + o.w > W - 3) { legRows.push({ items: row, w: rw }); row = []; rw = 0; gap = 0; }
+        o.dx = rw + gap; rw += gap + o.w; row.push(o);
+      });
+      legRows.push({ items: row, w: rw });
+      legH = legRows.length * lh;
+      if (LP.side === 'top') { g.legTop = top; top += legH + 1; }
+    } else legH = legItems.length * lh;
   }
   g.showYL = !!sp.yLabel && !OV.noYLab;
   var tickW = 0; sp.y.ticks.forEach(function (t) { tickW = Math.max(tickW, tw(fmt(t, sp.y.dec), fpt)); });
   var L = 1.2 + (g.showYL ? fm * 1.1 + 1.5 : 0) + tickW + 1 + 1.5;
   var R = 2.5;
-  if (sp.direct && sp.direct.length) { var dw = 0; sp.direct.forEach(function (d) { dw = Math.max(dw, tw(d, fpt, true)); }); R = Math.max(R, dw + 3.5); }
+  var dirR = 0;
+  if (sp.direct && sp.direct.length) { var dw = 0; sp.direct.forEach(function (d) { dw = Math.max(dw, tw(d, fpt, true)); }); dirR = dw + 3.5; R = Math.max(R, dirR); }
   if (sp.x) R = Math.max(R, tw(fmt(sp.x.ticks[sp.x.ticks.length - 1], sp.x.dec), fpt) / 2 + 1);
+  var legOffR = 0;
+  if (legItems && LP.side === 'right') { legOffR = dirR ? dirR : 2.5; R = Math.max(R, legOffR + legW + 1.2); }
   var pw = W - L - R; if (pw < 15) return { err: 'The figure is too narrow for these labels. Increase the width or reduce the text size.' };
   var xLines = 1;
   if (sp.cats) { g.band = pw / sp.cats.length; g.catLines = sp.cats.map(function (c) { return wrap(c.label, g.band * 0.94, fpt); }); xLines = Math.max.apply(null, g.catLines.map(function (l) { return l.length; })); }
   g.x0 = L; g.x1 = L + pw; g.y0 = top + fm * 0.6;
   var B = 1.5 + 1 + fm * 0.8 + (xLines - 1) * lh + (sp.nLine ? slh : 0) + (sp.xLabel ? lh + 0.6 : 0) + (sp.note ? slh + 0.6 : 0) + fm * 0.3 + 1;
+  if (legItems && LP.side === 'bottom') { B += legH + 1; g.legTop = H - 0.8 - legH; }
   g.y1 = H - B;
   if (g.y1 - g.y0 < 15) return { err: 'The figure is too short for these labels. Increase the height or reduce the text size.' };
   g.xTickY = g.y1 + 1.5 + 1 + fm * 0.8;
@@ -831,7 +996,31 @@ function geom(sp) {
   var y = sp.y; g.sy = function (v) { return g.y1 - (v - y.lo) / (y.hi - y.lo) * (g.y1 - g.y0); };
   if (sp.x) { var xa = sp.x; g.sx = function (v) { return g.x0 + (v - xa.lo) / (xa.hi - xa.lo) * pw; }; }
   if (sp.cats) g.cx = function (i) { return g.x0 + g.band * (i + 0.5); };
+  if (legItems) {
+    var ldx = clamp(S.legDx || 0, -100, 100), ldy = clamp(S.legDy || 0, -100, 100);
+    if (LP.side === 'top' || LP.side === 'bottom') {
+      legRows.forEach(function (r, ri) {
+        var rx = LP.al === 'left' ? g.x0 : LP.al === 'right' ? g.x1 - r.w : (g.x0 + g.x1) / 2 - r.w / 2;
+        rx = Math.max(1.2, Math.min(W - 1.2 - r.w, rx));
+        r.items.forEach(function (o) { g.leg.push({ it: o.it, x: rx + o.dx + ldx, cy: g.legTop + ri * lh + lh / 2 + ldy }); });
+      });
+    } else {
+      var lx, ly;
+      if (LP.side === 'right') { lx = g.x1 + legOffR; ly = LP.al === 'top' ? g.y0 : (g.y0 + g.y1) / 2 - legH / 2; }
+      else { // inside a corner of the plot area, on a white box so data underneath don't clash with the text
+        lx = LP.al.charAt(1) === 'l' ? g.x0 + 2 : g.x1 - 2 - legW; ly = LP.al.charAt(0) === 't' ? g.y0 + 1 : g.y1 - 1 - legH;
+        g.legBox = { x: lx - 1 + ldx, y: ly - 0.6 + ldy, w: legW + 2, h: legH + 1.2 };
+      }
+      legItems.forEach(function (o, i) { g.leg.push({ it: o.it, x: lx + ldx, cy: ly + i * lh + lh / 2 + ldy }); });
+    }
+  }
   return g;
+}
+// Legend position codes: top-left/center/right, bottom-left/center/right, right-top/center, in-tl/tr/bl/br (inside the plot).
+function legPos(v) {
+  var m = /^(top|bottom|right|in)-(left|center|right|top|tl|tr|bl|br)$/.exec(v || '');
+  if (!m) return { side: 'top', al: 'left' };
+  return { side: m[1] === 'in' ? 'inside' : m[1], al: m[2] };
 }
 function gridSvg(g) {
   if (!st.S.grid) return '';
@@ -856,8 +1045,9 @@ function axesSvg(g) {
   if (sp.note) o.push(T(g.x0, g.noteY, sp.note, g.spt, { fill: '#333333' }));
   if (S.title && !OV.panel) o.push(T(1.2, g.titleY, S.title, g.fpt + 1, { bold: true }));
   if (OV.strip) o.push(T((g.x0 + g.x1) / 2, g.stripY, OV.strip, g.fpt, { anchor: 'middle', bold: true }));
+  if (g.legBox) o.push(RECT(g.legBox.x, g.legBox.y, g.legBox.w, g.legBox.h, '#ffffff', 0.85, '#BDBDBD', 0.2));
   g.leg.forEach(function (L) {
-    var cy = g.legTop + L.row * g.lh + g.lh / 2, x = L.x, it = L.it;
+    var cy = L.cy, x = L.x, it = L.it;
     if (it.kind === 'line') o.push(LN(x, cy, x + 3.2, cy, it.color, S.lineW * PT * 2, it.dash ? ' stroke-dasharray="' + it.dash + '"' : ''));
     else if (it.kind === 'area') o.push(RECT(x, cy - 1.1, 3.2, 2.2, it.color, 0.55, it.color, 0.15));
     else o.push(MARK(it.shape || 'circle', x + 1.6, cy, 1.0, it.color, 0.85));
@@ -875,9 +1065,12 @@ function directSvg(g, items, xAt) {
 }
 function statsSvg(g, lines, pos) {
   if (!lines.length || pos === 'none') return '';
-  var right = pos === 'tr' || pos === 'br', bottom = pos === 'br' || pos === 'bl';
-  var x = right ? g.x1 - 1.5 : g.x0 + 2, y0 = bottom ? g.y1 - 1.5 - (lines.length - 1) * g.slh : g.y0 + g.sm * 0.9;
-  return lines.map(function (l, i) { return T(x, y0 + i * g.slh, l.s, g.spt, { anchor: right ? 'end' : null, fill: l.c || '#000000' }); }).join('');
+  var h = pos.charAt(1), bottom = pos.charAt(0) === 'b', S = st.S;   // pos: tl, tc, tr, bl, bc, br
+  var dx = clamp(S.statsDx || 0, -100, 100), dy = clamp(S.statsDy || 0, -100, 100);
+  var x = (h === 'r' ? g.x1 - 1.5 : h === 'c' ? (g.x0 + g.x1) / 2 : g.x0 + 2) + dx;
+  var y0 = (bottom ? g.y1 - 1.5 - (lines.length - 1) * g.slh : g.y0 + g.sm * 0.9) + dy;
+  var anchor = h === 'r' ? 'end' : h === 'c' ? 'middle' : null;
+  return lines.map(function (l, i) { return T(x, y0 + i * g.slh, l.s, g.spt, { anchor: anchor, fill: l.c || '#000000' }); }).join('');
 }
 // Returns the chart body as a <g> (no root <svg>), so it can be placed inside panels.
 function assemble(g, body, R) {
@@ -1051,8 +1244,8 @@ function draw(M) {
 function noteFor(kind) {
   var t = st.type;
   if (t === 'rain') return 'Points: participants. Box: median and IQR. Cloud: density.';
-  if (t === 'box') return 'Points: participants. Box: median and IQR; whiskers: 1.5 × IQR.';
-  if (t === 'spag') return 'Thin lines: participants. Thick lines: group ' + (SUMTXT[kind] || 'means') + '.';
+  if (t === 'box') { var om = boxOutMode(), pOn = st.S.points !== 'none'; return (pOn ? 'Points: participants. ' : '') + 'Box: median and IQR; whiskers: 1.5 × IQR.' + (om === 'ring' && pOn ? ' Circled: beyond the whiskers.' : om === 'ring' || om === 'auto' ? ' Open circles: beyond the whiskers.' : ''); }
+  if (t === 'spag') return (st.S.indLines !== false ? 'Thin lines: participants. Thick lines: group ' : (st.S.indPts ? 'Small points: participants. ' : '') + 'Lines: group ') + (SUMTXT[kind] || 'means') + '.';
   if (t === 'paired') return 'Lines: participants. Symbols beside them: ' + (SUMTXT[kind] || 'means') + '.';
   if (t === 'inter') return 'Symbols: ' + (SUMTXT[kind] || 'means') + '. Lines link the same subgroup.';
   if (t === 'scatter') return 'Points: participants. Line: least-squares fit' + (st.S.band && st.S.fit !== 'mod' ? ' with 95% CI.' : '.');
@@ -1074,7 +1267,9 @@ function drawGroup(M) {
     if (sub) g.cells.forEach(function (c, j) { units.push({ i: i, j: j, nb: sub.length, vals: c.vals, s: c.s, color: c.sub.color, si: j }); });
     else units.push({ i: i, j: 0, nb: 1, vals: g.vals, s: g.s, color: g.color, si: g.idx });
   });
+  var outMode = boxOutMode(), rawShown = !(t === 'box' && S.points === 'none' && outMode === 'hide');
   var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+  if (!rawShown) { lo = Infinity; hi = -Infinity; units.forEach(function (u) { if (u.s.n) { lo = Math.min(lo, u.s.wlo); hi = Math.max(hi, u.s.whi); } }); if (!isFinite(lo)) { lo = Math.min.apply(null, all); hi = Math.max.apply(null, all); } }
   units.forEach(function (u) { var e = errOf(u.s, sk); if (e) { lo = Math.min(lo, e.lo); hi = Math.max(hi, e.hi); } });
   var pad = (hi - lo || Math.abs(hi) || 1) * 0.05;
   if (t === 'bar') { lo = lo >= 0 ? 0 : lo - pad; hi = hi <= 0 ? 0 : hi + pad; } else { lo -= pad; hi += pad; }
@@ -1087,13 +1282,15 @@ function drawGroup(M) {
   var o = [], r = S.ptSize / 2, hidden = 0, squeezed = false, lw = S.lineW * PT;
   units.forEach(function (u, k) {
     var sw = g.band / u.nb, cx = g.cx(u.i) - g.band / 2 + sw * (u.j + 0.5), bw = u.nb > 1 ? sw * 1.15 : g.band, col = u.color, s = u.s;
-    u.vals.forEach(function (v) { if (v < y.lo || v > y.hi) hidden++; });
+    if (rawShown) u.vals.forEach(function (v) { if (v < y.lo || v > y.hi) hidden++; });
     if (!s.n) return;
     var ys = u.vals.map(g.sy);
+    var lastP = null;
     var pts = function (center, half) {
       if (S.points === 'none') return;
       var lay = S.points === 'jitter' ? jitter(ys.length, half, k) : swarm(ys, r, half); if (lay.squeezed) squeezed = true;
       ys.forEach(function (yy, q) { o.push(MARK(shapeFor(u.si), center + lay.off[q], yy, r, col, S.ptAlpha)); });
+      lastP = { center: center, off: lay.off, ys: ys };
     };
     var cap = Math.min(bw * 0.07, 1.4);
     if (t === 'strip') {
@@ -1110,8 +1307,9 @@ function drawGroup(M) {
       pts(cx, bw * 0.24);
       var e2 = errOf(s, sk); if (e2) ERR(o, cx, g.sy(e2.lo), g.sy(e2.hi), cap * 1.4, '#000000', lw * 1.4);
     } else if (t === 'box') {
-      boxSvg(o, cx, bw * 0.24, s, col, g, S.points === 'none', false);
+      boxSvg(o, cx, bw * 0.24, s, col, g, outMode === 'auto' || outMode === 'ring' ? outMode : false, false);
       pts(cx, bw * 0.2);
+      if (outMode === 'ring' && S.points !== 'none') boxRing(o, s, u.vals, lastP);
     } else if (t === 'rain') {
       cloudSvg(o, cx + bw * 0.02, bw * 0.4, u.vals, col, g);
       boxSvg(o, cx - bw * 0.05, bw * 0.035, s, col, g, false, true);
@@ -1128,7 +1326,17 @@ function boxSvg(o, cx, half, s, col, g, showOut, narrow) {
   if (!narrow) { o.push(LN(cx - half * 0.4, g.sy(s.whi), cx + half * 0.4, g.sy(s.whi), ink, lw)); o.push(LN(cx - half * 0.4, g.sy(s.wlo), cx + half * 0.4, g.sy(s.wlo), ink, lw)); }
   o.push(RECT(cx - half, yq3, 2 * half, yq1 - yq3, narrow ? '#ffffff' : col, narrow ? 1 : 0.25, ink, lw));
   o.push(LN(cx - half, ym, cx + half, ym, ink, lw * 2));
-  if (showOut) s.sorted.forEach(function (v) { if (v < s.wlo || v > s.whi) o.push('<circle cx="' + f3(cx) + '" cy="' + f3(g.sy(v)) + '" r="' + f3(st.S.ptSize / 2) + '" fill="none" stroke="' + col + '" stroke-width="' + f3(lw) + '"/>'); });
+  // showOut true/'auto': open circles at the box center (points hidden). 'ring' with points shown is drawn by boxRing.
+  if (showOut && !(showOut === 'ring' && st.S.points !== 'none')) s.sorted.forEach(function (v) { if (v < s.wlo || v > s.whi) o.push('<circle cx="' + f3(cx) + '" cy="' + f3(g.sy(v)) + '" r="' + f3(st.S.ptSize / 2) + '" fill="none" stroke="' + col + '" stroke-width="' + f3(lw) + '"/>'); });
+}
+// 'auto' = open circles only when points are hidden; 'ring' = always; 'hide' = never. Returns the mode in effect.
+function boxOutMode() { var S = st.S, m = S.boxOut || 'auto'; if (m === 'ring') return 'ring'; if (m === 'hide') return 'hide'; return S.points === 'none' ? 'auto' : 'none'; }
+function boxCountOut(s) { var n = 0; (s.sorted || []).forEach(function (v) { if (v < s.wlo || v > s.whi) n++; }); return n; }
+// Circle the plotted points that fall beyond the whiskers (P = the layout pts() just drew).
+function boxRing(o, s, vals, P) {
+  if (!P) return;
+  var lw = st.S.lineW * PT, rr = st.S.ptSize / 2 * 1.9;
+  vals.forEach(function (v, q) { if (v < s.wlo || v > s.whi) o.push('<circle cx="' + f3(P.center + P.off[q]) + '" cy="' + f3(P.ys[q]) + '" r="' + f3(rr) + '" fill="none" stroke="#000000" stroke-width="' + f3(lw) + '"/>'); });
 }
 function cloudSvg(o, x0, maxW, vals, col, g) {
   if (vals.length < 3) return;
@@ -1174,8 +1382,10 @@ function drawInter(M) {
 function drawLong(M) {
   var S = st.S, t = st.type, TT = M.times, G = M.groups, sk = S.summary;
   if (!M.subjects.length) return { err: t === 'paired' ? 'No participants have values at both chosen timepoints.' : 'No numeric values at the chosen timepoints.' };
-  var lo = Math.min.apply(null, M.allv), hi = Math.max.apply(null, M.allv);
-  G.forEach(function (g) { TT.forEach(function (tm) { var e = errOf(M.stat[g.key][tm.key], sk); if (e) { lo = Math.min(lo, e.lo); hi = Math.max(hi, e.hi); } }); });
+  var showInd = t !== 'spag' || S.indLines !== false, rawIn = showInd || S.indPts;
+  var lo = rawIn ? Math.min.apply(null, M.allv) : Infinity, hi = rawIn ? Math.max.apply(null, M.allv) : -Infinity;
+  G.forEach(function (g) { TT.forEach(function (tm) { var s0 = M.stat[g.key][tm.key], e = errOf(s0, sk); if (!e && s0 && s0.n) e = { lo: s0.mean, hi: s0.mean }; if (e) { lo = Math.min(lo, e.lo); hi = Math.max(hi, e.hi); } }); });
+  if (!isFinite(lo) || !isFinite(hi)) { lo = Math.min.apply(null, M.allv); hi = Math.max.apply(null, M.allv); }
   var pad = (hi - lo || Math.abs(hi) || 1) * 0.05; lo -= pad; hi += pad;
   var y = axisSpec(lo, hi, S.yMin, S.yMax, 5, 'y');
   var dirMode = t === 'paired' && S.pairColor === 'direction';
@@ -1189,12 +1399,12 @@ function drawLong(M) {
   var sp = { y: y, cats: TT.map(function (tm) { return { label: tm.label }; }), nLine: S.showN, nTexts: M.nTime.map(function (n) { return 'n = ' + n; }), yLabel: yLab(), xLabel: xLab(), legend: legend, direct: direct, note: S.note ? noteFor(sk) : '' };
   var g = geom(sp); if (g.err) return g;
   var o = [], lw = S.lineW * PT, r = S.ptSize / 2, hidden = 0, single = G.length === 1;
-  M.allv.forEach(function (v) { if (v < y.lo || v > y.hi) hidden++; });
-  M.subjects.forEach(function (s) {
+  if (rawIn) M.allv.forEach(function (v) { if (v < y.lo || v > y.hi) hidden++; });
+  if (rawIn) M.subjects.forEach(function (s) {
     var col = single ? '#7A7A7A' : s.g.color;
     if (t === 'paired') { if (S.pairColor === 'grey') col = '#7A7A7A'; else if (dirMode) { var d = s.v[TT[1].key] - s.v[TT[0].key]; col = d > 0 ? '#0072B2' : d < 0 ? '#D55E00' : '#7A7A7A'; } }
     var pts = []; TT.forEach(function (tm, ti) { var v = s.v[tm.key]; if (isFinite(v)) pts.push([g.cx(ti), g.sy(v)]); });
-    if (pts.length > 1) o.push(PATH(poly(pts), null, null, col, lw * 0.8, ' stroke-opacity="' + f3(clamp(S.indAlpha, 0.05, 1)) + '" stroke-linejoin="round"'));
+    if (showInd && pts.length > 1) o.push(PATH(poly(pts), null, null, col, lw * 0.8, ' stroke-opacity="' + f3(clamp(S.indAlpha, 0.05, 1)) + '" stroke-linejoin="round"'));
     if (t === 'paired' || S.indPts) pts.forEach(function (p) { o.push(MARK(shapeFor(s.g.idx), p[0], p[1], r * 0.8, col, Math.min(1, S.ptAlpha))); });
   });
   var directItems = [], nG = G.length, dmax = Math.min(g.band * 0.08, 2.2);
@@ -1587,6 +1797,8 @@ function renderComposite() {
 /* ================= checks ================= */
 var FIX = {
   showPts: ['Show the points', function () { st.S.points = 'swarm'; }],
+  boxOutShow: ['Mark the outliers', function () { st.S.boxOut = 'auto'; }],
+  indLines: ['Show individual lines', function () { st.S.indLines = true; }],
   strip: ['Switch to a dot plot', function () { st.type = 'strip'; }],
   inter: ['Show it as an interaction plot', function () { st.type = 'inter'; }],
   okabe: ['Use the Okabe–Ito palette', function () { st.S.palette = 'okabe'; recolor(); }],
@@ -1597,6 +1809,7 @@ var FIX = {
   font7: ['Set text to at least 7 pt', function () { st.S.fontPt = Math.max(7, st.S.fontPt); st.S.smallPt = Math.max(7, st.S.smallPt); }],
   direct: ['Use direct labels', function () { st.S.labels = 'auto'; if (st.type === 'scatter' && st.S.fit === 'overall') st.S.fit = 'group'; }],
   noLegend: ['Remove the legend', function () { st.S.labels = 'auto'; }],
+  legTop: ['Move the legend above the plot', function () { st.S.legPos = 'top-left'; st.S.legDx = 0; st.S.legDy = 0; }],
   ci: ['Show 95% CI instead', function () { st.S.summary = 'ci'; }],
   sd: ['Show SD instead', function () { st.S.summary = 'sd'; }],
   share: ['Use the same axes in every panel', function () { st.S.facetShared = true; }],
@@ -1638,7 +1851,9 @@ function runChecks(M, R) {
   if (t === 'rain' && S.points === 'none') add('warn', 'The "rain" (raw points) is hidden. Show the points so readers see n and outliers.', 'showPts');
   if (t === 'strip' && S.points === 'none') add('warn', 'Points are hidden, so this is just a mean and error bar. Show the individual data.', 'showPts');
   if (t === 'inter' && S.points === 'none') add('info', 'Only means are shown. Turning on the individual points shows how much the groups overlap.', 'showPts');
-  if (t === 'spag' && S.indAlpha < 0.12) add('info', 'Individual lines are almost invisible. Make sure readers can still see each participant.');
+  if (t === 'box' && S.boxOut === 'hide' && S.points === 'none' && M && M.groups) { var nOut = 0; M.groups.forEach(function (g) { if (g.cells) g.cells.forEach(function (c) { if (c.s && c.s.n) nOut += boxCountOut(c.s); }); else if (g.s && g.s.n) nOut += boxCountOut(g.s); }); if (nOut) add('warn', nOut + ' value' + (nOut > 1 ? 's lie' : ' lies') + ' beyond the whiskers and ' + (nOut > 1 ? 'are' : 'is') + ' not shown anywhere, so readers cannot see ' + (nOut > 1 ? 'them' : 'it') + '. Mark the outliers or show the points. If outliers were removed from the analysis, say so and why.', 'boxOutShow'); }
+  if (t === 'spag' && S.indLines === false) add(S.indPts ? 'info' : 'warn', S.indPts ? 'Individual lines are hidden, so readers see each visit\'s values but not who changed how. Turn the lines back on for the final figure if individual change matters.' : 'Individual lines are hidden, so this shows only group means. Readers cannot see how much individuals varied or whether everyone changed the same way. Show the individual lines (or at least the points) in the final figure.', 'indLines');
+  if (t === 'spag' && S.indLines !== false && S.indAlpha < 0.12) add('info', 'Individual lines are almost invisible. Make sure readers can still see each participant.');
   // sample size
   if (fam === 'group') {
     var units = M.sub ? [].concat.apply([], M.groups.map(function (g) { return g.cells.map(function (c) { return { label: g.label + ' / ' + c.sub.label, s: c.s }; }); })) : M.groups.map(function (g) { return { label: g.label, s: g.s }; });
@@ -1699,6 +1914,11 @@ function runChecks(M, R) {
   else add('ok', 'Text is at least 7 pt at the final size (' + f3(R.W) + ' × ' + f3(R.H) + ' mm).');
   if (S.lineW < 0.5) add('info', 'Lines thinner than 0.5 pt may disappear in print.');
   if (!OV.panel && R.W > 183) add('info', 'Wider than a two-column journal figure (about 170–183 mm), so it will be shrunk and the text will end up smaller than set.', 'w85');
+  // legend and statistics placement
+  if (R.labelMode === 'legend' && /^in-/.test(S.legPos)) {
+    if ((t === 'scatter' || t === 'inter') && S.stats !== 'none' && S.legPos.slice(3) === S.stats && !S.statsDx && !S.statsDy && !S.legDx && !S.legDy) add('warn', 'The legend and the statistics text are in the same corner, so they overlap. Move one of them (legend: step 6; statistics: step 5).', 'legTop');
+    else add('info', 'A legend inside the plot can cover data. Check that no points or lines are hidden behind it, or put it outside the plot.', 'legTop');
+  }
   // labels
   var yl = yLab(), xl = xLab();
   if (t !== 'hist' && t !== 'dens' && t !== 'ba' && !hasUnits(yl)) add('info', 'Add units to the y-axis label, e.g. "Peak torque (N·m/kg)".', 'editY');
@@ -1850,7 +2070,7 @@ function drafts(M, R) {
   var cent = function (s) { return sk === 'box' || sk === 'iqr' ? fmt(s.median, d) : fmt(s.mean, d); };
   var cname = sk === 'box' || sk === 'iqr' ? 'Medians' : 'Means';
   if (M.fam === 'group') {
-    var what = t === 'strip' ? (sk === 'none' ? '' : (S.sumPos === 'beside' ? ' Black symbols and bars beside the points show ' : ' Horizontal lines and bars show ') + et + '.') : t === 'bar' ? ' Bars show the mean' + (et ? '; error bars show ' + et : '') + '.' : t === 'box' ? ' Boxes show the median and interquartile range (IQR); whiskers extend to the most extreme values within 1.5 × IQR.' : ' Clouds show the distribution (kernel density), boxes show the median and IQR, and whiskers extend to 1.5 × IQR.';
+    var what = t === 'strip' ? (sk === 'none' ? '' : (S.sumPos === 'beside' ? ' Black symbols and bars beside the points show ' : ' Horizontal lines and bars show ') + et + '.') : t === 'bar' ? ' Bars show the mean' + (et ? '; error bars show ' + et : '') + '.' : t === 'box' ? ' Boxes show the median and interquartile range (IQR); whiskers extend to the most extreme values within 1.5 × IQR.' + (function () { var om = boxOutMode(), pOn = S.points !== 'none'; return om === 'ring' && pOn ? ' Circled points lie beyond the whiskers.' : om === 'ring' || om === 'auto' ? ' Open circles show values beyond the whiskers.' : !pOn ? ' Values beyond the whiskers are not shown.' : ''; })() : ' Clouds show the distribution (kernel density), boxes show the median and IQR, and whiskers extend to 1.5 × IQR.';
     if (M.sub) {
       var f2 = pretty(st.g2).toLowerCase(), f1 = xLab().toLowerCase() || 'group', cells = [];
       G.forEach(function (g) { g.cells.forEach(function (c) { if (c.s.n) cells.push(g.label + ' ' + c.sub.label + ' ' + cent(c.s)); }); });
@@ -1871,8 +2091,8 @@ function drafts(M, R) {
   } else if (M.fam === 'long') {
     var tl = andList(M.times.map(function (x) { return x.label; }));
     if (t === 'spag') {
-      alt = 'Line plot of ' + yl + ' at ' + M.times.length + ' timepoints (' + tl + ') for ' + M.subjects.length + ' participants' + (G.length > 1 ? ' in ' + G.length + ' groups (' + G.map(gl).join(', ') + ')' : '') + '. Thin lines show each participant; thick lines show group ' + (sk === 'iqr' ? 'medians' : 'means') + '. ' + G.map(function (g) { var a = M.stat[g.key][M.times[0].key], b = M.stat[g.key][M.times[M.times.length - 1].key]; return (G.length > 1 ? g.label + ': ' : 'Mean ') + fmt(a.mean, d) + ' to ' + fmt(b.mean, d); }).join('; ') + '. [Main message: how the groups changed over time and how much individuals varied.]';
-      cap = 'Figure 1. ' + yl + ' across ' + tl + '. Thin lines show individual participants; thick lines and symbols show group ' + (et || 'means') + (sk !== 'none' ? ' (error bars)' : '') + '. n at each timepoint: ' + M.times.map(function (x, i) { return x.label + ' ' + M.nTime[i]; }).join(', ') + '.' + (M.unequal ? ' Participants with missing timepoints are included at the timepoints they completed.' : '') + sample;
+      alt = 'Line plot of ' + yl + ' at ' + M.times.length + ' timepoints (' + tl + ') for ' + M.subjects.length + ' participants' + (G.length > 1 ? ' in ' + G.length + ' groups (' + G.map(gl).join(', ') + ')' : '') + '. ' + (S.indLines !== false ? 'Thin lines show each participant; thick lines show group ' : (S.indPts ? 'Small points show each participant\'s values; lines show group ' : 'Lines show group ')) + (sk === 'iqr' ? 'medians' : 'means') + '. ' + G.map(function (g) { var a = M.stat[g.key][M.times[0].key], b = M.stat[g.key][M.times[M.times.length - 1].key]; return (G.length > 1 ? g.label + ': ' : 'Mean ') + fmt(a.mean, d) + ' to ' + fmt(b.mean, d); }).join('; ') + '. [Main message: how the groups changed over time and how much individuals varied.]';
+      cap = 'Figure 1. ' + yl + ' across ' + tl + '. ' + (S.indLines !== false ? 'Thin lines show individual participants; thick lines and symbols show group ' : (S.indPts ? 'Small points show individual participants; lines and large symbols show group ' : 'Lines and symbols show group ')) + (et || 'means') + (sk !== 'none' ? ' (error bars)' : '') + '. n at each timepoint: ' + M.times.map(function (x, i) { return x.label + ' ' + M.nTime[i]; }).join(', ') + '.' + (M.unequal ? ' Participants with missing timepoints are included at the timepoints they completed.' : '') + sample;
     } else {
       alt = 'Paired plot of ' + yl + ' at ' + tl + ' for ' + M.subjects.length + ' participants. Each line connects one participant\'s two values; ' + M.inc + ' increased and ' + M.decr + ' decreased. ' + G.map(function (g) { var a = M.stat[g.key][M.times[0].key], b = M.stat[g.key][M.times[1].key]; return (G.length > 1 ? g.label + ' mean ' : 'Mean ') + fmt(a.mean, d) + ' to ' + fmt(b.mean, d); }).join('; ') + '. [Main message: typical size of the change and how consistent it was across people.]';
       cap = 'Figure 1. ' + yl + ' at ' + tl + '. Lines connect each participant\'s values' + (S.pairColor === 'direction' ? ' (blue: increased; orange: decreased)' : '') + '; symbols beside them show ' + (et || 'means') + '. ' + (G.length > 1 ? G.map(gl).join(', ') : 'n = ' + M.subjects.length) + ' with complete pairs' + (M.incomplete ? ' (' + M.incomplete + ' with a missing timepoint not shown)' : '') + '.' + sample;
@@ -2256,8 +2476,10 @@ document.addEventListener('click', function (e) {
   var a = b.getAttribute('data-act'), i = +b.getAttribute('data-i');
   var mv = function (arr, from, to) { if (to < 0 || to >= arr.length) return false; var x = arr.splice(from, 1)[0]; arr.splice(to, 0, x); return true; };
   switch (a) {
-    case 'sample': loadSample(b.getAttribute('data-k')); break;
+    case 'sample': loadSample(b.getAttribute('data-k')); if (b.closest('#tab-data')) showTab('build'); break;
     case 'fun': loadFun($('funSel').value); break;
+    case 'funGo': $('funSel').value = b.getAttribute('data-k'); loadFun(b.getAttribute('data-k')); showTab('build'); break;
+    case 'tab': showTab(b.getAttribute('data-tab'), true); break;
     case 'hvAll': st.hv = numCols().filter(function (c) { var ci = colInfo(c); return !/(^|_|\s)id$|^id/i.test(c); }).slice(0, 15); renderVars(); refresh(); focusSel('[data-act="hvAll"]'); break;
     case 'hvNone': st.hv = []; renderVars(); refresh(); focusSel('[data-act="hvNone"]'); break;
     case 'lvUp': case 'lvDown': { var lc = b.getAttribute('data-lvc'), to = i + (a === 'lvUp' ? -1 : 1); mv(st.lv[lc] || [], i, to); renderLevels(); renderFacet(); refresh(); focusSel('[data-act="' + a + '"][data-lvc="' + CSS.escape(lc) + '"][data-i="' + to + '"]'); break; }
@@ -2546,6 +2768,109 @@ function exCsv() {
   var lines = []; lastSummary.forEach(function (s, i) { if (i) lines.push(''); if (s.title) lines.push(csvCell(s.title)); s.rows.forEach(function (r) { lines.push(r.map(csvCell).join(',')); }); });
   saveFile(baseName() + '-summary.csv', String.fromCharCode(0xFEFF) + lines.join('\r\n'), 'text/csv');
 }
+
+/* ================= practice dataset guide (descriptions match makeSample() and practice-data/make_fun_data.js) ================= */
+var DSGUIDE = [
+  { kind: 'sample', k: 'groups', title: 'Sample 1: knee extensor strength by group', pills: ['Group comparison', '49 participants', 'Wide (one row each)'],
+    what: 'A cross-sectional study comparing uninjured controls (n = 22), people after ACL reconstruction (n = 20) and people after revision ACL reconstruction (n = 7). The small revision group is deliberate.',
+    vars: [['ID', 'Participant ID (SIM-001…)'], ['Group', 'Uninjured control, ACLR, ACLR revision'], ['Sex', 'F or M'], ['Age_yr', 'Age in years (18–30)'], ['Quad_strength_Nm_kg', 'Quadriceps strength, N·m/kg (2 missing as NA)'], ['CMJ_height_cm', 'Countermovement jump height, cm']],
+    tries: ['Start with the dot plot, then switch to a bar chart. What disappears?', 'Read the Checks about the revision group (n = 7). Which summaries are shaky with n = 7?', 'Add Sex as a second factor, then as panels (step 7). Which layout makes the comparison you care about easiest?', 'Scatter jump height against strength, one line per group.'],
+    built: ['Mean strength falls from control (about 2.65 N·m/kg) to ACLR (about 2.2) to revision (about 1.9), with SDs around 0.45.', 'Men are a little stronger than women within every group.', 'Jump height rises with strength within each group, and is higher in men.', 'Two strength values are missing (NA).'] },
+  { kind: 'sample', k: 'long', title: 'Sample 2: VO₂peak across a 12-week program', pills: ['Repeated measures', '27 participants', 'Wide (one column per visit)'],
+    what: 'A training group (n = 14) and a control group (n = 13) had VO₂peak measured before, at week 6 and at week 12.',
+    vars: [['ID', 'Participant ID'], ['Group', 'Training or Control'], ['Sex', 'F or M'], ['VO2peak_Pre, VO2peak_Wk6, VO2peak_Wk12', 'VO₂peak, mL/kg/min, one column per visit (3 values missing)']],
+    tries: ['Spaghetti plot: do all training participants improve by the same amount?', 'Switch the error bars between SD and 95% CI. Which answers "how variable are people?" and which answers "how sure are we of the mean?"', 'Paired plot of Pre vs Wk12 only. What do you lose compared with three timepoints?', 'Read the unequal-n check: why does n differ by visit?'],
+    built: ['Training improves VO₂peak by about 3 mL/kg/min at week 6 and about 5.6 at week 12 on average; controls change by less than 1.', 'Each training participant has their own responsiveness (0.4 to 1.6 times the average gain), so some respond a lot and some barely.', 'One week-6 value is blank and two week-12 values are NA.'] },
+  { kind: 'sample', k: 'corr', title: 'Sample 3: thigh lean mass and peak torque', pills: ['Correlation and regression', '48 participants', 'Moderator'],
+    what: 'Thigh lean mass and peak knee extension torque in 24 women and 24 men aged 19 to 45.',
+    vars: [['ID', 'Participant ID'], ['Sex', 'Female or Male'], ['Age_yr', 'Age in years (19–45)'], ['Thigh_lean_mass_kg', 'Thigh lean mass, kg'], ['Peak_torque_Nm', 'Peak knee extension torque, N·m (1 missing)']],
+    tries: ['One line for everyone, then one line per sex. Does the slope look different, or just the position?', 'Choose "Simple slopes by a continuous moderator" with Age. How does the torque–mass slope change with age?', 'Compare r with and without the sex split.'],
+    built: ['Men have more lean mass (about 9.6 vs 7.4 kg), so part of the overall correlation comes from the sex difference.', 'Torque rises with lean mass, but the slope gets smaller with age: about 22 N·m per kg at age 30, falling by about 0.6 N·m per kg per year of age.', 'One torque value is blank.'] },
+  { kind: 'sample', k: 'agree', title: 'Sample 4: jump height, force plate vs phone app', pills: ['Agreement', '40 participants', 'Bland–Altman'],
+    what: 'Countermovement jump height measured at the same time by a force plate (the reference) and a phone app.',
+    vars: [['ID', 'Participant ID'], ['Sex', 'F or M'], ['Jump_forceplate_cm', 'Force plate jump height, cm'], ['Jump_app_cm', 'Phone app jump height, cm']],
+    tries: ['Make a scatter plot first: the correlation is very high. Does that mean the app agrees with the force plate?', 'Now the Bland–Altman plot: read the bias and the limits of agreement. Would you accept them for tracking a 2 cm change?', 'Look at the proportional-bias check.'],
+    built: ['The app reads about 2 cm high on average.', 'The app over-reads more for higher jumps (it reads 4% high plus 0.8 cm), so there is proportional bias.', 'The app adds about 1.6 cm of random error; the force plate adds about 0.6 cm.'] },
+  { kind: 'sample', k: 'wave', title: 'Sample 5: knee flexion across stance', pills: ['Waveforms', '28 participants × 3 trials', 'Wide (101 columns)'],
+    what: 'Knee flexion angle at every 1% of the stance phase of walking (KneeFlex_000 to KneeFlex_100), three trials per participant, in uninjured controls (n = 14) and people after ACLR (n = 14).',
+    vars: [['ID', 'Participant ID (repeats across trials)'], ['Group', 'Uninjured control or ACLR'], ['Trial', '1, 2 or 3'], ['KneeFlex_000 … KneeFlex_100', 'Knee flexion angle, degrees, at 0–100% of stance (one trial blank)']],
+    tries: ['Waveform plot with SD bands, then 95% CI bands. Why do the CI bands look so much tighter?', 'Turn individual curves on and off.', 'Notice that n is 28 participants, not 84 trials. Why does that matter?', 'Read the check about pointwise bands versus a statistical test of the whole curve (SPM).'],
+    built: ['Both groups follow a typical stance curve: a knee flexion peak in early stance (around 16%), then a rise into late stance.', 'The ACLR group\'s early-stance flexion peak is about 40% smaller than the controls\', a "stiff knee" pattern.', 'Each participant has their own offset and timing, and trials vary a little within a person.', 'SIM-020\'s third trial is blank.'] },
+  { kind: 'fun', k: 'beverage', title: 'Morning beverage and grip strength', file: '01_morning_beverage_grip_strength.csv', pills: ['Group comparison', '60 participants', 'Outlier hunt'],
+    what: 'Sixty people were randomly given a triple espresso, green tea, decaf (the placebo) or pickle juice (15 each), then tested for grip strength and reaction time and asked how jittery they felt.',
+    vars: [['ID', 'Participant ID'], ['Beverage', 'Triple espresso, Green tea, Decaf (placebo), Pickle juice'], ['Sex', 'F or M'], ['Dominant_hand', 'Right or Left'], ['Grip_strength_kg', 'Grip strength, kg'], ['Reaction_time_ms', 'Reaction time, ms'], ['Jitteriness_0to10', 'Self-rated jitteriness, 0–10']],
+    tries: ['Find the data-entry error in grip strength. Then switch to a bar chart and watch what it does to that group\'s mean and SD.', 'Remove "-999" from the missing-value codes in step 1. What happens?', 'Add Sex as a second factor. Is the beverage effect big compared with the sex difference?', 'Reaction time by beverage, then reaction time against jitteriness with one line per beverage.'],
+    built: ['Grip strength is about 30 kg in women and 46 kg in men. The beverages add almost nothing (espresso about +2 kg), so sex dominates.', 'Espresso speeds reaction time by about 22 ms and green tea by about 8 ms; pickle juice does nothing useful.', 'Jitteriness averages about 7.5 after espresso, 3.5 after tea, 2.5 after pickle juice and 1.5 after decaf. Among espresso drinkers, the more jittery are slightly faster.', 'SIM-023\'s grip is 412 (41.2 typed without the decimal point); SIM-041\'s grip is coded -999; SIM-008\'s reaction time is NA.'] },
+  { kind: 'fun', k: 'playlist', title: 'Rehab playlist and IKDC after ACLR', file: '02_rehab_playlist_IKDC_long_format.csv', pills: ['Repeated measures', '48 patients', 'Long format', 'Dropouts'],
+    what: 'Forty-eight patients did ACL reconstruction rehab to yacht rock, death metal, lo-fi beats or silence (12 each). IKDC and KOOS quality of life were collected at 3, 6, 9 and 12 months. One row per patient per visit.',
+    vars: [['ID', 'Patient ID (repeats across visits)'], ['Rehab_playlist', 'Yacht rock, Death metal, Lo-fi beats, Silence'], ['Sex', 'F or M'], ['Months_post_op', '3, 6, 9 or 12'], ['IKDC_score', 'IKDC subjective knee score, 0–100'], ['KOOS_QOL', 'KOOS quality of life, 0–100 (a few blank)']],
+    tries: ['Set up the long layout (ID, time, value) in step 3.', 'Which playlist "wins" at 3 months? At 12 months?', 'Read the unequal-n check: who is missing, and when?', 'Histogram of IKDC with one panel per visit (step 7, panels by Months_post_op): what happens near 100 by 12 months?', 'Scatter KOOS against IKDC. Why is it a problem that each patient contributes up to four points?'],
+    built: ['Average IKDC rises from about 55 at 3 months to 70, 79 and 85 at 12 months. Each patient has their own level and rate of recovery.', 'Death metal adds about 4 points at 3 months and 2 at 6 months, then nothing; silence is about 2 points lower early. By 9 months everyone converges.', 'About 1 in 5 patients drop out after their second or third visit (no rows after that).', 'Scores are capped at 100, which creates a ceiling effect late in recovery. KOOS QOL runs about 18 points below IKDC.'] },
+  { kind: 'fun', k: 'pets', title: 'Pets, daily steps and VO₂max', file: '03_pets_steps_VO2max.csv', pills: ['Correlation', '80 adults', 'Moderator', 'Confounding'],
+    what: 'Eighty adults who own a dog, cat, goldfish or pet rock (20 each) reported daily steps and had VO₂max and resting heart rate measured.',
+    vars: [['ID', 'Participant ID'], ['Pet', 'Dog, Cat, Goldfish, Pet rock'], ['Sex', 'Female or Male'], ['Age_yr', 'Age in years (20–65)'], ['Daily_steps_thousands', 'Daily steps, thousands'], ['VO2max_mL_kg_min', 'VO₂max, mL/kg/min (1 missing)'], ['Resting_HR_bpm', 'Resting heart rate, bpm']],
+    tries: ['Dot plot of VO₂max by pet: dog owners look fittest. Is it the dog?', 'Scatter VO₂max against steps, one line per pet. Do the lines differ in slope or just sit in different places along the x axis?', 'Simple slopes with Age as the moderator: for whom do steps matter most?', 'Correlation heatmap of all the numeric variables.'],
+    built: ['Dog owners walk the most (about 10,500 steps a day), then cats and goldfish (about 7,000), then pet rocks (about 5,200).', 'The pet has no effect of its own on VO₂max. Any pet difference comes only through steps, which makes it a confounding and mediation example.', 'Steps matter more with age: near zero in the youngest adults, about 0.7 mL/kg/min per 1,000 steps at 40, about 2 at 65.', 'VO₂max is about 6 mL/kg/min higher in men and falls with age; resting heart rate falls as VO₂max rises. SIM-050\'s VO₂max is NA.'] },
+  { kind: 'fun', k: 'pose', title: 'Superhero pose and jump height', file: '04_superhero_pose_jump_pre_post.csv', pills: ['Paired pre/post', '36 athletes', 'Wide format'],
+    what: 'Thirty-six athletes did a countermovement jump, then held a superhero pose, slouched or scrolled their phone for 2 minutes (12 each), then jumped again. They rated their confidence before and after.',
+    vars: [['ID', 'Athlete ID'], ['Pose', 'Superhero pose, Slouching, Scrolling phone'], ['Sex', 'F or M'], ['CMJ_pre_cm, CMJ_post_cm', 'Jump height before and after, cm (1 post value blank)'], ['Confidence_pre_0to10, Confidence_post_0to10', 'Self-rated confidence before and after, 0–10']],
+    tries: ['Paired plot of jump height, then color lines by direction of change.', 'Switch the timepoint columns to the two confidence ratings. What changed, and what didn\'t?', 'Write a one-sentence caption that an overexcited press release could not misquote.'],
+    built: ['Jump height does not really change in any group (all changes within ±0.2 cm, with about 1.4 cm of trial-to-trial noise). Men jump about 9 cm higher than women.', 'Confidence goes up about 1.8 points after the superhero pose and drops a little after slouching (−0.7) and phone scrolling (−0.4).', 'SIM-030\'s post jump is blank, so that pair is incomplete.'] },
+  { kind: 'fun', k: 'dash', title: '40-yard dash: gates vs stopwatch vs coach eyeball', file: '05_40yd_dash_gates_vs_stopwatch_vs_eyeball.csv', pills: ['Agreement', '44 players', 'Bland–Altman'],
+    what: 'Forty-four players (wide receivers, linebackers, offensive linemen and kickers, 11 each) were timed by electronic gates, a hand-held stopwatch and the coach\'s eyeball estimate.',
+    vars: [['ID', 'Player ID'], ['Position', 'Wide receiver, Linebacker, Offensive line, Kicker'], ['Dash_timing_gates_s', 'Electronic timing gates, s (the reference)'], ['Dash_stopwatch_s', 'Hand stopwatch, s'], ['Dash_coach_eyeball_s', 'Coach\'s estimate, s']],
+    tries: ['Bland–Altman: stopwatch vs gates. Is the bias consistent? Could you correct for it?', 'Bland–Altman: eyeball vs gates. Look at the limits and the proportional-bias check.', 'Scatter each method against the gates. Both correlate well. Which one actually agrees?'],
+    built: ['Average gate times are about 4.55 s (receivers), 4.75 s (linebackers), 5.0 s (kickers) and 5.25 s (linemen).', 'The stopwatch reads about 0.16 s fast with little scatter (about 0.07 s): a constant bias you could correct.', 'The eyeball pulls everyone toward the middle (about 4.9 s): fast players get slower estimates and slow players faster ones. That is proportional bias, with wide limits (about 0.17 s of random error).'] },
+  { kind: 'fun', k: 'late', title: 'Minutes late to the 8 a.m. lab', file: '06_minutes_late_to_8am_lab.csv', pills: ['Distributions', '90 students', 'Skew and zeros'],
+    what: 'Ninety graduate students (30 per program year) reported last night\'s sleep, cups of coffee, snooze presses and distance to the lab; minutes late was recorded.',
+    vars: [['ID', 'Student ID'], ['Year_in_program', 'Year 1, Year 2, Year 3+'], ['Hours_sleep', 'Sleep the night before, h'], ['Coffee_cups', 'Cups of coffee, 0–6'], ['Snooze_presses', 'Snooze presses (a count)'], ['Distance_to_lab_km', 'Distance to the lab, km'], ['Minutes_late', 'Minutes late (one coded as the word "missing")']],
+    tries: ['Histogram of minutes late; change the number of bins.', 'Q–Q plot of minutes late. What does the curve at the top mean?', 'Compare the mean and median in the summary table. Which better describes a typical student?', 'Correlation heatmap; then switch from Pearson to Spearman. Which pairs change most, and why?'],
+    built: ['About 1 in 5 students are on time by luck regardless of anything else, so there are many zeros.', 'Lateness rises with snooze presses and, a little, with distance; it is capped at 60 minutes.', 'Less sleep means more snooze presses. Year 3+ students sleep about 30 minutes less and drink almost one cup more coffee.', 'Distance is right-skewed (most live close, a few far). SIM-013 is 94 minutes late (slept through the fire alarm); SIM-077 is coded "missing".'] },
+  { kind: 'fun', k: 'meal', title: 'Pre-game meal × game time and sprint speed', file: '07_pregame_meal_by_game_time_sprint.csv', pills: ['Two factors', '72 players', 'Crossing interaction'],
+    what: 'Seventy-two players ate pancakes, pizza or a kale smoothie before a morning or an evening game (12 per combination), then ran a 20 m sprint and rated how happy their stomach was.',
+    vars: [['ID', 'Player ID'], ['Pregame_meal', 'Pancakes, Pizza, Kale smoothie'], ['Game_time', 'Morning or Evening'], ['Sex', 'F or M'], ['Sprint_20m_s', '20 m sprint time, s (lower is faster)'], ['Stomach_happiness_0to10', 'Stomach happiness, 0–10']],
+    tries: ['Interaction plot: read the F test and the plain-language note in Checks.', 'Dot plot of sprint time by meal, ignoring game time. What would you wrongly conclude?', 'Remember that a lower time is faster. How would you make that obvious in the caption or axis label?', 'Stomach happiness by meal: a main effect with no interaction, for contrast.'],
+    built: ['Pancakes make players about 0.13 s faster in the morning but 0.08 s slower in the evening; pizza is the reverse (0.12 s slower in the morning, 0.11 s faster in the evening). The kale smoothie does nothing either way.', 'So the lines cross, and averaged over game time the meals look almost the same.', 'Women\'s times are about 0.2 s slower than men\'s; random variation is about 0.1 s.', 'Stomach happiness averages about 8 for pancakes, 7 for pizza and 4 for the kale smoothie.'] },
+  { kind: 'fun', k: 'landing', title: 'Landing force in sneakers, socks or a dinosaur costume', file: '08_landing_force_dinosaur_costume_waveforms_long.csv', pills: ['Waveforms', '30 athletes', 'Long format'],
+    what: 'Thirty athletes did a drop landing in sneakers, socks or an inflatable dinosaur costume (10 each). Vertical ground reaction force, in body weights, was recorded at every 2% of the landing phase. One row per athlete per time point.',
+    vars: [['ID', 'Athlete ID (repeats across time points)'], ['Landing_gear', 'Sneakers, Socks, Inflatable dinosaur costume'], ['Percent_of_landing', 'Time, 0–100% of the landing, every 2%'], ['vGRF_body_weights', 'Vertical ground reaction force, body weights']],
+    tries: ['Set up the long layout (ID, time, value) for a waveform plot.', 'Find the impact peak in each condition: which is highest, and which comes earliest?', 'What happens around 60% in the costume condition?', 'Switch between SD and 95% CI bands, then try panels by landing gear.'],
+    built: ['Socks give the highest and earliest impact peak (about 4.0 body weights at about 10% of the landing).', 'Sneakers peak at about 3.1 body weights at about 13%.', 'The costume softens and delays the peak (about 2.3 body weights at about 19%), then the tail hits the floor at about 60% (a bump of about 0.35 body weights).', 'All conditions settle toward 1 body weight (standing still). Each athlete\'s peak height and timing vary a little.'] }
+];
+function dsCard(d) {
+  var btn = d.kind === 'sample' ? '<button class="btn small primary" type="button" data-act="sample" data-k="' + d.k + '">Open in the builder</button>'
+    : '<button class="btn small primary" type="button" data-act="funGo" data-k="' + d.k + '">Open in the builder</button>';
+  return '<article class="card"><h2>' + esc(d.title) + '</h2><div>' + d.pills.map(function (p) { return '<span class="pill">' + esc(p) + '</span>'; }).join('') + '</div>' +
+    '<p>' + esc(d.what) + '</p><h3>Variables</h3><div class="txwrap"><table class="tx"><tbody>' + d.vars.map(function (v) { return '<tr><td><code>' + esc(v[0]) + '</code></td><td>' + esc(v[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+    '<h3>Things to try</h3><ul>' + d.tries.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+    '<details class="spoil"><summary>Spoiler: what was built into the data</summary><ul>' + d.built.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>' +
+    '<div class="add-row" style="margin-top:10px">' + btn + (d.file ? '<span class="meta" style="margin:0">File: <code>practice-data/' + esc(d.file) + '</code></span>' : '<span class="meta" style="margin:0">Built into the tool (no file)</span>') + '</div></article>';
+}
+$('dsSamples').innerHTML = DSGUIDE.filter(function (d) { return d.kind === 'sample'; }).map(dsCard).join('');
+$('dsFun').innerHTML = DSGUIDE.filter(function (d) { return d.kind === 'fun'; }).map(dsCard).join('');
+
+/* ================= tabs ================= */
+var TABS = ['build', 'guide', 'data'];
+function showTab(k, focus) {
+  if (TABS.indexOf(k) < 0) k = 'build';
+  TABS.forEach(function (t) {
+    var b = $('tabbtn-' + t), p = $('tab-' + t), on = t === k;
+    b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; p.hidden = !on;
+  });
+  if (focus) $('tabbtn-' + k).focus();
+  window.scrollTo(0, 0);
+}
+document.querySelector('[role=tablist]').addEventListener('keydown', function (e) {
+  var i = TABS.indexOf((document.activeElement.id || '').replace('tabbtn-', '')); if (i < 0) return;
+  var j = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -1;
+  if (j < 0) return; e.preventDefault(); showTab(TABS[j], true);
+});
+function setHdr() { document.documentElement.style.setProperty('--hdr', document.querySelector('header.top').offsetHeight + 'px'); }
+window.addEventListener('resize', setHdr); setHdr();
+document.querySelectorAll('#tab-guide input[type=checkbox]').forEach(function (c) { c.addEventListener('change', function () {
+  var all = document.querySelectorAll('#tab-guide input[type=checkbox]'), n = 0; all.forEach(function (x) { if (x.checked) n++; });
+  $('ckCount').textContent = n + ' of ' + all.length + ' checked';
+}); });
 
 /* ================= init ================= */
 $('palSel').innerHTML = Object.keys(PCATS).map(function (c) { return '<optgroup label="' + esc(PCATS[c]) + '">' + Object.keys(PALETTES).filter(function (k) { return PALETTES[k].cat === c; }).map(function (k) { return '<option value="' + k + '">' + esc(PALETTES[k].label) + '</option>'; }).join('') + '</optgroup>'; }).join('');
