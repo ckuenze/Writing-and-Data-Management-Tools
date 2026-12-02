@@ -1,0 +1,73 @@
+ID,Pregame_meal,Game_time,Sex,Sprint_20m_s,Stomach_happiness_0to10
+SIM-001,Pancakes,Morning,F,3.32,8
+SIM-002,Pancakes,Morning,F,2.91,7
+SIM-003,Pancakes,Morning,M,2.94,10
+SIM-004,Pancakes,Morning,F,3.34,7
+SIM-005,Pancakes,Morning,M,2.95,9
+SIM-006,Pancakes,Morning,M,2.91,10
+SIM-007,Pancakes,Morning,M,3.03,9
+SIM-008,Pancakes,Morning,M,2.84,8
+SIM-009,Pancakes,Morning,F,3.06,7
+SIM-010,Pancakes,Morning,F,3.20,6
+SIM-011,Pancakes,Morning,M,3.07,8
+SIM-012,Pancakes,Morning,M,2.99,6
+SIM-013,Pancakes,Evening,F,3.45,9
+SIM-014,Pancakes,Evening,F,3.43,9
+SIM-015,Pancakes,Evening,M,3.18,8
+SIM-016,Pancakes,Evening,F,3.35,8
+SIM-017,Pancakes,Evening,M,2.93,9
+SIM-018,Pancakes,Evening,M,2.90,8
+SIM-019,Pancakes,Evening,F,3.44,9
+SIM-020,Pancakes,Evening,M,3.11,8
+SIM-021,Pancakes,Evening,F,3.38,8
+SIM-022,Pancakes,Evening,F,3.58,7
+SIM-023,Pancakes,Evening,M,3.23,8
+SIM-024,Pancakes,Evening,F,3.33,8
+SIM-025,Pizza,Morning,M,3.30,7
+SIM-026,Pizza,Morning,F,3.32,7
+SIM-027,Pizza,Morning,F,3.52,6
+SIM-028,Pizza,Morning,M,3.33,9
+SIM-029,Pizza,Morning,F,3.46,8
+SIM-030,Pizza,Morning,F,3.30,6
+SIM-031,Pizza,Morning,M,3.25,6
+SIM-032,Pizza,Morning,M,3.39,5
+SIM-033,Pizza,Morning,M,3.05,8
+SIM-034,Pizza,Morning,F,3.45,9
+SIM-035,Pizza,Morning,F,3.37,7
+SIM-036,Pizza,Morning,M,3.11,5
+SIM-037,Pizza,Evening,F,3.24,5
+SIM-038,Pizza,Evening,M,3.04,5
+SIM-039,Pizza,Evening,M,3.10,5
+SIM-040,Pizza,Evening,F,3.34,8
+SIM-041,Pizza,Evening,F,3.32,6
+SIM-042,Pizza,Evening,F,3.23,6
+SIM-043,Pizza,Evening,M,3.06,9
+SIM-044,Pizza,Evening,M,3.13,6
+SIM-045,Pizza,Evening,M,2.87,7
+SIM-046,Pizza,Evening,M,2.97,7
+SIM-047,Pizza,Evening,F,3.31,9
+SIM-048,Pizza,Evening,F,3.02,8
+SIM-049,Kale smoothie,Morning,F,3.27,7
+SIM-050,Kale smoothie,Morning,M,2.88,3
+SIM-051,Kale smoothie,Morning,M,3.14,3
+SIM-052,Kale smoothie,Morning,F,3.39,3
+SIM-053,Kale smoothie,Morning,M,3.22,5
+SIM-054,Kale smoothie,Morning,F,3.41,1
+SIM-055,Kale smoothie,Morning,F,3.36,3
+SIM-056,Kale smoothie,Morning,M,3.06,8
+SIM-057,Kale smoothie,Morning,F,3.33,4
+SIM-058,Kale smoothie,Morning,F,3.21,4
+SIM-059,Kale smoothie,Morning,F,3.32,3
+SIM-060,Kale smoothie,Morning,F,3.49,3
+SIM-061,Kale smoothie,Evening,M,3.22,3
+SIM-062,Kale smoothie,Evening,M,3.17,2
+SIM-063,Kale smoothie,Evening,F,3.40,3
+SIM-064,Kale smoothie,Evening,F,3.30,5
+SIM-065,Kale smoothie,Evening,F,3.38,5
+SIM-066,Kale smoothie,Evening,M,3.16,2
+SIM-067,Kale smoothie,Evening,M,3.03,6
+SIM-068,Kale smoothie,Evening,F,3.33,3
+SIM-069,Kale smoothie,Evening,F,3.20,3
+SIM-070,Kale smoothie,Evening,F,3.32,3
+SIM-071,Kale smoothie,Evening,F,3.12,1
+SIM-072,Kale smoothie,Evening,M,3.08,4
