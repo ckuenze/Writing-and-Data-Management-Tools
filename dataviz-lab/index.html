@@ -233,7 +233,14 @@ code{font-family:Consolas,Menlo,monospace;font-size:12.5px;background:color-mix(
           <option value="sd">Mean ± SD (spread of participants)</option><option value="ci">Mean and 95% CI (precision, inference)</option>
           <option value="se">Mean ± SE</option><option value="iqr">Median and IQR</option><option value="none">No summary</option></select></label>
         <label class="fld" data-for="strip">Summary position<select data-s="sumPos"><option value="beside">Beside the points</option><option value="over">Over the points</option></select></label>
+        <label class="fld" data-for="strip bar inter spag paired wave">Lowest possible value of the measure (blank = none)<input data-s="possLo" inputmode="decimal" placeholder="e.g. 0"></label>
+        <label class="fld" data-for="strip bar inter spag paired wave">Highest possible value of the measure (blank = none)<input data-s="possHi" inputmode="decimal" placeholder="e.g. 100"></label>
+        <p class="meta" style="grid-column:1/-1;margin:0" data-for="strip bar inter spag paired wave">Error bars and bands stop at these limits (for example 0–100 for IKDC or KOOS). Only the drawing is clipped; summary statistics are not.</p>
+        <label class="fld" data-for="spag paired inter">Line connecting the means<select data-s="meanDash"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></label>
+        <label class="fld" data-for="spag paired inter">Mean line opacity (0–1)<input type="number" data-s="meanAlpha" data-num="1" min="0.05" max="1" step="0.05"></label>
         <label class="fld" data-for="strip rain box bar inter">Individual points<select data-s="points"><option value="swarm">Beeswarm (no overlap)</option><option value="jitter">Random jitter</option><option value="none">Hidden</option></select></label>
+        <label class="fld" data-for="strip rain box bar inter">Point spread width (× default)<input type="number" data-s="jitW" data-num="1" min="0.2" max="2.5" step="0.1"></label>
+        <div class="fld" data-for="strip rain box bar inter"><span>Jitter pattern (random jitter)</span><span style="display:flex;gap:6px;align-items:center"><input type="number" data-s="jitSeed" data-num="1" min="1" step="1" style="width:5em" aria-label="Jitter pattern number"><button class="btn" type="button" data-act="jitNew">New pattern</button></span></div>
         <label class="fld" data-for="box">Outliers (beyond the whiskers)<select data-s="boxOut"><option value="auto">Open circles when points are hidden</option><option value="ring">Always mark them (circle)</option><option value="hide">Don't mark them</option></select></label>
         <label class="chk" data-for="spag" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="indLines"> Individual participant lines</label>
         <label class="chk" data-for="spag" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="indPts"> Points at each visit</label>
@@ -250,7 +257,12 @@ code{font-family:Consolas,Menlo,monospace;font-size:12.5px;background:color-mix(
         <div class="setgrid" data-for="scatter inter" style="gap:8px">
           <label class="fld">Nudge stats right (mm)<input type="number" data-s="statsDx" data-num="1" min="-100" max="100" step="0.5"></label>
           <label class="fld">Nudge stats down (mm)<input type="number" data-s="statsDy" data-num="1" min="-100" max="100" step="0.5"></label></div>
-        <label class="chk" data-for="scatter" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="band"> 95% CI band</label>
+        <label class="chk" data-for="scatter" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="band"> Shaded band around the line</label>
+        <label class="fld" data-for="scatter">Band shows<select data-s="bandKind"><option value="ci">95% CI of the fitted line</option><option value="se">± 1 SE of the fitted line</option><option value="pi">95% prediction interval (individuals)</option></select></label>
+        <label class="fld" data-for="scatter">Band opacity (0–1)<input type="number" data-s="bandAlpha" data-num="1" min="0.03" max="1" step="0.05"></label>
+        <label class="chk" data-for="scatter" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="bandSame"> Band same color as its line</label>
+        <label class="fld" data-for="scatter">Band color (when not the line's)<input type="color" data-s="bandColor"></label>
+        <label class="fld" data-for="scatter">Fitted line color (one line overall)<input type="color" data-s="fitColor"></label>
         <label class="chk" data-for="scatter" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="pVal"> Show p value</label>
         <label class="fld" data-for="hist">Number of bins (0 = automatic)<input type="number" data-s="bins" data-num="1" min="0" max="100" step="1"></label>
         <label class="fld" data-for="hist">Y axis<select data-s="histY"><option value="count">Count</option><option value="pct">Percent of group</option></select></label>
@@ -269,6 +281,10 @@ code{font-family:Consolas,Menlo,monospace;font-size:12.5px;background:color-mix(
         <label class="fld" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave">Y-axis maximum (blank = auto)<input data-s="yMax" inputmode="decimal"></label>
         <label class="fld" data-for="scatter hist dens ba qq wave">X-axis minimum (blank = auto)<input data-s="xMin" inputmode="decimal"></label>
         <label class="fld" data-for="scatter hist dens ba qq wave">X-axis maximum (blank = auto)<input data-s="xMax" inputmode="decimal"></label>
+        <label class="fld" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave">Y tick spacing (blank = auto)<input data-s="yStep" inputmode="decimal" placeholder="e.g. 10"></label>
+        <label class="fld" data-for="scatter hist dens ba qq wave">X tick spacing (blank = auto)<input data-s="xStep" inputmode="decimal" placeholder="e.g. 5"></label>
+        <label class="fld" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave">Y-axis tick marks<select data-s="ticksY"><option value="out">Outside</option><option value="in">Inside</option><option value="none">None</option></select></label>
+        <label class="fld" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave">X-axis tick marks<select data-s="ticksX"><option value="out">Outside</option><option value="in">Inside</option><option value="none">None</option></select></label>
         <label class="fld" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave">Group labels<select data-s="labels"><option value="auto">Automatic (direct where possible)</option><option value="direct">Direct labels</option><option value="legend">Legend</option><option value="none">None</option></select></label>
         <label class="fld" data-for="strip rain box bar inter spag paired scatter ba hist dens qq wave">Legend position (when a legend is used)<select data-s="legPos">
           <optgroup label="Above the plot"><option value="top-left">Top, left</option><option value="top-center">Top, centered</option><option value="top-right">Top, right</option></optgroup>
@@ -365,6 +381,13 @@ code{font-family:Consolas,Menlo,monospace;font-size:12.5px;background:color-mix(
         <button class="btn primary" type="button" data-act="exSvg">Download SVG</button>
         <button class="btn" type="button" data-act="exTxt">Alt text + caption (.txt)</button>
         <button class="btn" type="button" data-act="exCsv">Summary statistics (.csv)</button></div>
+      <h3 style="margin:14px 0 4px;font-size:14px">Keep editing in R or Python</h3>
+      <div class="add-row">
+        <button class="btn" type="button" data-act="exR">R script (.R)</button>
+        <button class="btn" type="button" data-act="exPy">Python script (.py)</button>
+        <button class="btn" type="button" data-act="exPlotData">Plot data for the script (.csv)</button></div>
+      <label class="chk" style="margin-top:6px"><input type="checkbox" id="scEmbed"> Put the data inside the script (one file instead of two)</label>
+      <p class="hint">The script redraws the current chart with ggplot2 (R) or matplotlib (Python) from a table of the plotted values, with the colors, labels, sizes, error bars and axis ranges set here. Edit its settings block or layers for changes the lab can't make. Download the plot data too, and keep both files in one folder. The plot data, and a script with the data inside it, hold participant-level values, so store and share them like your data file.</p>
       <p class="hint" style="margin-bottom:0">Exports what the preview shows (current chart or multi-panel figure). SVG is vector and editable (Illustrator, Inkscape, PowerPoint) and carries the alt text inside it. PNG records its dpi. The summary file holds group statistics only, never participant rows.</p></div>
 
     <div class="card"><h2>Summary statistics</h2><p class="hint" style="margin-top:0">Descriptives and tests for what is plotted. SD uses n − 1; the 95% CI uses the t distribution; quartiles match R and Excel PERCENTILE.INC.</p><div id="sumBox" class="txwrap"></div></div>
@@ -569,7 +592,8 @@ var DEF_S = {
   widthMm: 90, heightMm: 75, font: 'arial', fontPt: 8, smallPt: 7, lineW: 0.6, ptSize: 1.5, ptAlpha: 0.7, palette: 'okabe', shapes: false,
   summary: 'sd', sumPos: 'beside', points: 'swarm', boxOut: 'auto', indLines: true, indPts: false, indAlpha: 0.35, pairColor: 'group',
   fit: 'overall', corr: 'pearson', stats: 'tl', band: true, pVal: true, bins: 0, histY: 'count', bwAdj: 1,
-  yMin: '', yMax: '', xMin: '', xMax: '', labels: 'auto', title: '', showN: true, grid: false, note: false,
+  ticksY: 'out', ticksX: 'out', yStep: '', xStep: '', jitSeed: 1, jitW: 1, bandKind: 'ci', bandSame: true, bandColor: '#808080', bandAlpha: 0.15, fitColor: '#000000',
+  yMin: '', yMax: '', xMin: '', xMax: '', possLo: '', possHi: '', meanDash: 'solid', meanAlpha: 1, labels: 'auto', title: '', showN: true, grid: false, note: false,
   wband: 'sd', wInd: true, hTri: 'lower', hVals: true, hN: false,
   legPos: 'top-left', legDx: 0, legDy: 0, statsDx: 0, statsDy: 0,
   facetCols: 0, facetShared: true, sim: 'none', zoom: 'fit', name: 'figure', dpi: 600
@@ -580,7 +604,7 @@ function freshState() {
 }
 function freshFig() { return { panels: [], cols: 2, widthMm: 174, heightMm: 150, letters: true, letterPt: 10, alt: '', cap: '', altAuto: true, capAuto: true }; }
 var st = freshState(), fig = freshFig(), view = 'chart', pendingCfg = null;
-var data = null, hIdx = {}, MS = {}, lastM = null, lastR = null, lastChecks = [], lastOut = null, lastSummary = null;
+var data = null, hIdx = {}, MS = {}, lastM = null, lastR = null, lastChecks = [], lastOut = null, lastChart = null, lastSummary = null;
 // Rendering context: OV = overrides for panels (size, shared axes, strip label), EXT = data extents recorded per axis.
 var OV = {}, EXT = {}, rowFilter = null, clipSeq = 0;
 
@@ -829,13 +853,27 @@ function desc(vals) {
 }
 function errOf(s, sk) {
   if (!s || !s.n) return null;
-  var m = s.mean;
-  if (sk === 'sd') return { c: m, lo: isFinite(s.sd) ? m - s.sd : m, hi: isFinite(s.sd) ? m + s.sd : m };
-  if (sk === 'se') return { c: m, lo: isFinite(s.se) ? m - s.se : m, hi: isFinite(s.se) ? m + s.se : m };
-  if (sk === 'ci') return { c: m, lo: isFinite(s.ci) ? m - s.ci : m, hi: isFinite(s.ci) ? m + s.ci : m };
-  if (sk === 'iqr') return { c: s.median, lo: s.q1, hi: s.q3 };
-  return null;
+  var m = s.mean, e = null;
+  if (sk === 'sd') e = { c: m, lo: isFinite(s.sd) ? m - s.sd : m, hi: isFinite(s.sd) ? m + s.sd : m };
+  else if (sk === 'se') e = { c: m, lo: isFinite(s.se) ? m - s.se : m, hi: isFinite(s.se) ? m + s.se : m };
+  else if (sk === 'ci') e = { c: m, lo: isFinite(s.ci) ? m - s.ci : m, hi: isFinite(s.ci) ? m + s.ci : m };
+  else if (sk === 'iqr') e = { c: s.median, lo: s.q1, hi: s.q3 };
+  return e ? clipErr(e) : null;
 }
+// Possible range of the measure (e.g. 0-100 for IKDC): error bars and bands stop at these limits. Drawing only;
+// exported statistics are never clipped. CLIPPED records whether anything was cut (for the caption and checks).
+var CLIPPED = false;
+function clipNote(R) { var p = possRange(), w = TYPES[st.type].fam === 'wave' ? 'Bands are' : 'Error bars are', r = p.lo != null && p.hi != null ? fmtSig(p.lo) + ' to ' + fmtSig(p.hi) : p.lo != null ? 'a minimum of ' + fmtSig(p.lo) : 'a maximum of ' + fmtSig(p.hi); return w + ' truncated at the possible range of the measure (' + r + ').'; }
+function possRange() { var a = userNum(st.S.possLo), b = userNum(st.S.possHi); if (a != null && b != null && a >= b) return { lo: null, hi: null }; return { lo: a, hi: b }; }
+function clipErr(e) {
+  var p = possRange();
+  if (p.lo != null && e.lo < p.lo) { e.lo = p.lo; CLIPPED = true; }
+  if (p.hi != null && e.hi > p.hi) { e.hi = p.hi; CLIPPED = true; }
+  return e;
+}
+// Line connecting group means/medians (spaghetti, paired, interaction): dash pattern and opacity.
+function meanDashArr(w) { var d = st.S.meanDash; return d === 'dashed' ? f3(w * 3) + ' ' + f3(w * 2) : d === 'dotted' ? '0.01 ' + f3(w * 2) : ''; }
+function meanLineExtra(w) { var d = meanDashArr(w), a = clamp(+st.S.meanAlpha || 1, 0.05, 1); return ' stroke-linejoin="round"' + (d ? ' stroke-dasharray="' + d + '"' + (st.S.meanDash === 'dotted' ? ' stroke-linecap="round"' : '') : '') + (a < 1 ? ' stroke-opacity="' + f3(a) + '"' : ''); }
 function ranks(a) { var idx = a.map(function (v, i) { return i; }).sort(function (i, j) { return a[i] - a[j]; }), r = new Array(a.length), i = 0; while (i < idx.length) { var j = i; while (j + 1 < idx.length && a[idx[j + 1]] === a[idx[i]]) j++; var rk = (i + j) / 2 + 1; for (var k = i; k <= j; k++) r[idx[k]] = rk; i = j + 1; } return r; }
 function pearson(xs, ys) { var n = xs.length, mx = 0, my = 0, i; for (i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n; var a = 0, b = 0, c = 0; for (i = 0; i < n; i++) { a += (xs[i] - mx) * (ys[i] - my); b += (xs[i] - mx) * (xs[i] - mx); c += (ys[i] - my) * (ys[i] - my); } return a / Math.sqrt(b * c); }
 function fitXY(xs, ys) {
@@ -930,17 +968,27 @@ function swarm(ys, r, half) {
   if (mx > half) { var k2 = half / mx; return { off: off.map(function (v) { return v * k2; }), squeezed: true }; }
   return { off: off, squeezed: false };
 }
-function jitter(n, half, seed) { var rnd = mulberry32(1000 + seed), o = []; for (var i = 0; i < n; i++) o.push((rnd() * 2 - 1) * half * 0.9); return { off: o, squeezed: false }; }
+// Random jitter. st.S.jitSeed picks the pattern (same number = same layout, so figures are reproducible).
+function jitter(n, half, seed) { var ps = Math.max(1, Math.round(+st.S.jitSeed || 1)), rnd = mulberry32(1000 + seed + (ps - 1) * 7919), o = []; for (var i = 0; i < n; i++) o.push((rnd() * 2 - 1) * half * 0.9); return { off: o, squeezed: false }; }
 
 /* ================= axes and layout ================= */
 function niceStep(lo, hi, n) { var raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag; return (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag; }
 function userNum(v) { var t = String(v == null ? '' : v).trim(); return t !== '' && isFinite(+t) ? +t : null; }
-function axisSpec(lo, hi, umin, umax, n, tag) {
-  var a = userNum(umin), b = userNum(umax);
+function axisSpec(lo, hi, umin, umax, n, tag, axName) {
+  var a = userNum(umin), b = userNum(umax), ax = axName || tag;
   if (tag) { EXT[tag] = [lo, hi]; var ov = OV.axis && OV.axis[tag]; if (ov) { lo = ov[0]; hi = ov[1]; } }
+  // Auto y axis stops at the possible range of the measure when only the padding would cross it (never hides data).
+  if (tag === 'y' && /^(strip|bar|inter|spag|paired|wave)$/.test(st.type)) {
+    var pr = possRange(), span = hi - lo;
+    if (b == null && pr.hi != null && hi > pr.hi && hi - pr.hi <= span * 0.06) hi = pr.hi;
+    if (a == null && pr.lo != null && lo < pr.lo && pr.lo - lo <= span * 0.06) lo = pr.lo;
+  }
   if (a != null) lo = a; if (b != null) hi = b;
   if (!(hi > lo)) { var d = Math.abs(lo) * 0.1 || 1; if (a == null) lo -= d; if (b == null || !(hi > lo)) hi = lo + 2 * d; }
   var step = niceStep(lo, hi, n || 5);
+  // User tick spacing (ignored if it would give more than 50 ticks).
+  var us = ax === 'y' ? userNum(st.S.yStep) : ax === 'x' ? userNum(st.S.xStep) : null;
+  if (us != null && us > 0 && (hi - lo) / us <= 50) step = us;
   if (a == null) lo = Math.floor(lo / step + 1e-9) * step;
   if (b == null) hi = Math.ceil(hi / step - 1e-9) * step;
   var ticks = [], t0 = Math.ceil(lo / step - 1e-9) * step;
@@ -1028,18 +1076,20 @@ function gridSvg(g) {
 }
 function axesSvg(g) {
   var o = [], sp = g.sp, S = st.S, lw = Math.max(0.5, S.lineW * 0.85) * PT, tk = 1.5, ink = '#000000';
+  // Tick marks: 'out' (default), 'in' (inside the plot) or 'none'. Tick labels stay.
+  var tyM = S.ticksY || 'out', txM = S.ticksX || 'out', tyD = tyM === 'in' ? -1 : 1, txD = txM === 'in' ? -1 : 1, tyGap = tyM === 'out' ? tk : 0;
   o.push(LN(g.x0, g.y0, g.x0, g.y1, ink, lw, ' stroke-linecap="square"'));
-  sp.y.ticks.forEach(function (t) { var y = g.sy(t); o.push(LN(g.x0 - tk, y, g.x0, y, ink, lw)); o.push(T(g.x0 - tk - 1, y + g.fm * 0.35, fmt(t, sp.y.dec), g.fpt, { anchor: 'end' })); });
+  sp.y.ticks.forEach(function (t) { var y = g.sy(t); if (tyM !== 'none') o.push(LN(g.x0 - tk * tyD, y, g.x0, y, ink, lw)); o.push(T(g.x0 - tyGap - 1, y + g.fm * 0.35, fmt(t, sp.y.dec), g.fpt, { anchor: 'end' })); });
   if (g.showYL) o.push(T(1.2 + g.fm * 0.85, (g.y0 + g.y1) / 2, sp.yLabel, g.fpt, { anchor: 'middle', rot: -90 }));
   o.push(LN(g.x0, g.y1, g.x1, g.y1, ink, lw, ' stroke-linecap="square"'));
   if (sp.cats) {
     sp.cats.forEach(function (c, i) {
-      var x = g.cx(i); o.push(LN(x, g.y1, x, g.y1 + tk, ink, lw));
+      var x = g.cx(i); if (txM !== 'none') o.push(LN(x, g.y1, x, g.y1 + tk * txD, ink, lw));
       g.catLines[i].forEach(function (ln, k) { o.push(T(x, g.xTickY + k * g.lh, ln, g.fpt, { anchor: 'middle' })); });
       if (sp.nLine && sp.nTexts) o.push(T(x, g.nY, sp.nTexts[i], g.spt, { anchor: 'middle', fill: '#333333' }));
     });
   } else if (sp.x) {
-    sp.x.ticks.forEach(function (t) { var x = g.sx(t); o.push(LN(x, g.y1, x, g.y1 + tk, ink, lw)); o.push(T(x, g.xTickY, fmt(t, sp.x.dec), g.fpt, { anchor: 'middle' })); });
+    sp.x.ticks.forEach(function (t) { var x = g.sx(t); if (txM !== 'none') o.push(LN(x, g.y1, x, g.y1 + tk * txD, ink, lw)); o.push(T(x, g.xTickY, fmt(t, sp.x.dec), g.fpt, { anchor: 'middle' })); });
   }
   if (sp.xLabel) o.push(T((g.x0 + g.x1) / 2, g.xLabY, sp.xLabel, g.fpt, { anchor: 'middle' }));
   if (sp.note) o.push(T(g.x0, g.noteY, sp.note, g.spt, { fill: '#333333' }));
@@ -1126,6 +1176,7 @@ function axisLab(ax) { var k = axisKey(ax), v = st.vl[k]; return v != null && St
 function yLab() { return axisLab('y'); }
 function xLab() { return axisLab('x'); }
 function customLab(ax) { var v = st.vl[axisKey(ax)]; return v != null ? String(v).trim() : ''; }
+var BANDTXT = { ci: '95% confidence band', se: '±1 standard error band', pi: '95% prediction band (where new individuals are expected)' };
 var SUMTXT = { sd: 'mean ± SD', se: 'mean ± SE', ci: 'mean and 95% CI', iqr: 'median and IQR', box: 'median and IQR (box) with 1.5 × IQR whiskers', none: '' };
 
 /* ================= model ================= */
@@ -1233,6 +1284,12 @@ function buildModel() {
 
 /* ================= drawing ================= */
 function draw(M) {
+  CLIPPED = false;
+  var R = draw0(M);
+  if (R && !R.err) R.clipped = CLIPPED;
+  return R;
+}
+function draw0(M) {
   if (M.fam === 'group') return st.type === 'inter' ? drawInter(M) : drawGroup(M);
   if (M.fam === 'long') return drawLong(M);
   if (M.fam === 'xy') return st.S.fit === 'mod' ? drawMod(M) : drawXY(M);
@@ -1248,7 +1305,7 @@ function noteFor(kind) {
   if (t === 'spag') return (st.S.indLines !== false ? 'Thin lines: participants. Thick lines: group ' : (st.S.indPts ? 'Small points: participants. ' : '') + 'Lines: group ') + (SUMTXT[kind] || 'means') + '.';
   if (t === 'paired') return 'Lines: participants. Symbols beside them: ' + (SUMTXT[kind] || 'means') + '.';
   if (t === 'inter') return 'Symbols: ' + (SUMTXT[kind] || 'means') + '. Lines link the same subgroup.';
-  if (t === 'scatter') return 'Points: participants. Line: least-squares fit' + (st.S.band && st.S.fit !== 'mod' ? ' with 95% CI.' : '.');
+  if (t === 'scatter') return 'Points: participants. Line: least-squares fit' + (st.S.band && st.S.fit !== 'mod' ? ' with ' + BANDTXT[st.S.bandKind || 'ci'] + '.' : '.');
   if (t === 'ba') return 'Solid line: mean bias. Dashed lines: 95% limits of agreement.';
   if (t === 'qq') return 'Lines: where points fall if the data were normal.';
   if (t === 'wave') return 'Lines: group means.' + (SUMTXT[kind] ? ' Bands: ' + SUMTXT[kind] + '.' : '') + (st.S.wInd ? ' Thin lines: participants.' : '');
@@ -1288,6 +1345,7 @@ function drawGroup(M) {
     var lastP = null;
     var pts = function (center, half) {
       if (S.points === 'none') return;
+      half *= clamp(+S.jitW || 1, 0.2, 2.5);
       var lay = S.points === 'jitter' ? jitter(ys.length, half, k) : swarm(ys, r, half); if (lay.squeezed) squeezed = true;
       ys.forEach(function (yy, q) { o.push(MARK(shapeFor(u.si), center + lay.off[q], yy, r, col, S.ptAlpha)); });
       lastP = { center: center, off: lay.off, ys: ys };
@@ -1356,7 +1414,7 @@ function drawInter(M) {
   var pad = (hi - lo || 1) * 0.05; lo -= pad; hi += pad;
   var y = axisSpec(lo, hi, S.yMin, S.yMax, 5, 'y'), mode = labelMode(sub.length, true);
   var sp = { y: y, cats: G.map(function (g) { return { label: g.label }; }), nLine: S.showN, nTexts: G.map(nText), yLabel: yLab(), xLabel: xLab(),
-    legend: mode === 'legend' ? sub.map(function (s) { return { label: s.label, color: s.color, kind: 'line' }; }) : null, direct: mode === 'direct' ? sub.map(function (s) { return s.label; }) : null, note: S.note ? noteFor(sk) : '' };
+    legend: mode === 'legend' ? sub.map(function (s) { return { label: s.label, color: s.color, kind: 'line', dash: meanDashArr(S.lineW * PT * 2) }; }) : null, direct: mode === 'direct' ? sub.map(function (s) { return s.label; }) : null, note: S.note ? noteFor(sk) : '' };
   var g = geom(sp); if (g.err) return g;
   var o = [], r = S.ptSize / 2, lw = S.lineW * PT, hidden = 0, nb = sub.length, dmax = Math.min(g.band * 0.1, 2.5), directItems = [];
   all.forEach(function (v) { if (v < y.lo || v > y.hi) hidden++; });
@@ -1365,12 +1423,12 @@ function drawInter(M) {
     G.forEach(function (gr, i) {
       var c = gr.cells[j]; if (!c.s.n) return;
       var x = g.cx(i) + dx;
-      if (S.points !== 'none') { var ys = c.vals.map(g.sy), lay = jitter(ys.length, Math.min(g.band * 0.05, 1.6), i * 31 + j); ys.forEach(function (yy, q) { o.push(MARK(shapeFor(j), x + lay.off[q], yy, r * 0.75, s.color, Math.min(0.45, S.ptAlpha))); }); }
+      if (S.points !== 'none') { var ys = c.vals.map(g.sy), lay = jitter(ys.length, Math.min(g.band * 0.05, 1.6) * clamp(+S.jitW || 1, 0.2, 2.5), i * 31 + j); ys.forEach(function (yy, q) { o.push(MARK(shapeFor(j), x + lay.off[q], yy, r * 0.75, s.color, Math.min(0.45, S.ptAlpha))); }); }
       var e = errOf(c.s, sk) || { c: c.s.mean, lo: c.s.mean, hi: c.s.mean };
       ERR(o, x, g.sy(e.lo), g.sy(e.hi), Math.min(1.2, g.band * 0.05), s.color, lw * 1.4);
       pts.push([x, g.sy(e.c)]);
     });
-    if (pts.length > 1) o.push(PATH(poly(pts), null, null, s.color, lw * 2.2, ' stroke-linejoin="round"'));
+    if (pts.length > 1) o.push(PATH(poly(pts), null, null, s.color, lw * 2.2, meanLineExtra(lw * 2.2)));
     pts.forEach(function (p) { o.push(MARK(shapeFor(j), p[0], p[1], Math.max(0.9, r * 1.15), s.color, 1, '#ffffff')); });
     if (pts.length) directItems.push({ label: s.label, color: s.color, y: pts[pts.length - 1][1] });
   });
@@ -1392,7 +1450,7 @@ function drawLong(M) {
   var mode = dirMode ? (S.labels === 'none' ? 'none' : 'legend') : labelMode(G.length, true);
   var legend = null, direct = null;
   if (dirMode && mode === 'legend') legend = [{ label: 'Increased (n = ' + M.inc + ')', color: '#0072B2', kind: 'line' }, { label: 'Decreased (n = ' + M.decr + ')', color: '#D55E00', kind: 'line' }];
-  else if (mode === 'legend') legend = G.map(function (g) { return { label: g.label, color: g.color, kind: 'line' }; });
+  else if (mode === 'legend') legend = G.map(function (g) { return { label: g.label, color: g.color, kind: 'line', dash: meanDashArr(S.lineW * PT * 2) }; });
   else if (mode === 'direct') direct = G.map(function (g) { return g.label; });
   var blackMeans = t === 'paired' && (dirMode || S.pairColor === 'grey') && G.length > 1 && sk !== 'none';
   if (blackMeans) direct = G.map(function (g) { return g.label; });
@@ -1417,7 +1475,7 @@ function drawLong(M) {
       ERR(o, x, g.sy(e.lo), g.sy(e.hi), Math.min(1.2, g.band * 0.05), col, lw * 1.4);
       pts.push([x, g.sy(e.c)]);
     });
-    if (pts.length > 1) o.push(PATH(poly(pts), null, null, col, lw * 2.2, ' stroke-linejoin="round"'));
+    if (pts.length > 1) o.push(PATH(poly(pts), null, null, col, lw * 2.2, meanLineExtra(lw * 2.2)));
     pts.forEach(function (p) { o.push(MARK(shapeFor(gr.idx), p[0], p[1], Math.max(0.9, r * 1.15), col, 1, '#ffffff')); });
     if (pts.length) directItems.push({ label: gr.label, color: gr.color, y: pts[pts.length - 1][1] });
   });
@@ -1444,13 +1502,16 @@ function drawXY(M) {
   var o = [], r = S.ptSize / 2, lw = S.lineW * PT, hidden = 0;
   P.forEach(function (p) { if (p.x < xa.lo || p.x > xa.hi || p.y < ya.lo || p.y > ya.hi) hidden++; });
   var fits = [];
-  if (S.fit === 'overall' || (S.fit === 'group' && G.length === 1)) fits.push({ f: M.all, color: '#000000', label: '' });
+  if (S.fit === 'overall' || (S.fit === 'group' && G.length === 1)) fits.push({ f: M.all, color: /^#[0-9a-f]{6}$/i.test(S.fitColor) ? S.fitColor : '#000000', label: '' });
   else if (perGroup) G.forEach(function (gr) { fits.push({ f: gr.fit, color: gr.color, label: gr.label, gr: gr }); });
   fits.forEach(function (F) {
     var f = F.f; if (!isFinite(f.b) || !S.band) return;
     var up = [], dn = [], n = 50;
-    for (var i = 0; i <= n; i++) { var x = f.xmin + (f.xmax - f.xmin) * i / n, yh = f.a + f.b * x, h = f.tc * f.s * Math.sqrt(1 / f.n + (x - f.mx) * (x - f.mx) / f.sxx); up.push([g.sx(x), g.sy(yh + h)]); dn.push([g.sx(x), g.sy(yh - h)]); }
-    o.push(PATH(poly(up.concat(dn.reverse())) + 'Z', F.color, 0.15));
+    // Band: 95% CI of the fitted line (default), ±1 SE of the fitted line, or 95% prediction interval for new individuals.
+    var bk = S.bandKind || 'ci', mult = bk === 'se' ? 1 : f.tc, extra = bk === 'pi' ? 1 : 0;
+    for (var i = 0; i <= n; i++) { var x = f.xmin + (f.xmax - f.xmin) * i / n, yh = f.a + f.b * x, h = mult * f.s * Math.sqrt(extra + 1 / f.n + (x - f.mx) * (x - f.mx) / f.sxx); up.push([g.sx(x), g.sy(yh + h)]); dn.push([g.sx(x), g.sy(yh - h)]); }
+    var bc = S.bandSame !== false || !/^#[0-9a-f]{6}$/i.test(S.bandColor) ? F.color : S.bandColor;
+    o.push(PATH(poly(up.concat(dn.reverse())) + 'Z', bc, clamp(+S.bandAlpha || 0.15, 0.03, 1)));
   });
   P.forEach(function (p) { o.push(MARK(shapeFor(p.g.idx), g.sx(p.x), g.sy(p.y), r, G.length > 1 ? p.g.color : G[0].color, S.ptAlpha)); });
   var directItems = [];
@@ -1554,7 +1615,7 @@ function drawDist(M) {
       c.forEach(function (v) { ymax = Math.max(ymax, v); }); series.push({ gr: gr, c: c });
     });
     R.bins = nbin; R.binW = w; R.e0 = e0;
-    xa = axisSpec(e0, e0 + nbin * w, S.xMin, S.xMax); ya = axisSpec(0, ymax * 1.05, S.yMin, S.yMax, 5, 'y');
+    xa = axisSpec(e0, e0 + nbin * w, S.xMin, S.xMax, 5, null, 'x'); ya = axisSpec(0, ymax * 1.05, S.yMin, S.yMax, 5, 'y');
   } else {
     var bwMax = 0;
     G.forEach(function (gr) { var k = kde(gr.vals, S.bwAdj); if (k) { series.push({ gr: gr, k: k }); bwMax = Math.max(bwMax, k.bw); } });
@@ -1563,7 +1624,7 @@ function drawDist(M) {
     var lo1 = ux0 != null ? ux0 : (ovx ? ovx[0] : EXT.x[0]), hi1 = ux1 != null ? ux1 : (ovx ? ovx[1] : EXT.x[1]);
     series.forEach(function (s) { s.pts = []; for (var i = 0; i <= 120; i++) { var x = lo1 + (hi1 - lo1) * i / 120, d = s.k.f(x); s.pts.push([x, d]); ymax = Math.max(ymax, d); } });
     R.bw = series.map(function (s) { return s.gr.label + ': ' + fmtSig(s.k.bw); });
-    xa = axisSpec(lo1, hi1, S.xMin, S.xMax); ya = axisSpec(0, ymax * 1.08, S.yMin, S.yMax, 5, 'y');
+    xa = axisSpec(lo1, hi1, S.xMin, S.xMax, 5, null, 'x'); ya = axisSpec(0, ymax * 1.08, S.yMin, S.yMax, 5, 'y');
   }
   var mode = labelMode(G.length, t === 'dens');
   var sp = { y: ya, x: xa, yLabel: yLab(), xLabel: xLab(), legend: mode === 'legend' ? G.map(function (g) { return { label: g.label, color: g.color, kind: 'area' }; }) : null, note: '' };
@@ -1851,6 +1912,18 @@ function runChecks(M, R) {
   if (t === 'rain' && S.points === 'none') add('warn', 'The "rain" (raw points) is hidden. Show the points so readers see n and outliers.', 'showPts');
   if (t === 'strip' && S.points === 'none') add('warn', 'Points are hidden, so this is just a mean and error bar. Show the individual data.', 'showPts');
   if (t === 'inter' && S.points === 'none') add('info', 'Only means are shown. Turning on the individual points shows how much the groups overlap.', 'showPts');
+  if (/^(strip|bar|inter|spag|paired|wave)$/.test(t)) {
+    var pa = userNum(S.possLo), pb = userNum(S.possHi);
+    if (pa != null && pb != null && pa >= pb) add('warn', 'The lowest possible value must be below the highest possible value, so error bars are not being clipped.');
+    else if (pa != null || pb != null) {
+      var vv = M.allv || [];
+      if (!vv.length && M.groups) M.groups.forEach(function (g) { if (g.vals) vv = vv.concat(g.vals); });
+      var outN = vv.filter(function (v) { return (pa != null && v < pa) || (pb != null && v > pb); }).length;
+      if (outN) add('warn', outN + ' value' + (outN > 1 ? 's fall' : ' falls') + ' outside the possible range of the measure. Check for data-entry errors or a wrong range.');
+      if (R.clipped) add('info', 'Some error bars or bands were cut off at the possible range, and the caption now says so. Bars that run past a scale limit often mean a floor or ceiling effect or skewed data; median and IQR may describe these data better.');
+    }
+  }
+  if (/^(spag|paired|inter)$/.test(t) && +S.meanAlpha < 0.4) add('info', 'The lines connecting the means are faint. Make sure the group means still stand out from the individual data.');
   if (t === 'box' && S.boxOut === 'hide' && S.points === 'none' && M && M.groups) { var nOut = 0; M.groups.forEach(function (g) { if (g.cells) g.cells.forEach(function (c) { if (c.s && c.s.n) nOut += boxCountOut(c.s); }); else if (g.s && g.s.n) nOut += boxCountOut(g.s); }); if (nOut) add('warn', nOut + ' value' + (nOut > 1 ? 's lie' : ' lies') + ' beyond the whiskers and ' + (nOut > 1 ? 'are' : 'is') + ' not shown anywhere, so readers cannot see ' + (nOut > 1 ? 'them' : 'it') + '. Mark the outliers or show the points. If outliers were removed from the analysis, say so and why.', 'boxOutShow'); }
   if (t === 'spag' && S.indLines === false) add(S.indPts ? 'info' : 'warn', S.indPts ? 'Individual lines are hidden, so readers see each visit\'s values but not who changed how. Turn the lines back on for the final figure if individual change matters.' : 'Individual lines are hidden, so this shows only group means. Readers cannot see how much individuals varied or whether everyone changed the same way. Show the individual lines (or at least the points) in the final figure.', 'indLines');
   if (t === 'spag' && S.indLines !== false && S.indAlpha < 0.12) add('info', 'Individual lines are almost invisible. Make sure readers can still see each participant.');
@@ -2105,7 +2178,7 @@ function drafts(M, R) {
       cap = 'Figure 1. Relationship between ' + xLab() + ' and ' + yl + ' at different levels of ' + varLab(st.m) + '. Points show individual participants (shaded by ' + varLab(st.m) + '); lines show simple slopes at the mean of ' + varLab(st.m) + ' and 1 SD below and above it, from a linear model with an X × moderator interaction (b = ' + fmtSig(M.mod.b[3]) + ', ' + fmtP(M.mod.p) + '). n = ' + M.mod.n + '.' + miss + sample;
     } else {
       alt = 'Scatter plot of ' + yl + ' (y axis) against ' + xLab() + ' (x axis) for ' + f.n + ' participants' + (G.length > 1 ? ', colored by ' + pretty(st.g).toLowerCase() : '') + '. ' + (isFinite(f.b) ? (f.b > 0 ? 'Higher' : 'Lower') + ' ' + xLab() + ' goes with higher ' + yl + '; ' + rs + ' = ' + fmt(f.rUse, 2) + ', R² = ' + fmt(f.r2, 2) + '.' : '') + ' [Main message: strength of the relationship and any outliers or group differences.]';
-      cap = 'Figure 1. Relationship between ' + xLab() + ' and ' + yl + '. Points show individual participants' + (S.fit !== 'none' ? '; the line shows the least-squares fit' + (S.fit === 'group' && G.length > 1 ? ' for each group' : '') + (S.band ? ' with its 95% confidence band' : '') : '') + '. ' + (isFinite(f.b) ? rs + ' = ' + fmt(f.rUse, 2) + (isFinite(f.rlo) ? ' (95% CI ' + fmt(f.rlo, 2) + ' to ' + fmt(f.rhi, 2) + ')' : '') + ', R² = ' + fmt(f.r2, 2) + ', n = ' + f.n + '.' : '') + (S.fit === 'group' && M.xg ? ' Test of different slopes by ' + pretty(st.g).toLowerCase() + ': ' + fmtF(M.xg) + '.' : '') + miss + sample;
+      cap = 'Figure 1. Relationship between ' + xLab() + ' and ' + yl + '. Points show individual participants' + (S.fit !== 'none' ? '; the line shows the least-squares fit' + (S.fit === 'group' && G.length > 1 ? ' for each group' : '') + (S.band ? ' with its ' + BANDTXT[S.bandKind || 'ci'] : '') : '') + '. ' + (isFinite(f.b) ? rs + ' = ' + fmt(f.rUse, 2) + (isFinite(f.rlo) ? ' (95% CI ' + fmt(f.rlo, 2) + ' to ' + fmt(f.rhi, 2) + ')' : '') + ', R² = ' + fmt(f.r2, 2) + ', n = ' + f.n + '.' : '') + (S.fit === 'group' && M.xg ? ' Test of different slopes by ' + pretty(st.g).toLowerCase() + ': ' + fmtF(M.xg) + '.' : '') + miss + sample;
     }
   } else if (M.fam === 'ba') {
     var B = M.ba, A = varLab(st.x), Bn = varLab(st.y);
@@ -2148,6 +2221,7 @@ function chartDrafts(out) {
   if (out.facet) { try { OV = { size: { W: out.W, H: out.H } }; EXT = {}; M0 = buildModel(); R0 = M0.err ? null : draw(M0); } finally { OV = {}; EXT = {}; } }
   if (!R0 || R0.err) return null;
   var d = drafts(M0, R0);
+  if (R0.clipped && d && d.cap) { var cn = ' ' + clipNote(R0); d.cap = d.cap.indexOf(' Data are simulated') >= 0 ? d.cap.replace(' Data are simulated', cn + ' Data are simulated') : d.cap + cn; }
   if (out.facet) {
     var labs = lvOf(st.f).filter(function (l) { return l.show; }).map(function (l) { return l.label; });
     var ps = ' Separate panels show each ' + pretty(st.f).toLowerCase() + ' (' + andList(labs) + ')' + (st.S.facetShared ? ' on the same axes' : '') + '.';
@@ -2363,6 +2437,7 @@ function refresh() {
     checks = chartChecks(out); secs = chartSummary(out);
     lastM = out.M || null; lastR = out.R || null;
   }
+  lastChart = view === 'figure' || out.err ? null : out;
   $('altTarget').hidden = view !== 'figure';
   if (document.activeElement !== $('altIn')) $('altIn').value = tgt.alt;
   if (document.activeElement !== $('capIn')) $('capIn').value = tgt.cap;
@@ -2499,6 +2574,10 @@ document.addEventListener('click', function (e) {
     case 'exSvg': exSvg(); break;
     case 'exTxt': exTxt(); break;
     case 'exCsv': exCsv(); break;
+    case 'exR': exScript('r'); break;
+    case 'exPy': exScript('py'); break;
+    case 'exPlotData': exPlotData(); break;
+    case 'jitNew': { st.S.jitSeed = Math.max(1, Math.round(+st.S.jitSeed || 1)) + 1; if (st.S.points === 'swarm') st.S.points = 'jitter'; renderAll(); status('Jitter pattern ' + st.S.jitSeed + '. Type an earlier number to go back to a layout you liked.'); break; }
     case 'theme': { var root = document.documentElement, cur = root.getAttribute('data-theme'), dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; root.setAttribute('data-theme', dark ? 'light' : 'dark'); status((dark ? 'Light' : 'Dark') + ' theme. The figure itself always has a white background.'); break; }
   }
 });
@@ -2662,7 +2741,7 @@ function makeSample(kind) {
   return rows;
 }
 function loadSample(kind) {
-  var keepS = st.S; st = freshState(); st.S = Object.assign({}, keepS, { yMin: '', yMax: '', xMin: '', xMax: '', title: '' });
+  var keepS = st.S; st = freshState(); st.S = Object.assign({}, keepS, { yMin: '', yMax: '', xMin: '', xMax: '', possLo: '', possHi: '', title: '' });
   if (kind === 'groups') {
     rowsToData(makeSample('groups'), 'SAMPLE 1 (made up): knee extensor strength by group', 'Made-up cross-sectional data: 49 simulated participants in 3 groups (control, ACLR, ACLR revision) with sex, quadriceps strength (N·m/kg) and countermovement jump height (cm). Not real participants. Try Sex as a second factor or as panels.');
     st.type = 'strip'; st.y = 'Quad_strength_Nm_kg'; st.x = 'CMJ_height_cm'; st.g = 'Group'; st.vl = { Quad_strength_Nm_kg: 'Quadriceps strength (N·m/kg)', CMJ_height_cm: 'Jump height (cm)', Age_yr: 'Age (years)' };
@@ -2717,10 +2796,685 @@ var FUN = [
 ];
 function loadFun(k) {
   var d = FUN.find(function (x) { return x.k === k; }); if (!d || !FUNDATA[k]) { status('That dataset is not available in this copy of the tool.', true); return; }
-  var keepS = st.S; st = freshState(); st.S = Object.assign({}, keepS, { yMin: '', yMax: '', xMin: '', xMax: '', title: '', fit: 'overall' });
+  var keepS = st.S; st = freshState(); st.S = Object.assign({}, keepS, { yMin: '', yMax: '', xMin: '', xMax: '', possLo: '', possHi: '', title: '', fit: 'overall' });
   rowsToData(parseCSV(FUNDATA[k]), 'FUN (made up): ' + d.title, d.note);
   d.set(); view = 'chart'; renderAll();
   status('Loaded made-up dataset: ' + d.title + '. Same data as practice-data/' + d.file + '.');
+}
+
+/* ================= R and Python script export ================= */
+// An editable R (ggplot2) or Python (matplotlib) script that redraws the current chart from a tidy table of the
+// plotted values: what is left after the missing-value codes, labels, hidden groups, reshaping and trial averaging.
+// The table is embedded in the script or saved beside it as <name>-plotdata.csv. The main settings carry over;
+// fine layout (beeswarm spacing, label nudging) is approximated.
+function jq(s) { return JSON.stringify(String(s == null ? '' : s)); }
+function jn(v) { return isFinite(v) ? String(+(+v).toPrecision(12)) : 'NA'; }
+function oneLine(s) { return String(s == null ? '' : s).replace(/[\r\n]+/g, ' ').replace(/−/g, '-'); }
+function scriptCtx() {
+  if (view === 'figure') return { err: 'Scripts are made for single charts. Switch the preview to "Current chart" and export each chart on its own.' };
+  var out = lastChart;
+  if (!data || !out || out.err || !out.M || out.M.err || !out.R || out.R.err) return { err: 'Nothing to export yet. Fix the message in the preview first.' };
+  var t = st.type, fam = TYPES[t].fam, S = st.S, M0 = out.M, R = out.R;
+  var panels = out.facet ? out.panels.filter(function (p) { return p.M && !p.M.err && p.R && !p.R.err; }) : [{ M: M0, R: R, label: '' }];
+  var C = { type: t, fam: fam, label: TYPES[t].label, S: S, yl: oneLine(yLab()), xl: oneLine(xLab()), title: oneLine(S.title || ''), sk: R.sumKind || 'none', mode: R.labelMode || 'none', dec: Math.min(M0.dec == null ? 2 : M0.dec, 6), facet: null, nameBase: baseName() };
+  C.key = S.note && fam !== 'heat' && fam !== 'dist' ? oneLine(noteFor(R.sumKind)) : '';
+  if (out.facet) C.facet = { name: oneLine(varLab(st.f)), levels: panels.map(function (p) { return oneLine(p.label); }), cols: out.facet.cols, shared: !!S.facetShared };
+  var shared = !out.facet || S.facetShared;
+  if (shared && R.y && R.y.ticks) C.yAxis = { lo: R.y.lo, hi: R.y.hi, ticks: R.y.ticks, dec: R.y.dec };
+  if (shared && R.x && R.x.ticks) C.xAxis = { lo: R.x.lo, hi: R.x.hi, ticks: R.x.ticks, dec: R.x.dec };
+  C.groups = (M0.groups || []).map(function (g) { return { label: oneLine(g.label), color: g.color }; });
+  var rows = [], cols, lab = function (p) { return oneLine(p.label); };
+  if (fam === 'group' || fam === 'dist') {
+    C.subs = M0.sub ? M0.sub.map(function (s) { return { label: oneLine(s.label), color: s.color }; }) : null;
+    cols = ['group'].concat(C.subs ? ['sub'] : []).concat(['value']);
+    panels.forEach(function (p) { p.M.groups.forEach(function (g) {
+      if (C.subs && g.cells) g.cells.forEach(function (c) { c.vals.forEach(function (v) { rows.push([lab(p), oneLine(g.label), oneLine(c.sub.label), v]); }); });
+      else g.vals.forEach(function (v) { rows.push([lab(p), oneLine(g.label), v]); });
+    }); });
+    if (t === 'hist') { C.binW = R.binW; C.e0 = R.e0; }
+  } else if (fam === 'long') {
+    C.times = M0.times.map(function (x) { return oneLine(x.label); });
+    cols = ['id', 'group', 'time', 'value'];
+    panels.forEach(function (p) { p.M.subjects.forEach(function (s) { p.M.times.forEach(function (tm) { var v = s.v[tm.key]; if (isFinite(v)) rows.push([lab(p), oneLine(s.id), oneLine(s.g.label), oneLine(tm.label), v]); }); }); });
+  } else if (fam === 'xy' || fam === 'ba') {
+    C.mod = fam === 'xy' && S.fit === 'mod';
+    cols = fam === 'ba' ? ['a', 'b', 'group'] : ['x', 'y', 'group'].concat(C.mod ? ['moderator'] : []);
+    panels.forEach(function (p) { p.M.pts.forEach(function (q) { rows.push([lab(p), q.x, q.y, oneLine(q.g.label)].concat(C.mod ? [q.m] : [])); }); });
+    C.xName = oneLine(varLab(st.x)); C.yName = oneLine(varLab(st.y)); C.mName = C.mod ? oneLine(varLab(st.m)) : '';
+  } else if (fam === 'wave') {
+    cols = ['id', 'group', 'x', 'value'];
+    panels.forEach(function (p) { p.M.subjects.forEach(function (s) { s.y.forEach(function (v, j) { if (isFinite(v)) rows.push([lab(p), oneLine(s.id), oneLine(s.g.label), p.M.xs[j], v]); }); }); });
+  } else if (fam === 'heat') {
+    var V = M0.vars; C.vars = V.map(function (v) { return { col: v, label: oneLine(varLab(v)) }; }); cols = V.slice();
+    var push = function (pl, r) { var vals = V.map(function (v) { return numOf(r[hIdx[v]]); }); if (vals.some(isFinite)) rows.push([pl].concat(vals)); };
+    if (out.facet) { var fi = hIdx[st.f]; lvOf(st.f).filter(function (l) { return l.show; }).forEach(function (l) { data.rows.forEach(function (r) { if (!isMiss(r[fi]) && keyOf(r[fi]) === l.key) push(oneLine(l.label), r); }); }); }
+    else data.rows.forEach(function (r) { push('', r); });
+  }
+  C.cols = (C.facet ? ['panel'] : []).concat(cols);
+  C.rows = C.facet ? rows : rows.map(function (r) { return r.slice(1); });
+  return C;
+}
+function plotDataText(C, forFile) {
+  var nl = forFile ? '\r\n' : '\n', lines = [C.cols.map(csvCell).join(',')];
+  C.rows.forEach(function (r) { lines.push(r.map(function (v) { return typeof v === 'number' ? (isFinite(v) ? String(v) : '') : csvCell(v); }).join(',')); });
+  return (forFile ? '﻿' : '') + lines.join(nl) + nl;
+}
+// Shared pieces for both languages
+function scInfo(C) {
+  var S = C.S, t = C.type;
+  var pr = possRange();
+  return {
+    single: C.groups.length < 2, ptsShown: S.points !== 'none', shp: !!S.shapes, legendOn: C.mode === 'legend', direct: C.mode === 'direct',
+    usesEB: /^(strip|bar|inter|spag|paired|wave)$/.test(t), eb: t === 'wave' ? S.wband : (C.sk === 'box' ? 'none' : C.sk), pLo: pr.lo, pHi: pr.hi,
+    font: (FONTS[S.font] || FONTS.arial).label.split(' /')[0], lp: legPos(S.legPos), day: new Date().toISOString().slice(0, 10),
+    catX: C.fam === 'group' || C.fam === 'long', dir: t === 'paired' && S.pairColor === 'direction', grey: t === 'paired' && S.pairColor === 'grey',
+    labW: function (arr, pt) { var m = 0; arr.forEach(function (s) { m = Math.max(m, String(s).length); }); return Math.round((m * pt * 0.2 + 2.5) * 10) / 10; }
+  };
+}
+function rScript(C, embed) {
+  var S = C.S, t = C.type, fam = C.fam, F = !!C.facet, PG = F ? 'panel, ' : '', P0 = F ? 'panel' : '', L = [], I = scInfo(C);
+  function add() { for (var i = 0; i < arguments.length; i++) L.push(arguments[i]); }
+  function vec(a) { return 'c(' + a.map(jq).join(', ') + ')'; }
+  function named(a) { return 'c(' + a.map(function (x) { return jq(x.label) + ' = ' + jq(x.color); }).join(', ') + ')'; }
+  function nums(a) { return 'c(' + a.map(jn).join(', ') + ')'; }
+  function lbl(a) { return a.map(function (x) { return x.label; }); }
+  var cv = C.subs ? 'sub' : 'group', cvals = C.subs ? 'sub_colors' : 'group_colors', shpA = I.shp ? ', shape = ' + cv : '', rightMM = 0, layers = [];
+  var meanBlack = fam === 'long' && (I.single || ((I.dir || I.grey) && C.groups.length > 1));
+  add('# ' + C.label + ': ' + C.yl + (C.xl ? ' by ' + C.xl : ''),
+    '# R script exported from the Data visualization lab on ' + I.day + '.',
+    '# An editable starting point: it redraws the lab\'s chart from the plotted values with the same main settings.',
+    '# Expect small differences from the lab\'s preview (point spreading, text placement). Edit the settings in',
+    '# section 2 and the layers in section 4.',
+    '# Needs: install.packages(c("ggplot2", "dplyr"))   # ggplot2 3.5 or newer',
+    '# Optional: install.packages("ragg") so the saved PNG uses the chosen font.',
+    '', 'library(ggplot2)', 'library(dplyr)', '',
+    '# ---- 1. Data ---------------------------------------------------------------------------------');
+  var chr = ['panel', 'id', 'group', 'sub', 'time'].filter(function (c) { return C.cols.indexOf(c) >= 0; });
+  var cc = (chr.length ? ',\n                      colClasses = c(' + chr.map(function (c) { return c + ' = "character"'; }).join(', ') + ')' : '') + ', na.strings = ""';
+  if (embed) add('# The plotted values (one row each) are embedded below, so this script contains the data. Share it with care.',
+    'plot_data <- read.csv(text = "' + plotDataText(C, false).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '", check.names = FALSE' + cc + ')');
+  else add('# One row per plotted value, from the lab\'s "Plot data (.csv)" export. Keep that file in the same folder',
+    '# as this script and make that folder the working directory (RStudio: Session > Set Working Directory).',
+    'plot_data <- read.csv(' + jq(C.nameBase + '-plotdata.csv') + ', check.names = FALSE, fileEncoding = "UTF-8-BOM"' + cc + ')');
+  if (fam !== 'heat') add('plot_data$group <- factor(plot_data$group, levels = ' + vec(lbl(C.groups)) + ')');
+  if (C.subs) add('plot_data$sub <- factor(plot_data$sub, levels = ' + vec(lbl(C.subs)) + ')');
+  if (C.times) add('plot_data$time <- factor(plot_data$time, levels = ' + vec(C.times) + ')');
+  if (F) add('plot_data$panel <- factor(plot_data$panel, levels = ' + vec(C.facet.levels) + ')   # panels: ' + C.facet.name);
+  // ---- settings
+  add('', '# ---- 2. Settings (edit these) ----------------------------------------------------------------');
+  if (fam !== 'heat') add('group_colors <- ' + named(C.groups));
+  if (C.subs) add('sub_colors <- ' + named(C.subs));
+  add('y_label <- ' + jq(C.yl), 'x_label <- ' + jq(C.xl));
+  if (C.title) add('title <- ' + jq(C.title));
+  if (C.key) add('key <- ' + jq(C.key) + '   # note under the chart');
+  add('fig_width_mm <- ' + jn(S.widthMm), 'fig_height_mm <- ' + jn(S.heightMm),
+    'font_family <- ' + jq(I.font) + '   # "sans" always works',
+    'font_pt <- ' + jn(S.fontPt) + '          # axis text and labels',
+    'small_pt <- ' + jn(S.smallPt) + '         # statistics, n labels, key',
+    'line_pt <- ' + jn(S.lineW) + '         # line width in points',
+    'point_mm <- ' + jn(S.ptSize) + '        # point size, about the diameter in mm',
+    'point_alpha <- ' + jn(S.ptAlpha));
+  if (I.usesEB) add('error_bars <- ' + jq(I.eb) + '   # ' + (t === 'wave' ? 'shaded band: ' : '') + '"sd", "se", "ci" (95%)' + (t === 'wave' ? '' : ', "iqr" (median and IQR)') + ' or "none"',
+    'possible_min <- ' + (I.pLo != null ? jn(I.pLo) : 'NA') + '   # lowest possible value of the measure (NA = none)',
+    'possible_max <- ' + (I.pHi != null ? jn(I.pHi) : 'NA') + '   # highest possible value (NA = none)');
+  if ((fam === 'group') && I.ptsShown) add('jitter_seed <- ' + jn(Math.max(1, Math.round(+S.jitSeed || 1))) + '   # change for a different random spread', 'spread <- ' + jn(clamp(+S.jitW || 1, 0.2, 2.5)) + '        # width of the point spread (1 = default)');
+  if (I.catX) add('show_n <- ' + (S.showN && !F ? 'TRUE' : 'FALSE') + '   # n under each x-axis label');
+  if (t === 'spag' || t === 'paired' || t === 'inter') add('mean_linetype <- ' + jq(S.meanDash || 'solid') + '   # "solid", "dashed" or "dotted"', 'mean_alpha <- ' + jn(clamp(+S.meanAlpha || 1, 0.05, 1)));
+  if (t === 'spag' || t === 'paired' || t === 'wave') add('ind_alpha <- ' + jn(clamp(S.indAlpha, 0.05, 1)) + '   # opacity of individual lines');
+  if (t === 'wave') add('show_individual <- ' + (S.wInd ? 'TRUE' : 'FALSE'));
+  if (t === 'rain' || t === 'dens') add('smoothing <- ' + jn(S.bwAdj || 1) + '   # bandwidth multiplier (1 = Silverman\'s rule)');
+  if (fam === 'xy' && !C.mod) add('method <- ' + jq(S.corr) + '   # "pearson" or "spearman"', 'sym <- ' + (S.corr === 'spearman' ? '"\\u03c1"' : '"r"'), 'show_p <- ' + (S.pVal ? 'TRUE' : 'FALSE'),
+    'show_band <- ' + (S.band ? 'TRUE' : 'FALSE'), 'band_type <- ' + jq(S.bandKind || 'ci') + '   # "ci" (95% CI of the line), "se" (+/- 1 SE) or "pi" (95% prediction interval)',
+    'band_alpha <- ' + jn(clamp(+S.bandAlpha || 0.15, 0.03, 1)), 'line_colour <- ' + jq(/^#[0-9a-f]{6}$/i.test(S.fitColor) ? S.fitColor : '#000000') + '   # one line overall',
+    'band_colour <- ' + (S.bandSame !== false ? 'NULL   # NULL = same as the line' : jq(S.bandColor)));
+  if (t === 'hist') add('bin_width <- ' + jn(C.binW), 'bin_start <- ' + jn(C.e0), 'y_type <- ' + jq(S.histY === 'pct' ? 'percent' : 'count') + '   # "count" or "percent"');
+  if (fam === 'heat') add('vars <- c(' + C.vars.map(function (v) { return jq(v.col) + ' = ' + jq(v.label); }).join(', ') + ')   # column = label',
+    'method <- ' + jq(S.corr), 'lower_only <- ' + (S.hTri !== 'full' ? 'TRUE' : 'FALSE'), 'show_values <- ' + (S.hVals ? 'TRUE' : 'FALSE'), 'show_cell_n <- ' + (S.hN ? 'TRUE' : 'FALSE'));
+  add('lw <- function(pt) pt / 2.134   # points to ggplot line widths', 'axis_pt <- max(0.5, line_pt * 0.85)',
+    'if (.Platform$OS.type == "windows" && !font_family %in% names(grDevices::windowsFonts()))',
+    '  do.call(grDevices::windowsFonts, setNames(list(grDevices::windowsFont(font_family)), font_family))');
+  function summ(by) {
+    add('summ <- plot_data %>%',
+      '  group_by(' + by + ') %>%',
+      '  summarise(n = n(), mean = mean(value), sd = sd(value), median = median(value),',
+      '            q1 = quantile(value, 0.25), q3 = quantile(value, 0.75), .groups = "drop") %>%',
+      '  mutate(se = sd / sqrt(n), ci = qt(0.975, pmax(n - 1, 1)) * se,',
+      '         center = if (error_bars == "iqr") median else mean,',
+      '         half = switch(error_bars, sd = sd, se = se, ci = ci, 0),',
+      '         lo = if (error_bars == "iqr") q1 else center - half,',
+      '         hi = if (error_bars == "iqr") q3 else center + half,',
+      '         lo = coalesce(lo, center), hi = coalesce(hi, center))   # no bar where n = 1',
+      '# Error bars stop at the possible range of the measure (drawing only).',
+      'if (!is.na(possible_min)) summ$lo <- pmax(summ$lo, possible_min)',
+      'if (!is.na(possible_max)) summ$hi <- pmin(summ$hi, possible_max)');
+  }
+  function endLabels(src, xcol, ycol, labcol, colAes) {
+    add('end_labels <- ' + src + ' %>% group_by(' + PG + labcol + ') %>% slice_max(' + xcol + ', n = 1, with_ties = FALSE) %>% ungroup()',
+      'end_labels$x_lab <- Inf');
+    layers.push('  geom_text(data = end_labels, aes(x = x_lab, y = ' + ycol + ', label = ' + labcol + (colAes ? ', colour = ' + labcol : '') + ')' + (colAes ? '' : ', colour = "black"') + ', hjust = -0.1, fontface = "bold",\n            size = font_pt / .pt, family = font_family, show.legend = FALSE)');
+  }
+  add('', '# ---- 3. Summaries and positions -------------------------------------------------------------');
+  if (fam === 'group' && t !== 'inter') {
+    if (t === 'strip' || t === 'bar') summ(PG + 'group' + (C.subs ? ', sub' : ''));
+    add('# Groups sit at x = 1, 2, 3, ...' + (C.subs ? ' Each group is split into one slot per level of the second factor.' : ''));
+    if (C.subs) add('n_sub <- nlevels(plot_data$sub)', 'slot <- 1 / n_sub', 'bw <- if (n_sub > 1) slot * 1.15 else 1   # width unit for boxes, bars and point spread', 'x_of <- function(df) as.numeric(df$group) - 0.5 + slot * (as.numeric(df$sub) - 0.5)');
+    else add('bw <- 1   # width unit for boxes, bars and point spread', 'x_of <- function(df) as.numeric(df$group)');
+    add('plot_data$x_pos <- x_of(plot_data)');
+    if (t === 'strip' || t === 'bar') add('summ$x_pos <- x_of(summ)');
+    var beside = t === 'strip' && S.sumPos === 'beside' && C.sk !== 'none';
+    var off = t === 'strip' ? (beside ? -0.08 : 0) : t === 'rain' ? -0.24 : 0, half = (t === 'strip' ? (beside ? 0.2 : 0.28) : t === 'bar' ? 0.24 : t === 'box' ? 0.2 : 0.13) * 0.9;
+    if (I.ptsShown) add((S.points === 'swarm' ? '# The lab spread the points as a beeswarm; this uses random jitter (the ggbeeswarm package can make a beeswarm).\n' : '') + 'set.seed(jitter_seed)',
+      'plot_data$x_pt <- plot_data$x_pos + ' + jn(off) + ' * bw + runif(nrow(plot_data), -1, 1) * ' + jn(half) + ' * spread * bw');
+    var ptLayer = '  geom_point(data = plot_data, aes(x = x_pt, y = value, colour = ' + cv + shpA + '), size = point_mm, alpha = point_alpha, stroke = 0)';
+    if (t === 'rain') {
+      add('cloud <- plot_data %>%', '  group_by(' + PG + 'group' + (C.subs ? ', sub' : '') + ', x_pos) %>%', '  filter(n() >= 3) %>%', '  reframe({',
+        '    k <- density(value, bw = "nrd0", adjust = smoothing, from = min(value), to = max(value), n = 61)',
+        '    tibble(y = c(min(value), k$x, max(value)), w = c(0, k$y / max(k$y), 0))', '  }) %>%', '  mutate(x = x_pos + 0.02 * bw + w * 0.4 * bw)');
+      layers.push('  geom_polygon(data = cloud, aes(x = x, y = y, group = factor(x_pos), fill = ' + cv + ', colour = ' + cv + '), alpha = 0.45, linewidth = lw(line_pt * 0.8))',
+        '  geom_boxplot(data = plot_data, aes(x = x_pos - 0.05 * bw, y = value, group = factor(x_pos)), width = 0.07 * bw, fill = "white",\n               colour = "#222222", linewidth = lw(line_pt), outlier.shape = NA)');
+      if (I.ptsShown) layers.push(ptLayer);
+    } else if (t === 'box') {
+      var om = boxOutMode(), circles = om === 'auto' || (om === 'ring' && !I.ptsShown), ring = om === 'ring' && I.ptsShown;
+      if (ring) add('plot_data <- plot_data %>% group_by(' + PG + 'x_pos) %>%', '  mutate(fence = 1.5 * (quantile(value, 0.75) - quantile(value, 0.25)),',
+        '         outlier = value < quantile(value, 0.25) - fence | value > quantile(value, 0.75) + fence) %>%', '  ungroup()');
+      layers.push('  geom_boxplot(data = plot_data, aes(x = x_pos, y = value, group = factor(x_pos), fill = ' + cv + '), width = 0.48 * bw, alpha = 0.25,\n               colour = "#222222", linewidth = lw(line_pt), coef = 1.5, ' + (circles ? 'outlier.shape = 1, outlier.size = point_mm, outlier.colour = "#222222"' : 'outlier.shape = NA') + ')');
+      if (I.ptsShown) layers.push(ptLayer);
+      if (ring) layers.push('  geom_point(data = filter(plot_data, outlier), aes(x = x_pt, y = value), shape = 21, fill = NA, colour = "black", size = point_mm * 1.9, stroke = 0.35)');
+    } else if (t === 'bar') {
+      layers.push('  geom_col(data = summ, aes(x = x_pos, y = mean, fill = ' + cv + ', colour = ' + cv + '), width = 0.64 * bw, alpha = 0.35, linewidth = lw(line_pt))');
+      if (I.ptsShown) layers.push(ptLayer);
+      layers.push('  geom_errorbar(data = filter(summ, hi > lo), aes(x = x_pos, ymin = lo, ymax = hi), width = 0.2 * bw, linewidth = lw(line_pt * 1.4), colour = "black")');
+    } else {
+      if (I.ptsShown) layers.push(ptLayer);
+      if (beside) layers.push('  geom_errorbar(data = filter(summ, hi > lo), aes(x = x_pos + 0.3 * bw, ymin = lo, ymax = hi), width = 0.14 * bw, linewidth = lw(line_pt * 1.4), colour = "black")',
+        '  geom_point(data = summ, aes(x = x_pos + 0.3 * bw, y = center), size = point_mm * 1.3, colour = "black")');
+      else if (C.sk !== 'none') layers.push('  geom_errorbar(data = filter(summ, hi > lo), aes(x = x_pos, ymin = lo, ymax = hi), width = 0.14 * bw, linewidth = lw(line_pt * 1.4), colour = "black")',
+        '  geom_segment(data = summ, aes(x = x_pos - 0.2 * bw, xend = x_pos + 0.2 * bw, y = center, yend = center), linewidth = lw(line_pt * 2.2))');
+    }
+    if (I.ptsShown || t === 'rain' || t === 'bar') layers.push('  scale_colour_manual(values = ' + cvals + ')');
+    if (t !== 'strip') layers.push('  scale_fill_manual(values = ' + cvals + ')');
+  } else if (t === 'inter') {
+    summ(PG + 'group, sub');
+    add('n_sub <- nlevels(plot_data$sub)', 'dodge <- 0.1   # horizontal offset between the lines', 'x_of <- function(df) as.numeric(df$group) + (as.numeric(df$sub) - (n_sub + 1) / 2) * dodge',
+      'plot_data$x_pos <- x_of(plot_data)', 'summ$x_pos <- x_of(summ)');
+    if (I.ptsShown) add('set.seed(jitter_seed)', 'plot_data$x_pt <- plot_data$x_pos + runif(nrow(plot_data), -1, 1) * 0.045 * spread');
+    if (!F) add('# Interaction test: the group:sub row matches the lab\'s F test (cell means vs additive model).', 'print(anova(lm(value ~ group * sub, data = plot_data)))');
+    if (I.ptsShown) layers.push('  geom_point(data = plot_data, aes(x = x_pt, y = value, colour = sub), size = point_mm * 0.75, alpha = min(0.45, point_alpha), stroke = 0)');
+    layers.push('  geom_errorbar(data = filter(summ, hi > lo), aes(x = x_pos, ymin = lo, ymax = hi, colour = sub), width = 0.08, linewidth = lw(line_pt * 1.4))',
+      '  geom_line(data = summ, aes(x = x_pos, y = center, colour = sub, group = sub), linewidth = lw(line_pt * 2.2), linetype = mean_linetype, alpha = mean_alpha)',
+      '  geom_point(data = summ, aes(x = x_pos, y = center, fill = sub), shape = 21, colour = "white", size = point_mm * 1.4, stroke = 0.3)',
+      '  scale_colour_manual(values = sub_colors)', '  scale_fill_manual(values = sub_colors)');
+    if (I.direct) { add('last_group <- levels(plot_data$group)[nlevels(plot_data$group)]'); endLabels('filter(summ, group == last_group)', 'x_pos', 'center', 'sub', true); rightMM = I.labW(lbl(C.subs), S.fontPt); }
+  } else if (fam === 'long') {
+    summ(PG + 'group, time');
+    add('n_grp <- nlevels(plot_data$group)', 'plot_data$x_pos <- as.numeric(plot_data$time)   # timepoints sit at x = 1, 2, 3, ...');
+    if (t === 'spag') add('summ$x_pos <- as.numeric(summ$time) + (as.numeric(summ$group) - (n_grp + 1) / 2) * 0.08   # small offset per group');
+    else add('summ$x_pos <- as.numeric(summ$time) + ifelse(as.numeric(summ$time) == 1, -1, 1) * (0.22 + (as.numeric(summ$group) - 1) * 0.07)   # means sit outside the lines');
+    if (I.dir) add('change <- plot_data %>% group_by(' + PG + 'id) %>%', '  summarise(change = value[time == levels(time)[2]][1] - value[time == levels(time)[1]][1], .groups = "drop")',
+      'plot_data <- plot_data %>% left_join(change, by = c(' + (F ? '"panel", ' : '') + '"id")) %>%',
+      '  mutate(direction = factor(ifelse(change > 0, "Increased", ifelse(change < 0, "Decreased", "No change")), levels = c("Increased", "Decreased", "No change")))');
+    var fixedGrey = I.single || I.grey, indAes = I.dir ? ', colour = direction' : fixedGrey ? '' : ', colour = group', indFix = fixedGrey && !I.dir ? ', colour = "#7A7A7A"' : '';
+    if (t === 'paired' || S.indLines !== false) layers.push('  geom_line(data = plot_data, aes(x = x_pos, y = value, group = id' + indAes + ')' + indFix + ', linewidth = lw(line_pt * 0.8), alpha = ind_alpha)');
+    if (t === 'paired' || S.indPts) layers.push('  geom_point(data = plot_data, aes(x = x_pos, y = value' + indAes + ')' + indFix + ', size = point_mm * 0.8, alpha = point_alpha, stroke = 0)');
+    var mA = meanBlack ? '' : ', colour = group', mF = meanBlack ? ', colour = "black"' : '';
+    layers.push('  geom_errorbar(data = filter(summ, hi > lo), aes(x = x_pos, ymin = lo, ymax = hi' + mA + ')' + mF + ', width = 0.1, linewidth = lw(line_pt * 1.4))',
+      '  geom_line(data = summ, aes(x = x_pos, y = center, group = group' + mA + ')' + mF + ', linewidth = lw(line_pt * 2.2), linetype = mean_linetype, alpha = mean_alpha)',
+      '  geom_point(data = summ, aes(x = x_pos, y = center' + (meanBlack ? '' : ', fill = group') + ')' + (meanBlack ? ', fill = "black"' : '') + ', shape = 21, colour = "white", size = point_mm * 1.4, stroke = 0.3)');
+    var indShown = t === 'paired' || S.indLines !== false || S.indPts;
+    if ((indShown && indAes) || !meanBlack) layers.push(I.dir ? '  scale_colour_manual(values = c(Increased = "#0072B2", Decreased = "#D55E00", "No change" = "#7A7A7A"))' : '  scale_colour_manual(values = group_colors)');
+    if (!meanBlack) layers.push('  scale_fill_manual(values = group_colors)');
+    if ((I.direct || (meanBlack && C.groups.length > 1 && C.sk !== 'none')) && C.groups.length > 1) { endLabels('summ', 'x_pos', 'center', 'group', !meanBlack); rightMM = I.labW(lbl(C.groups), S.fontPt); }
+  } else if (fam === 'xy' && !C.mod) {
+    var perGroup = S.fit === 'group' && !I.single, fitOn = S.fit !== 'none', byFit = [P0, perGroup ? 'group' : ''].filter(Boolean).join(', ');
+    add('fmt_p <- function(p) if (p < 0.001) "p < .001" else paste0("p = ", sub("^0", "", sprintf("%.3f", p)))');
+    if (fitOn) add('fit_band <- function(df) {', '  f <- lm(y ~ x, data = df)', '  grid <- data.frame(x = seq(min(df$x), max(df$x), length.out = 50))', '  pr <- predict(f, grid, se.fit = TRUE)',
+      '  tq <- qt(0.975, f$df.residual)', '  half <- switch(band_type, ci = tq * pr$se.fit, se = pr$se.fit, pi = tq * sqrt(pr$se.fit^2 + pr$residual.scale^2))',
+      '  data.frame(grid, fit = pr$fit, lo = pr$fit - half, hi = pr$fit + half)', '}',
+      'fit_lines <- plot_data %>% group_by(' + byFit + ') %>% filter(n() >= 3) %>% group_modify(~ fit_band(.x)) %>% ungroup()',
+      'if (is.null(band_colour)) band_colour <- line_colour');
+    add('stat_text <- function(df, prefix = "") {', '  ct <- suppressWarnings(cor.test(df$x, df$y, method = method))',
+      '  txt <- paste0(prefix, sym, " = ", sprintf("%.2f", ct$estimate))');
+    if (fitOn) add('  f <- lm(y ~ x, data = df); b <- coef(f)', '  txt <- paste0(txt, ", R\\u00b2 = ", sprintf("%.2f", summary(f)$r.squared))');
+    add('  txt <- paste0(txt, ", n = ", nrow(df), if (show_p) paste0(", ", fmt_p(ct$p.value)) else "")');
+    if (fitOn) add('  txt <- paste0(txt, "\\n", "y = ", signif(b[2], 3), "x ", ifelse(b[1] < 0, "- ", "+ "), signif(abs(b[1]), 3))');
+    add('  txt', '}');
+    if (perGroup) add('stats_lab <- plot_data %>% group_by(' + P0 + ') %>%', '  group_modify(~ data.frame(label = paste(vapply(levels(droplevels(.x$group)), function(g) stat_text(.x[.x$group == g, ], paste0(g, ": ")), ""), collapse = "\\n"))) %>% ungroup()');
+    else add('stats_lab <- plot_data %>% group_by(' + P0 + ') %>% group_modify(~ data.frame(label = stat_text(.x))) %>% ungroup()');
+    if (perGroup && !F) add('# Do the slopes differ between groups? (the lab\'s "Slopes differ?" test)', 'print(anova(lm(y ~ x + group, data = plot_data), lm(y ~ x * group, data = plot_data)))');
+    if (fitOn) layers.push(perGroup ? (S.bandSame !== false ? '  (if (show_band) geom_ribbon(data = fit_lines, aes(x = x, ymin = lo, ymax = hi, fill = group, group = group), alpha = band_alpha))' : '  (if (show_band) geom_ribbon(data = fit_lines, aes(x = x, ymin = lo, ymax = hi, group = group), fill = band_colour, alpha = band_alpha))')
+      : '  (if (show_band) geom_ribbon(data = fit_lines, aes(x = x, ymin = lo, ymax = hi), fill = band_colour, alpha = band_alpha))');
+    layers.push('  geom_point(data = plot_data, aes(x = x, y = y, colour = group' + (I.shp ? ', shape = group' : '') + '), size = point_mm, alpha = point_alpha, stroke = 0)');
+    if (fitOn) layers.push(perGroup ? '  geom_line(data = fit_lines, aes(x = x, y = fit, colour = group), linewidth = lw(line_pt * 1.8))' : '  geom_line(data = fit_lines, aes(x = x, y = fit), colour = line_colour, linewidth = lw(line_pt * 1.8))');
+    layers.push('  scale_colour_manual(values = group_colors)');
+    if (perGroup && fitOn && S.bandSame !== false) layers.push('  scale_fill_manual(values = group_colors)');
+    if (S.stats !== 'none') statsLayer();
+    if (perGroup && fitOn && I.direct) { endLabels('fit_lines', 'x', 'fit', 'group', true); rightMM = I.labW(lbl(C.groups), S.fontPt); }
+  } else if (C.mod) {
+    add('moderator_name <- ' + jq(C.mName), 'fmt_p <- function(p) if (p < 0.001) "p < .001" else paste0("p = ", sub("^0", "", sprintf("%.3f", p)))',
+      'mod_lines <- function(df) {', '  f <- lm(y ~ x * moderator, data = df)', '  m <- mean(df$moderator); s <- sd(df$moderator)',
+      '  out <- expand.grid(x = range(df$x), k = c(-1, 0, 1))', '  out$moderator <- m + out$k * s', '  out$y <- predict(f, out)',
+      '  out$label <- paste0(c("-1 SD", "Mean", "+1 SD")[out$k + 2], " (", signif(out$moderator, 3), ")")', '  out', '}',
+      'slopes <- plot_data %>% group_by(' + P0 + ') %>% group_modify(~ mod_lines(.x)) %>% ungroup()',
+      'mod_text <- function(df) {', '  co <- summary(lm(y ~ x * moderator, data = df))$coefficients',
+      '  paste0("Moderator: ", moderator_name, " (n = ", nrow(df), ")\\nX \\u00d7 moderator: b = ", signif(co["x:moderator", 1], 3), ", ", fmt_p(co["x:moderator", 4]))', '}',
+      'stats_lab <- plot_data %>% group_by(' + P0 + ') %>% group_modify(~ data.frame(label = mod_text(.x))) %>% ungroup()');
+    if (!F) add('print(summary(lm(y ~ x * moderator, data = plot_data)))   # simple slopes model');
+    layers.push('  geom_point(data = plot_data, aes(x = x, y = y, fill = moderator), shape = 21, colour = "transparent", size = point_mm * 1.1, alpha = point_alpha)',
+      '  scale_fill_gradient2(low = "#D55E00", mid = "#BBBBBB", high = "#0072B2", midpoint = median(plot_data$moderator), guide = "none")',
+      '  geom_line(data = slopes, aes(x = x, y = y, colour = factor(k), group = factor(k)), linewidth = lw(line_pt * 1.8))',
+      '  scale_colour_manual(values = c("-1" = "#D55E00", "0" = "#555555", "1" = "#0072B2"), labels = c("-1" = "-1 SD", "0" = "Mean", "1" = "+1 SD"))');
+    if (S.stats !== 'none') statsLayer();
+    if (S.labels !== 'none' && S.labels !== 'legend') { add('end_labels <- slopes %>% group_by(' + PG + 'k) %>% slice_max(x, n = 1, with_ties = FALSE) %>% ungroup()', 'end_labels$x_lab <- Inf');
+      layers.push('  geom_text(data = end_labels, aes(x = x_lab, y = y, label = label, colour = factor(k)), hjust = -0.1, fontface = "bold", size = font_pt / .pt, family = font_family, show.legend = FALSE)'); rightMM = I.labW(['+1 SD (00.000)'], S.fontPt); }
+  } else if (fam === 'ba') {
+    var d = C.dec;
+    add('plot_data <- plot_data %>% mutate(mean_ab = (a + b) / 2, diff_ab = a - b)   # difference = ' + C.xName + ' - ' + C.yName,
+      'ba <- plot_data %>% group_by(' + P0 + ') %>% summarise(n = n(), bias = mean(diff_ab), sd_diff = sd(diff_ab), .groups = "drop") %>%',
+      '  mutate(lower = bias - 1.96 * sd_diff, upper = bias + 1.96 * sd_diff)',
+      'ba_lines <- bind_rows(',
+      '  mutate(ba, value = upper, type = "limit", label = sprintf("+1.96 SD: %.' + d + 'f", upper)),',
+      '  mutate(ba, value = bias, type = "bias", label = sprintf("Bias: %.' + d + 'f", bias)),',
+      '  mutate(ba, value = lower, type = "limit", label = sprintf("-1.96 SD: %.' + d + 'f", lower)))',
+      'ba_lines$x_lab <- Inf', 'print(ba)');
+    if (!F) add('print(summary(lm(diff_ab ~ mean_ab, data = plot_data))$coefficients)   # proportional bias: slope of difference on mean');
+    layers.push('  geom_hline(yintercept = 0, colour = "#AAAAAA", linewidth = lw(line_pt * 0.8))',
+      '  geom_point(data = plot_data, aes(x = mean_ab, y = diff_ab, colour = group' + (I.shp ? ', shape = group' : '') + '), size = point_mm, alpha = point_alpha, stroke = 0)',
+      '  geom_hline(data = ba_lines, aes(yintercept = value, linetype = type), linewidth = lw(line_pt * 1.4), show.legend = FALSE)',
+      '  scale_linetype_manual(values = c(bias = "solid", limit = "dashed"))',
+      '  geom_text(data = ba_lines, aes(x = x_lab, y = value, label = label), hjust = -0.05, size = small_pt / .pt, family = font_family)',
+      '  scale_colour_manual(values = group_colors)');
+    rightMM = I.labW(['-1.96 SD: -000.' + '0'.repeat(d)], S.smallPt);
+  } else if (t === 'hist') {
+    var multiH = !I.single;
+    add('counts <- plot_data %>%', '  mutate(bin = floor((value - bin_start) / bin_width + 1e-9)) %>%', '  count(' + PG + 'group, bin, name = "count") %>%',
+      '  group_by(' + PG + 'group) %>% mutate(percent = 100 * count / sum(count)) %>% ungroup() %>%',
+      '  mutate(xmin = bin_start + bin * bin_width, xmax = xmin + bin_width, height = if (y_type == "percent") percent else count)');
+    layers.push(multiH ? '  geom_rect(data = counts, aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = height, fill = group, colour = group), alpha = 0.35, linewidth = lw(line_pt * 1.2))'
+      : '  geom_rect(data = counts, aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = height, fill = group), colour = "white", linewidth = lw(0.4), alpha = 0.7)',
+      '  scale_fill_manual(values = group_colors)');
+    if (multiH) layers.push('  scale_colour_manual(values = group_colors)');
+  } else if (t === 'dens') {
+    if (C.xAxis) add('x_from <- ' + jn(C.xAxis.lo) + '; x_to <- ' + jn(C.xAxis.hi) + '   # range the curves are drawn over');
+    else add('x_from <- min(plot_data$value) - 2.5 * bw.nrd0(plot_data$value) * smoothing', 'x_to <- max(plot_data$value) + 2.5 * bw.nrd0(plot_data$value) * smoothing');
+    add('dens <- plot_data %>%', '  group_by(' + PG + 'group) %>% filter(n() >= 2) %>%', '  reframe({', '    k <- density(value, bw = "nrd0", adjust = smoothing, from = x_from, to = x_to, n = 121)',
+      '    tibble(x = k$x, density = k$y)', '  })', 'print(plot_data %>% group_by(group) %>% summarise(bandwidth = bw.nrd0(value) * smoothing))   # report the bandwidth');
+    layers.push('  geom_area(data = dens, aes(x = x, y = density, fill = group, group = group), alpha = ' + (I.single ? '0.3' : '0.18') + ', position = "identity")',
+      '  geom_line(data = dens, aes(x = x, y = density, colour = group), linewidth = lw(line_pt * 1.6))', '  scale_colour_manual(values = group_colors)', '  scale_fill_manual(values = group_colors)');
+    if (I.direct) { add('peaks <- dens %>% group_by(' + PG + 'group) %>% slice_max(density, n = 1, with_ties = FALSE) %>% ungroup()');
+      layers.push('  geom_text(data = peaks, aes(x = x, y = density, label = group, colour = group), vjust = -0.6, fontface = "bold", size = font_pt / .pt, family = font_family, show.legend = FALSE)'); }
+  } else if (t === 'qq') {
+    add('qq <- plot_data %>%', '  group_by(' + PG + 'group) %>% filter(n() >= 3) %>%', '  arrange(value, .by_group = TRUE) %>%',
+      '  mutate(z = qnorm((row_number() - 0.375) / (n() + 0.25)), m = mean(value), s = sd(value)) %>%   # Blom plotting positions', '  ungroup()',
+      'ref <- distinct(qq, ' + PG + 'group, m, s)   # reference line: mean + SD * z');
+    layers.push('  geom_abline(data = ref, aes(intercept = m, slope = s' + (I.single ? '' : ', colour = group') + ')' + (I.single ? ', colour = "black"' : '') + ', linetype = "dashed", linewidth = lw(line_pt * 1.2))',
+      '  geom_point(data = qq, aes(x = z, y = value, colour = group' + (I.shp ? ', shape = group' : '') + '), size = point_mm, alpha = point_alpha, stroke = 0)', '  scale_colour_manual(values = group_colors)');
+  } else if (t === 'wave') {
+    summ(PG + 'group, x');
+    layers.push('  (if (show_individual) geom_line(data = plot_data, aes(x = x, y = value, group = id' + (I.single ? '' : ', colour = group') + ')' + (I.single ? ', colour = "#7A7A7A"' : '') + ', linewidth = lw(line_pt * 0.6), alpha = ind_alpha))',
+      '  geom_ribbon(data = filter(summ, n >= 2, hi > lo), aes(x = x, ymin = lo, ymax = hi, fill = group, group = group), alpha = ' + (I.single ? '0.25' : '0.2') + ')',
+      '  geom_line(data = summ, aes(x = x, y = mean, colour = group), linewidth = lw(line_pt * 1.8))', '  scale_colour_manual(values = group_colors)', '  scale_fill_manual(values = group_colors)');
+    if (I.direct) { endLabels('summ', 'x', 'mean', 'group', true); rightMM = I.labW(lbl(C.groups), S.fontPt); }
+  } else if (fam === 'heat') {
+    add('heat_cells <- function(df) {', '  X <- as.matrix(df[names(vars)])', '  r <- suppressWarnings(cor(X, use = "pairwise.complete.obs", method = method))',
+      '  n <- crossprod(!is.na(X))   # pairwise n', '  cells <- expand.grid(i = seq_along(vars), j = seq_along(vars))',
+      '  cells$r <- r[cbind(cells$i, cells$j)]', '  cells$n <- n[cbind(cells$i, cells$j)]', '  cells', '}',
+      'cells <- plot_data %>% group_by(' + P0 + ') %>% group_modify(~ heat_cells(.x)) %>% ungroup()',
+      'if (lower_only) cells <- filter(cells, j < i)', 'cells$r[cells$i == cells$j] <- NA',
+      'cells <- cells %>% mutate(row = factor(vars[i], levels = rev(vars)), col = factor(vars[j], levels = vars),',
+      '  label = ifelse(is.na(r) | !show_values, "", sub("^(-?)0\\\\.", "\\\\1.", sprintf("%.2f", r))),',
+      '  label = ifelse(show_cell_n & !is.na(r), paste0(label, ifelse(label == "", "", "\\n"), "n = ", n), label),',
+      '  ink = ifelse(!is.na(r) & abs(r) >= 0.7, "white", "black"))');
+    layers.push('  geom_tile(aes(x = col, y = row, fill = r), colour = "white", linewidth = lw(0.85))',
+      '  geom_text(aes(x = col, y = row, label = label, colour = ink), size = small_pt / .pt, family = font_family, lineheight = 0.9)',
+      '  scale_colour_identity()',
+      '  scale_fill_gradientn(colours = c("#2166AC", "#67A9CF", "#D1E5F0", "#F7F7F7", "#FDDBC7", "#EF8A62", "#B2182B"), limits = c(-1, 1),\n                       breaks = c(-1, -0.5, 0, 0.5, 1), na.value = "#E6E6E6", name = ' + (S.corr === 'spearman' ? '"\\u03c1"' : '"r"') + ')',
+      '  coord_fixed()');
+  }
+  function statsLayer() {
+    var pos = S.stats, top = pos.charAt(0) === 't', h = pos.charAt(1);
+    var xv = h === 'l' ? '-Inf' : h === 'r' ? 'Inf' : (C.xAxis ? jn((C.xAxis.lo + C.xAxis.hi) / 2) : 'mean(range(plot_data$x))');
+    add('stats_lab$x <- ' + xv + '; stats_lab$y <- ' + (top ? 'Inf' : '-Inf') + '   # statistics text position');
+    layers.push('  geom_text(data = stats_lab, aes(x = x, y = y, label = label), hjust = ' + (h === 'l' ? '-0.04' : h === 'r' ? '1.04' : '0.5') + ', vjust = ' + (top ? '1.3' : '-0.4') + ',\n            size = small_pt / .pt, family = font_family, lineheight = 0.95)');
+  }
+  // ---- plot
+  add('', '# ---- 4. Plot ---------------------------------------------------------------------------------');
+  add('p <- ggplot(' + (fam === 'heat' ? 'cells' : '') + ') +\n' + layers.join(' +\n'));
+  if (I.shp && fam !== 'heat' && !C.mod) add('p <- p + scale_shape_manual(values = rep_len(c(16, 17, 15, 18, 25), nlevels(plot_data$' + (fam === 'group' ? cv : 'group') + ')))');
+  if (I.catX) {
+    var catVar = fam === 'long' ? 'time' : 'group';
+    add('x_labels <- levels(plot_data$' + catVar + ')',
+      'if (show_n) x_labels <- paste0(x_labels, "\\nn = ", as.vector(table(plot_data$' + catVar + ')))',
+      'p <- p + scale_x_continuous(breaks = seq_along(x_labels), labels = x_labels, limits = c(0.5, length(x_labels) + 0.5), expand = c(0, 0))');
+  }
+  if (fam !== 'heat') {
+    var co = [];
+    if (!I.catX && C.xAxis) co.push('xlim = ' + nums([C.xAxis.lo, C.xAxis.hi]));
+    if (C.yAxis) co.push('ylim = ' + nums([C.yAxis.lo, C.yAxis.hi]));
+    if (co.length) co.push('expand = FALSE');
+    if (rightMM) co.push('clip = "off"');
+    if (C.yAxis || (!I.catX && C.xAxis)) add('# Axis ranges and ticks copied from the lab. Delete these lines to let R choose.');
+    if (C.yAxis) add('p <- p + scale_y_continuous(breaks = ' + nums(C.yAxis.ticks) + ', labels = function(b) formatC(b, format = "f", digits = ' + C.yAxis.dec + '))');
+    if (!I.catX && C.xAxis) add('p <- p + scale_x_continuous(breaks = ' + nums(C.xAxis.ticks) + ', labels = function(b) formatC(b, format = "f", digits = ' + C.xAxis.dec + '))');
+    if (co.length) add('p <- p + coord_cartesian(' + co.join(', ') + ')');
+    add('p <- p + labs(x = x_label, y = y_label' + (C.title ? ', title = title' : '') + (C.key ? ', caption = key' : '') + ')');
+  } else add('p <- p + labs(x = NULL, y = NULL' + (C.title ? ', title = title' : '') + ')');
+  if (F) add('p <- p + facet_wrap(~ panel, ncol = ' + C.facet.cols + (C.facet.shared ? '' : ', scales = "free"') + ')');
+  // ---- theme
+  var th = [], tY = S.ticksY || 'out', tX = S.ticksX || 'out', lp = I.lp;
+  th.push('    axis.text = element_text(size = font_pt, colour = "black")', '    axis.title = element_text(size = font_pt)');
+  if (fam === 'heat') th.push('    axis.line = element_blank()', '    axis.ticks = element_blank()', '    axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1)', '    legend.position = "right"', '    legend.title = element_text(size = font_pt)', '    legend.key.height = unit(8, "mm")', '    legend.key.width = unit(2.5, "mm")');
+  else {
+    th.push('    axis.line = element_line(linewidth = lw(axis_pt), colour = "black")');
+    th.push('    axis.ticks.y = ' + (tY === 'none' ? 'element_blank()' : 'element_line(linewidth = lw(axis_pt), colour = "black")'), '    axis.ticks.length.y = unit(' + (tY === 'in' ? '-1.5' : tY === 'none' ? '0' : '1.5') + ', "mm")');
+    th.push('    axis.ticks.x = ' + (tX === 'none' ? 'element_blank()' : 'element_line(linewidth = lw(axis_pt), colour = "black")'), '    axis.ticks.length.x = unit(' + (tX === 'in' ? '-1.5' : tX === 'none' ? '0' : '1.5') + ', "mm")');
+    th.push('    legend.title = element_blank()', '    legend.text = element_text(size = font_pt)', '    legend.key.size = unit(3.5, "mm")');
+    var showLeg = I.legendOn || (I.dir && C.mode !== 'none') || (C.mod && S.labels === 'legend');
+    if (!showLeg) th.push('    legend.position = "none"');
+    else if (lp.side === 'inside') { var lx = lp.al.charAt(1) === 'l' ? '0.02' : '0.98', ly = lp.al.charAt(0) === 't' ? '0.98' : '0.02', jx = lx === '0.02' ? '0' : '1', jy = ly === '0.02' ? '0' : '1';
+      th.push('    legend.position = "inside"', '    legend.position.inside = c(' + lx + ', ' + ly + ')', '    legend.justification = c(' + jx + ', ' + jy + ')', '    legend.background = element_rect(fill = alpha("white", 0.85), colour = "#BDBDBD", linewidth = lw(0.6))'); }
+    else if (lp.side === 'right') th.push('    legend.position = "right"', '    legend.justification = ' + jq(lp.al === 'top' ? 'top' : 'center'));
+    else th.push('    legend.position = ' + jq(lp.side), '    legend.justification = ' + jq(lp.al), '    legend.direction = "horizontal"');
+    if (S.grid) th.push('    panel.grid.major.y = element_line(colour = "#E3E3E3", linewidth = lw(0.35))');
+  }
+  th.push('    plot.title = element_text(face = "bold", size = font_pt + 1)', '    plot.title.position = "plot"', '    plot.caption = element_text(size = small_pt, hjust = 0, colour = "#333333")', '    plot.caption.position = "plot"',
+    '    strip.background = element_blank()', '    strip.text = element_text(face = "bold", size = font_pt)', '    plot.margin = margin(2, ' + jn(2 + rightMM) + ', 2, 2, unit = "mm")');
+  add('', '# ---- 5. Theme ---------------------------------------------------------------------------------',
+    'p <- p + theme_classic(base_size = font_pt, base_family = font_family) +', '  theme(\n' + th.join(',\n') + '\n  )');
+  add('', '# ---- 6. Show and save -------------------------------------------------------------------------', 'if (interactive()) print(p)   # shows the plot in RStudio',
+    'png_device <- if (requireNamespace("ragg", quietly = TRUE)) ragg::agg_png else "png"',
+    'ggsave(' + jq(C.nameBase + '.png') + ', p, width = fig_width_mm, height = fig_height_mm, units = "mm", dpi = ' + (+S.dpi || 600) + ', bg = "white", device = png_device)',
+    '# Vector file: install.packages("svglite"), then ggsave(' + jq(C.nameBase + '.svg') + ', p, width = fig_width_mm, height = fig_height_mm, units = "mm")');
+  return L.join('\n') + '\n';
+}
+function pyScript(C, embed) {
+  var S = C.S, t = C.type, fam = C.fam, F = !!C.facet, L = [], I = scInfo(C);
+  function add() { for (var i = 0; i < arguments.length; i++) L.push(arguments[i]); }
+  function plist(a) { return '[' + a.map(jq).join(', ') + ']'; }
+  function pdict(a) { return '{' + a.map(function (x) { return jq(x.label) + ': ' + jq(x.color); }).join(', ') + '}'; }
+  function pn(v) { return isFinite(v) ? String(+(+v).toPrecision(12)) : 'None'; }
+  function pnums(a) { return '[' + a.map(pn).join(', ') + ']'; }
+  function lbl(a) { return a.map(function (x) { return x.label; }); }
+  function pb(b) { return b ? 'True' : 'False'; }
+  var meanBlack = fam === 'long' && (I.single || ((I.dir || I.grey) && C.groups.length > 1));
+  add('"""' + C.label + ': ' + C.yl.replace(/"""/g, '') + (C.xl ? ' by ' + C.xl.replace(/"""/g, '') : ''), '',
+    'Python script exported from the Data visualization lab on ' + I.day + '.',
+    'An editable starting point: it redraws the lab\'s chart from the plotted values with the same main settings.',
+    'Expect small differences from the lab\'s preview (point spreading, text placement). Edit the settings in',
+    'section 2 and the drawing in section 4.',
+    'Needs: pip install numpy pandas matplotlib scipy', '"""');
+  if (embed) add('import io');
+  add('import numpy as np', 'import pandas as pd', 'import matplotlib.pyplot as plt', 'from matplotlib.colors import to_rgba, LinearSegmentedColormap, TwoSlopeNorm, Normalize',
+    'from matplotlib.cm import ScalarMappable', 'from matplotlib.lines import Line2D', 'from matplotlib.patches import Patch, Rectangle', 'from matplotlib.ticker import FormatStrFormatter', 'from scipy import stats', '',
+    '# ---- 1. Data ---------------------------------------------------------------------------------');
+  var chr = ['panel', 'id', 'group', 'sub', 'time'].filter(function (c) { return C.cols.indexOf(c) >= 0; });
+  var rd = 'dtype={' + chr.map(function (c) { return jq(c) + ': str'; }).join(', ') + '}, keep_default_na=False, na_values=[""]';
+  if (embed) add('# The plotted values (one row each) are embedded below, so this script contains the data. Share it with care.',
+    'plot_data = pd.read_csv(io.StringIO("""\\', plotDataText(C, false).replace(/\\/g, '\\\\').replace(/"""/g, '\\"\\"\\"') + '"""), ' + rd + ')');
+  else add('# One row per plotted value, from the lab\'s "Plot data (.csv)" export. Keep that file in the same folder as',
+    '# this script and run the script from that folder.', 'plot_data = pd.read_csv(' + jq(C.nameBase + '-plotdata.csv') + ', encoding="utf-8-sig", ' + rd + ')');
+  if (fam !== 'heat') add('group_levels = ' + plist(lbl(C.groups)));
+  if (C.subs) add('sub_levels = ' + plist(lbl(C.subs)));
+  if (C.times) add('time_levels = ' + plist(C.times));
+  if (F) add('panel_levels = ' + plist(C.facet.levels) + '   # panels: ' + C.facet.name);
+  add('', '# ---- 2. Settings (edit these) ----------------------------------------------------------------');
+  if (fam !== 'heat') add('group_colors = ' + pdict(C.groups));
+  if (C.subs) add('sub_colors = ' + pdict(C.subs));
+  add('y_label = ' + jq(C.yl), 'x_label = ' + jq(C.xl), 'title = ' + jq(C.title), 'key = ' + jq(C.key) + '   # note under the chart ("" = none)',
+    'fig_width_mm, fig_height_mm = ' + pn(S.widthMm) + ', ' + pn(S.heightMm), 'font_family = ' + jq(I.font),
+    'font_pt = ' + pn(S.fontPt) + '          # axis text and labels', 'small_pt = ' + pn(S.smallPt) + '         # statistics, n labels, key',
+    'line_pt = ' + pn(S.lineW) + '         # line width in points', 'point_mm = ' + pn(S.ptSize) + '        # point diameter in mm', 'point_alpha = ' + pn(S.ptAlpha),
+    'use_shapes = ' + pb(I.shp) + '      # a different marker per group', 'grid = ' + pb(!!S.grid) + '           # light horizontal grid lines',
+    'ticks = {"y": ' + jq(S.ticksY || 'out') + ', "x": ' + jq(S.ticksX || 'out') + '}   # "out", "in" or "none"',
+    'legend = ' + jq(I.legendOn || (I.dir && C.mode !== 'none') || (C.mod && S.labels === 'legend') ? S.legPos : 'none') + '   # "top-left", "bottom-center", "right-top", "in-tr", ... or "none"',
+    'direct_labels = ' + pb(I.direct) + '   # label lines or groups at their ends instead of a legend');
+  if (I.usesEB) add('error_bars = ' + jq(I.eb) + '   # "sd", "se", "ci" (95%)' + (t === 'wave' ? '' : ', "iqr" (median and IQR)') + ' or "none"',
+    'possible_min = ' + (I.pLo != null ? pn(I.pLo) : 'None') + '   # lowest possible value of the measure (None = none)', 'possible_max = ' + (I.pHi != null ? pn(I.pHi) : 'None'));
+  if (fam === 'group') add('show_points = ' + pb(I.ptsShown), 'jitter_seed = ' + Math.max(1, Math.round(+S.jitSeed || 1)) + '   # change for a different random spread', 'spread = ' + pn(clamp(+S.jitW || 1, 0.2, 2.5)) + '   # width of the point spread (1 = default)');
+  if (I.catX) add('show_n = ' + pb(S.showN && !F) + '   # n under each x-axis label');
+  if (t === 'spag' || t === 'paired' || t === 'inter') add('mean_linestyle = ' + jq({ solid: '-', dashed: '--', dotted: ':' }[S.meanDash || 'solid']) + '   # "-", "--" or ":"', 'mean_alpha = ' + pn(clamp(+S.meanAlpha || 1, 0.05, 1)));
+  if (t === 'spag' || t === 'paired' || t === 'wave') add('ind_alpha = ' + pn(clamp(S.indAlpha, 0.05, 1)));
+  if (t === 'spag' || t === 'paired') add('show_lines = ' + pb(t === 'paired' || S.indLines !== false), 'show_visit_points = ' + pb(t === 'paired' || !!S.indPts), 'line_colors = ' + jq(I.dir ? 'direction' : (I.single || I.grey) ? 'grey' : 'group') + '   # "group", "grey" or "direction"');
+  if (t === 'wave') add('show_individual = ' + pb(!!S.wInd));
+  if (t === 'rain' || t === 'dens') add('smoothing = ' + pn(S.bwAdj || 1) + '   # bandwidth multiplier (1 = Silverman\'s rule)');
+  if (t === 'box') { var om = boxOutMode(); add('outliers = ' + jq(om === 'ring' ? 'ring' : om === 'hide' ? 'hide' : (I.ptsShown ? 'none' : 'circles')) + '   # "circles", "ring" (circle the points) or "hide"/"none"'); }
+  if (t === 'strip') add('summary_beside = ' + pb(S.sumPos === 'beside'));
+  if (fam === 'xy' && !C.mod) add('fit = ' + jq(S.fit === 'group' && I.single ? 'overall' : S.fit) + '   # "overall", "group" or "none"', 'method = ' + jq(S.corr), 'show_p = ' + pb(!!S.pVal),
+    'show_band = ' + pb(!!S.band), 'band_type = ' + jq(S.bandKind || 'ci') + '   # "ci" (95% CI of the line), "se" (+/- 1 SE) or "pi" (95% prediction interval)', 'band_alpha = ' + pn(clamp(+S.bandAlpha || 0.15, 0.03, 1)),
+    'line_color = ' + jq(/^#[0-9a-f]{6}$/i.test(S.fitColor) ? S.fitColor : '#000000'), 'band_color = ' + (S.bandSame !== false ? 'None   # None = same as the line' : jq(S.bandColor)));
+  if (fam === 'xy' || t === 'inter') add('stats_pos = ' + jq(S.stats) + '   # "tl", "tc", "tr", "bl", "bc", "br" or "none"');
+  if (C.mod) add('moderator_name = ' + jq(C.mName));
+  if (t === 'hist') add('bin_width = ' + pn(C.binW), 'bin_start = ' + pn(C.e0), 'y_type = ' + jq(S.histY === 'pct' ? 'percent' : 'count'));
+  if (t === 'dens') add('x_from, x_to = ' + (C.xAxis ? pn(C.xAxis.lo) + ', ' + pn(C.xAxis.hi) : 'None, None') + '   # range the curves are drawn over (None = data range +/- 2.5 bandwidths)');
+  if (fam === 'ba') add('decimals = ' + C.dec);
+  if (fam === 'heat') add('vars = {' + C.vars.map(function (v) { return jq(v.col) + ': ' + jq(v.label); }).join(', ') + '}   # column: label',
+    'method = ' + jq(S.corr), 'lower_only = ' + pb(S.hTri !== 'full'), 'show_values = ' + pb(!!S.hVals), 'show_cell_n = ' + pb(!!S.hN));
+  add('# Axis ranges and ticks copied from the lab (None = let matplotlib choose).',
+    'y_range = ' + (C.yAxis && fam !== 'heat' ? '(' + pn(C.yAxis.lo) + ', ' + pn(C.yAxis.hi) + ')' : 'None') + '; y_ticks = ' + (C.yAxis && fam !== 'heat' ? pnums(C.yAxis.ticks) : 'None') + '; y_dec = ' + (C.yAxis ? C.yAxis.dec : 0),
+    'x_range = ' + (!I.catX && C.xAxis && fam !== 'heat' ? '(' + pn(C.xAxis.lo) + ', ' + pn(C.xAxis.hi) + ')' : 'None') + '; x_ticks = ' + (!I.catX && C.xAxis && fam !== 'heat' ? pnums(C.xAxis.ticks) : 'None') + '; x_dec = ' + (C.xAxis ? C.xAxis.dec : 0));
+  add('', '# ---- 3. Helpers --------------------------------------------------------------------------------',
+    'MM = 1 / 25.4                       # inches per mm', 'PT = 72 / 25.4                      # points per mm', 'axis_pt = max(0.5, line_pt * 0.85)',
+    'MARKERS = ["o", "^", "s", "D", "v"]', 'rng = np.random.default_rng(' + (fam === 'group' ? 'jitter_seed' : '1') + ')', '',
+    'def area(mm):', '    """Marker size for scatter(): an area in points squared."""', '    return (mm * PT) ** 2', '',
+    'def summarise(v):', '    v = np.asarray(v, dtype=float)', '    v = v[~np.isnan(v)]', '    n = v.size',
+    '    s = dict(n=n, mean=np.nan, sd=np.nan, se=np.nan, ci=np.nan, median=np.nan, q1=np.nan, q3=np.nan)', '    if n == 0:', '        return s',
+    '    s["mean"] = v.mean()', '    s["q1"], s["median"], s["q3"] = np.percentile(v, [25, 50, 75])   # same as R type 7 / Excel PERCENTILE.INC',
+    '    if n > 1:', '        s["sd"] = v.std(ddof=1)', '        s["se"] = s["sd"] / np.sqrt(n)', '        s["ci"] = stats.t.ppf(0.975, n - 1) * s["se"]', '    return s', '');
+  if (I.usesEB) add('def error_bar(s):', '    """Center, lower and upper end of the error bar or band for the chosen error_bars."""',
+    '    c = s["median"] if error_bars == "iqr" else s["mean"]', '    half = {"sd": s["sd"], "se": s["se"], "ci": s["ci"]}.get(error_bars)',
+    '    if error_bars == "iqr":', '        lo, hi = s["q1"], s["q3"]', '    elif half is not None and np.isfinite(half):', '        lo, hi = c - half, c + half', '    else:', '        lo = hi = c',
+    '    if possible_min is not None:', '        lo = max(lo, possible_min)', '    if possible_max is not None:', '        hi = min(hi, possible_max)', '    return c, lo, hi', '');
+  if (t === 'rain' || t === 'dens') add('def kde(v, grid, adjust=1.0):', '    """Gaussian kernel density with Silverman\'s rule (R\'s bw.nrd0) times adjust."""', '    v = np.asarray(v, dtype=float)',
+    '    q1, q3 = np.percentile(v, [25, 75])', '    spread = min(v.std(ddof=1), (q3 - q1) / 1.34) or v.std(ddof=1) or 1.0', '    bw = 0.9 * spread * v.size ** -0.2 * adjust',
+    '    u = (grid[:, None] - v[None, :]) / bw', '    return np.exp(-0.5 * u ** 2).sum(axis=1) / (v.size * bw * np.sqrt(2 * np.pi)), bw', '');
+  if (fam === 'xy' || t === 'inter' || fam === 'ba') add('def fmt_p(p):', '    return "p < .001" if p < 0.001 else "p = " + f"{p:.3f}".lstrip("0")', '');
+  if (fam === 'xy' || t === 'inter') add('def stats_text(ax, text):', '    if stats_pos == "none" or not text:', '        return', '    top, h = stats_pos[0] == "t", stats_pos[1]',
+    '    x = {"l": 0.02, "c": 0.5, "r": 0.98}[h]', '    ax.text(x, 0.98 if top else 0.02, text, transform=ax.transAxes, ha={"l": "left", "c": "center", "r": "right"}[h],',
+    '            va="top" if top else "bottom", fontsize=small_pt, linespacing=1.2)', '');
+  add('def end_label(ax, y, text, color):', '    """Direct label just right of the plot area."""',
+    '    ax.annotate(text, xy=(1, y), xycoords=("axes fraction", "data"), xytext=(4, 0), textcoords="offset points",',
+    '                va="center", ha="left", color=color, fontweight="bold", fontsize=font_pt, annotation_clip=False)', '');
+  add('def marker_for(i):', '    return MARKERS[i % len(MARKERS)] if use_shapes else "o"', '');
+  // ---- drawing
+  add('', '# ---- 4. Drawing (one panel) -----------------------------------------------------------------', 'def draw_panel(ax, d):');
+  if (fam === 'group' && t !== 'inter') {
+    var beside = t === 'strip' && C.sk !== 'none';
+    var offB = t === 'rain' ? -0.24 : 0, halfB = (t === 'bar' ? 0.24 : t === 'box' ? 0.2 : t === 'rain' ? 0.13 : 0.28) * 0.9;
+    add('    subs = sub_levels if ' + pb(!!C.subs) + ' else [None]', '    n_sub = len(subs)', '    slot = 1 / n_sub', '    bw = slot * 1.15 if n_sub > 1 else 1.0   # width unit for boxes, bars and point spread',
+      '    for gi, g in enumerate(group_levels):', '        for si, s in enumerate(subs):', '            sel = d["group"] == g', '            if s is not None:', '                sel &= d["sub"] == s',
+      '            v = d.loc[sel, "value"].to_numpy(dtype=float)', '            if v.size == 0:', '                continue',
+      '            x = gi + 1 - 0.5 + slot * (si + 0.5) if s is not None else gi + 1',
+      '            col = sub_colors[s] if s is not None else group_colors[g]', '            mk = marker_for(si if s is not None else gi)');
+    if (t === 'strip') add('            off, half = ((-0.08, 0.2) if summary_beside and error_bars != "none" else (0.0, 0.28))', '            half *= 0.9');
+    else add('            off, half = ' + jn(offB) + ', ' + jn(halfB));
+    add('            xp = x + off * bw + rng.uniform(-1, 1, v.size) * half * spread * bw' + (S.points === 'swarm' ? '   # random jitter (the lab used a beeswarm)' : ''),
+      '            s_ = summarise(v)');
+    var ptsPy = '            if show_points:\n                ax.scatter(xp, v, s=area(point_mm), color=col, alpha=point_alpha, marker=mk, linewidths=0, zorder=2)';
+    if (t === 'strip') add(ptsPy, '            c, lo, hi = error_bar(s_)', '            if error_bars != "none" and summary_beside:',
+      '                ax.errorbar(x + 0.3 * bw, c, yerr=[[c - lo], [hi - c]], fmt="o", color="black", markersize=point_mm * 1.3 * PT,',
+      '                            elinewidth=line_pt * 1.4, capsize=2.5, capthick=line_pt * 1.4, zorder=3)', '            elif error_bars != "none":',
+      '                ax.errorbar(x, c, yerr=[[c - lo], [hi - c]], fmt="none", ecolor="black", elinewidth=line_pt * 1.4, capsize=2.5, capthick=line_pt * 1.4, zorder=3)',
+      '                ax.hlines(c, x - 0.2 * bw, x + 0.2 * bw, colors="black", linewidth=line_pt * 2.2, zorder=3)');
+    else if (t === 'bar') add('            ax.bar(x, s_["mean"], width=0.64 * bw, color=to_rgba(col, 0.35), edgecolor=col, linewidth=line_pt, zorder=1)', ptsPy,
+      '            c, lo, hi = error_bar(s_)', '            if hi > lo:', '                ax.errorbar(x, c, yerr=[[c - lo], [hi - c]], fmt="none", ecolor="black", elinewidth=line_pt * 1.4, capsize=3, capthick=line_pt * 1.4, zorder=3)');
+    else if (t === 'box') add('            box_style = dict(color="#222222", linewidth=line_pt)',
+      '            ax.boxplot(v, positions=[x], widths=0.48 * bw, whis=1.5, patch_artist=True, manage_ticks=False,',
+      '                       showfliers=outliers == "circles" or (outliers == "ring" and not show_points),',
+      '                       boxprops=dict(facecolor=to_rgba(col, 0.25), edgecolor="#222222", linewidth=line_pt),',
+      '                       medianprops=dict(color="#222222", linewidth=line_pt * 2), whiskerprops=box_style, capprops=box_style,',
+      '                       flierprops=dict(marker="o", markerfacecolor="none", markeredgecolor="#222222", markersize=point_mm * PT, markeredgewidth=line_pt))', ptsPy,
+      '            if outliers == "ring" and show_points:', '                fence = 1.5 * (s_["q3"] - s_["q1"])', '                out = (v < s_["q1"] - fence) | (v > s_["q3"] + fence)',
+      '                ax.scatter(xp[out], v[out], s=area(point_mm * 1.9), facecolors="none", edgecolors="black", linewidths=0.6, zorder=3)');
+    else add('            if v.size >= 3:', '                grid = np.linspace(v.min(), v.max(), 61)', '                dens, _ = kde(v, grid, smoothing)', '                x0 = x + 0.02 * bw',
+      '                ax.fill_betweenx(grid, x0, x0 + dens / dens.max() * 0.4 * bw, facecolor=to_rgba(col, 0.45), edgecolor=col, linewidth=line_pt * 0.8, zorder=1)',
+      '            ax.boxplot(v, positions=[x - 0.05 * bw], widths=0.07 * bw, whis=1.5, patch_artist=True, manage_ticks=False, showfliers=False, showcaps=False,',
+      '                       boxprops=dict(facecolor="white", edgecolor="#222222", linewidth=line_pt), medianprops=dict(color="#222222", linewidth=line_pt * 2),',
+      '                       whiskerprops=dict(color="#222222", linewidth=line_pt))', ptsPy);
+    add('    labels = list(group_levels)', '    if show_n:', '        n = d.groupby("group", observed=False).size()', '        labels = [f"{g}\\nn = {n.get(g, 0)}" for g in group_levels]',
+      '    ax.set_xticks(range(1, len(group_levels) + 1), labels)', '    ax.set_xlim(0.5, len(group_levels) + 0.5)');
+  } else if (t === 'inter') {
+    add('    n_sub = len(sub_levels)', '    dodge = 0.1', '    for si, s in enumerate(sub_levels):', '        col = sub_colors[s]', '        xs, cs = [], []',
+      '        for gi, g in enumerate(group_levels):', '            v = d.loc[(d["group"] == g) & (d["sub"] == s), "value"].to_numpy(dtype=float)', '            if v.size == 0:', '                continue',
+      '            x = gi + 1 + (si - (n_sub - 1) / 2) * dodge', '            if show_points:',
+      '                ax.scatter(x + rng.uniform(-1, 1, v.size) * 0.045 * spread, v, s=area(point_mm * 0.75), color=col, alpha=min(0.45, point_alpha), linewidths=0, zorder=2)',
+      '            c, lo, hi = error_bar(summarise(v))', '            if hi > lo:', '                ax.errorbar(x, c, yerr=[[c - lo], [hi - c]], fmt="none", ecolor=col, elinewidth=line_pt * 1.4, capsize=2, capthick=line_pt * 1.4, zorder=3)',
+      '            xs.append(x)', '            cs.append(c)', '        ax.plot(xs, cs, color=col, linewidth=line_pt * 2.2, linestyle=mean_linestyle, alpha=mean_alpha, zorder=3)',
+      '        ax.scatter(xs, cs, s=area(point_mm * 1.4), color=col, edgecolors="white", linewidths=0.4, zorder=4)', '        if direct_labels and cs:', '            end_label(ax, cs[-1], s, col)',
+      '    stats_text(ax, interaction_text(d))', '    labels = list(group_levels)', '    if show_n:', '        n = d.groupby("group", observed=False).size()', '        labels = [f"{g}\\nn = {n.get(g, 0)}" for g in group_levels]',
+      '    ax.set_xticks(range(1, len(group_levels) + 1), labels)', '    ax.set_xlim(0.5, len(group_levels) + 0.5)', '',
+      'def interaction_text(d):', '    """F test of the group x sub interaction: cell-means model vs additive model (as in the lab)."""', '    y = d["value"].to_numpy(dtype=float)',
+      '    A = pd.get_dummies(d["group"], drop_first=True, dtype=float).to_numpy()', '    B = pd.get_dummies(d["sub"], drop_first=True, dtype=float).to_numpy()',
+      '    X0 = np.column_stack([np.ones(len(y)), A, B])', '    AB = np.column_stack([A[:, i] * B[:, j] for i in range(A.shape[1]) for j in range(B.shape[1])])', '    X1 = np.column_stack([X0, AB])',
+      '    rss = lambda X: np.sum((y - X @ np.linalg.lstsq(X, y, rcond=None)[0]) ** 2)', '    p0, p1 = np.linalg.matrix_rank(X0), np.linalg.matrix_rank(X1)',
+      '    df1, df2 = p1 - p0, len(y) - p1', '    if df1 < 1 or df2 < 1:', '        return ""', '    F = ((rss(X0) - rss(X1)) / df1) / (rss(X1) / df2)',
+      '    return f"Interaction: F({df1}, {df2}) = {F:.2f}, {fmt_p(stats.f.sf(F, df1, df2))}"');
+  } else if (fam === 'long') {
+    add('    pos = {tm: i + 1 for i, tm in enumerate(time_levels)}', '    d = d.assign(x_pos=d["time"].map(pos).astype(float))', '    n_grp = len(group_levels)',
+      '    change = {}', '    if line_colors == "direction":', '        wide = d.pivot_table(index="id", columns="time", values="value", aggfunc="first", observed=False)',
+      '        change = (wide[time_levels[1]] - wide[time_levels[0]]).to_dict()', '    dir_colors = {"Increased": "#0072B2", "Decreased": "#D55E00", "No change": "#7A7A7A"}',
+      '    for pid, p in d.groupby("id", sort=False):', '        p = p.sort_values("x_pos")', '        if line_colors == "direction":', '            ch = change.get(pid, 0)',
+      '            col = dir_colors["Increased" if ch > 0 else "Decreased" if ch < 0 else "No change"]', '        elif line_colors == "grey":', '            col = "#7A7A7A"', '        else:', '            col = group_colors[p["group"].iloc[0]]',
+      '        if show_lines and len(p) > 1:', '            ax.plot(p["x_pos"], p["value"], color=col, linewidth=line_pt * 0.8, alpha=ind_alpha, zorder=1)',
+      '        if show_visit_points:', '            ax.scatter(p["x_pos"], p["value"], s=area(point_mm * 0.8), color=col, alpha=point_alpha, linewidths=0, zorder=2)',
+      '    for gi, g in enumerate(group_levels):', '        col = "black" if ' + pb(meanBlack) + ' else group_colors[g]', '        xs, cs = [], []',
+      '        for ti, tm in enumerate(time_levels):', '            v = d.loc[(d["group"] == g) & (d["time"] == tm), "value"].to_numpy(dtype=float)', '            if v.size == 0:', '                continue',
+      t === 'spag' ? '            x = ti + 1 + (gi - (n_grp - 1) / 2) * 0.08' : '            x = ti + 1 + (-1 if ti == 0 else 1) * (0.22 + gi * 0.07)   # means sit outside the lines',
+      '            c, lo, hi = error_bar(summarise(v))', '            if hi > lo:', '                ax.errorbar(x, c, yerr=[[c - lo], [hi - c]], fmt="none", ecolor=col, elinewidth=line_pt * 1.4, capsize=2, capthick=line_pt * 1.4, zorder=3)',
+      '            xs.append(x)', '            cs.append(c)', '        ax.plot(xs, cs, color=col, linewidth=line_pt * 2.2, linestyle=mean_linestyle, alpha=mean_alpha, zorder=3)',
+      '        ax.scatter(xs, cs, s=area(point_mm * 1.4), color=col, edgecolors="white", linewidths=0.4, zorder=4)',
+      '        if (direct_labels or ' + pb(meanBlack && C.sk !== 'none') + ') and n_grp > 1 and cs:', '            end_label(ax, cs[-1], g, col)',
+      '    labels = list(time_levels)', '    if show_n:', '        n = d.groupby("time", observed=False).size()', '        labels = [f"{tm}\\nn = {n.get(tm, 0)}" for tm in time_levels]',
+      '    ax.set_xticks(range(1, len(time_levels) + 1), labels)', '    ax.set_xlim(0.5, len(time_levels) + 0.5)');
+  } else if (fam === 'xy' && !C.mod) {
+    add('    sym = "ρ" if method == "spearman" else "r"', '    multi = len(group_levels) > 1', '    lines = []',
+      '    fits = [(None, d, line_color)] if fit == "overall" else [(g, d[d["group"] == g], group_colors[g]) for g in group_levels] if fit == "group" else []',
+      '    for g, sub, col in fits:', '        x, y = sub["x"].to_numpy(dtype=float), sub["y"].to_numpy(dtype=float)', '        n = x.size', '        if n < 3:', '            continue',
+      '        b, a = np.polyfit(x, y, 1)', '        resid_sd = np.sqrt(np.sum((y - (a + b * x)) ** 2) / (n - 2))', '        grid = np.linspace(x.min(), x.max(), 50)',
+      '        se_fit = resid_sd * np.sqrt(1 / n + (grid - x.mean()) ** 2 / np.sum((x - x.mean()) ** 2))', '        tq = stats.t.ppf(0.975, n - 2)',
+      '        half = {"ci": tq * se_fit, "se": se_fit, "pi": tq * np.sqrt(resid_sd ** 2 + se_fit ** 2)}[band_type]',
+      '        if show_band:', '            bc = band_color if band_color is not None else col', '            ax.fill_between(grid, a + b * grid - half, a + b * grid + half, color=bc, alpha=band_alpha, linewidth=0, zorder=1)',
+      '        ax.plot(grid, a + b * grid, color=col, linewidth=line_pt * 1.8, zorder=3)', '        if direct_labels and g is not None:', '            end_label(ax, a + b * x.max(), g, col)',
+      '        r, p = stats.spearmanr(x, y) if method == "spearman" else stats.pearsonr(x, y)', '        r2 = np.corrcoef(x, y)[0, 1] ** 2',
+      '        prefix = f"{g}: " if g is not None else ""', '        lines.append(f"{prefix}{sym} = {r:.2f}, R² = {r2:.2f}, n = {n}" + (f", {fmt_p(p)}" if show_p else ""))',
+      '        lines.append(f"y = {b:.3g}x {\'-\' if a < 0 else \'+\'} {abs(a):.3g}")',
+      '    if not fits and len(d) >= 3:', '        r, p = stats.spearmanr(d["x"], d["y"]) if method == "spearman" else stats.pearsonr(d["x"], d["y"])',
+      '        lines.append(f"{sym} = {r:.2f}, n = {len(d)}" + (f", {fmt_p(p)}" if show_p else ""))',
+      '    for gi, g in enumerate(group_levels):', '        sub = d[d["group"] == g]',
+      '        ax.scatter(sub["x"], sub["y"], s=area(point_mm), color=group_colors[g], alpha=point_alpha, marker=marker_for(gi), linewidths=0, zorder=2)',
+      '    stats_text(ax, "\\n".join(lines))');
+  } else if (C.mod) {
+    add('    x, y, m = (d[c].to_numpy(dtype=float) for c in ("x", "y", "moderator"))', '    X = np.column_stack([np.ones_like(x), x, m, x * m])', '    coef, *_ = np.linalg.lstsq(X, y, rcond=None)',
+      '    n, k = X.shape', '    resid = y - X @ coef', '    cov = np.sum(resid ** 2) / (n - k) * np.linalg.inv(X.T @ X)', '    t_int = coef[3] / np.sqrt(cov[3, 3])', '    p_int = 2 * stats.t.sf(abs(t_int), n - k)',
+      '    cmap = LinearSegmentedColormap.from_list("mod", ["#D55E00", "#BBBBBB", "#0072B2"])', '    mid = np.median(m)',
+      '    norm = TwoSlopeNorm(vcenter=mid, vmin=min(m.min(), mid - 1e-9), vmax=max(m.max(), mid + 1e-9))',
+      '    ax.scatter(x, y, c=m, cmap=cmap, norm=norm, s=area(point_mm), alpha=point_alpha, linewidths=0, zorder=2)',
+      '    for kk, col, name in ((-1, "#D55E00", "-1 SD"), (0, "#555555", "Mean"), (1, "#0072B2", "+1 SD")):', '        m0 = m.mean() + kk * m.std(ddof=1)',
+      '        xs = np.array([x.min(), x.max()])', '        ys = coef[0] + coef[2] * m0 + (coef[1] + coef[3] * m0) * xs', '        ax.plot(xs, ys, color=col, linewidth=line_pt * 1.8, zorder=3, label=f"{name} ({m0:.3g})")',
+      '        if direct_labels:', '            end_label(ax, ys[-1], f"{name} ({m0:.3g})", col)',
+      '    stats_text(ax, f"Moderator: {moderator_name} (n = {n})\\nX × moderator: b = {coef[3]:.3g}, {fmt_p(p_int)}")');
+  } else if (fam === 'ba') {
+    add('    mean_ab = (d["a"] + d["b"]) / 2', '    diff_ab = d["a"] - d["b"]   # difference = ' + C.xName.replace(/\n/g, ' ') + ' - ' + C.yName.replace(/\n/g, ' '),
+      '    bias, sd = diff_ab.mean(), diff_ab.std(ddof=1)', '    ax.axhline(0, color="#AAAAAA", linewidth=line_pt * 0.8, zorder=0)',
+      '    for gi, g in enumerate(group_levels):', '        sel = d["group"] == g',
+      '        ax.scatter(mean_ab[sel], diff_ab[sel], s=area(point_mm), color=group_colors[g], alpha=point_alpha, marker=marker_for(gi), linewidths=0, zorder=2)',
+      '    for value, label, style in ((bias + 1.96 * sd, "+1.96 SD", "--"), (bias, "Bias", "-"), (bias - 1.96 * sd, "-1.96 SD", "--")):',
+      '        ax.axhline(value, color="black", linewidth=line_pt * (1.2 if style == "--" else 1.8), linestyle=style, zorder=3)',
+      '        ax.annotate(f"{label}: {value:.{decimals}f}", xy=(1, value), xycoords=("axes fraction", "data"), xytext=(4, 0), textcoords="offset points",',
+      '                    va="center", fontsize=small_pt, annotation_clip=False)',
+      '    slope = stats.linregress(mean_ab, diff_ab)', '    print(f"Bias {bias:.{decimals}f}, limits of agreement {bias - 1.96 * sd:.{decimals}f} to {bias + 1.96 * sd:.{decimals}f}; proportional bias slope {slope.slope:.3g}, {fmt_p(slope.pvalue)}")');
+  } else if (t === 'hist') {
+    add('    multi = len(group_levels) > 1', '    for g in group_levels:', '        v = d.loc[d["group"] == g, "value"].to_numpy(dtype=float)', '        if v.size == 0:', '            continue',
+      '        bins = np.floor((v - bin_start) / bin_width + 1e-9).astype(int)', '        idx, counts = np.unique(bins, return_counts=True)', '        heights = counts / v.size * 100 if y_type == "percent" else counts',
+      '        col = group_colors[g]', '        ax.bar(bin_start + idx * bin_width, heights, width=bin_width, align="edge", color=to_rgba(col, 0.35 if multi else 0.7),',
+      '               edgecolor=col if multi else "white", linewidth=line_pt * 1.2 if multi else 0.4, zorder=2)');
+  } else if (t === 'dens') {
+    add('    lo, hi = x_from, x_to', '    if lo is None:', '        v_all = d["value"].to_numpy(dtype=float)', '        _, bw = kde(v_all, np.array([0.0]), smoothing)', '        lo, hi = v_all.min() - 2.5 * bw, v_all.max() + 2.5 * bw',
+      '    grid = np.linspace(lo, hi, 121)', '    multi = len(group_levels) > 1', '    for g in group_levels:', '        v = d.loc[d["group"] == g, "value"].to_numpy(dtype=float)', '        if v.size < 2:', '            continue',
+      '        dens, bw = kde(v, grid, smoothing)', '        col = group_colors[g]', '        ax.fill_between(grid, 0, dens, color=col, alpha=0.18 if multi else 0.3, linewidth=0, zorder=1)',
+      '        ax.plot(grid, dens, color=col, linewidth=line_pt * 1.6, zorder=2)', '        print(f"{g}: bandwidth {bw:.3g}")   # report the bandwidth',
+      '        if direct_labels:', '            i = int(np.argmax(dens))', '            ax.annotate(g, xy=(grid[i], dens[i]), xytext=(0, 4), textcoords="offset points", ha="center", va="bottom", color=col, fontweight="bold", fontsize=font_pt)');
+  } else if (t === 'qq') {
+    add('    single = len(group_levels) < 2', '    lo, hi = x_range if x_range else (-3, 3)', '    for gi, g in enumerate(group_levels):', '        v = np.sort(d.loc[d["group"] == g, "value"].to_numpy(dtype=float))', '        n = v.size', '        if n < 3:', '            continue',
+      '        z = stats.norm.ppf((np.arange(1, n + 1) - 0.375) / (n + 0.25))   # Blom plotting positions', '        col = group_colors[g]',
+      '        ax.plot([lo, hi], [v.mean() + v.std(ddof=1) * lo, v.mean() + v.std(ddof=1) * hi], color="black" if single else col, linestyle="--", linewidth=line_pt * 1.2, zorder=1)',
+      '        ax.scatter(z, v, s=area(point_mm), color=col, alpha=point_alpha, marker=marker_for(gi), linewidths=0, zorder=2)');
+  } else if (t === 'wave') {
+    add('    single = len(group_levels) < 2', '    if show_individual:', '        for pid, p in d.groupby("id", sort=False):', '            p = p.sort_values("x")',
+      '            ax.plot(p["x"], p["value"], color="#7A7A7A" if single else group_colors[p["group"].iloc[0]], linewidth=line_pt * 0.6, alpha=ind_alpha, zorder=1)',
+      '    for g in group_levels:', '        sub = d[d["group"] == g]', '        if sub.empty:', '            continue', '        xs, cs, los, his = [], [], [], []',
+      '        for x, grp in sub.groupby("x"):', '            s_ = summarise(grp["value"])', '            c, lo, hi = error_bar(s_)', '            xs.append(x)', '            cs.append(s_["mean"])',
+      '            los.append(lo if s_["n"] >= 2 else np.nan)', '            his.append(hi if s_["n"] >= 2 else np.nan)', '        col = group_colors[g]',
+      '        if error_bars != "none":', '            ax.fill_between(xs, los, his, color=col, alpha=0.25 if single else 0.2, linewidth=0, zorder=2)',
+      '        ax.plot(xs, cs, color=col, linewidth=line_pt * 1.8, zorder=3)', '        if direct_labels and not single:', '            end_label(ax, cs[-1], g, col)');
+  } else if (fam === 'heat') {
+    add('    cols = list(vars)', '    X = d[cols].apply(pd.to_numeric, errors="coerce")', '    r = X.corr(method=method)   # pairwise complete observations',
+      '    ok = X.notna().astype(int)', '    nn = ok.T @ ok   # pairwise n', '    k = len(cols)',
+      '    rows_i = list(range(1, k)) if lower_only else list(range(k))', '    cols_j = list(range(k - 1)) if lower_only else list(range(k))',
+      '    for ri, i in enumerate(rows_i):', '        for ci, j in enumerate(cols_j):', '            if lower_only and j >= i:', '                continue',
+      '            val = np.nan if i == j else r.iat[i, j]', '            face = "#E6E6E6" if np.isnan(val) else HEAT_CMAP((val + 1) / 2)',
+      '            ax.add_patch(Rectangle((ci, ri), 1, 1, facecolor=face, edgecolor="white", linewidth=0.85))',
+      '            txt = [] if np.isnan(val) else ([f"{val:.2f}".replace("0.", ".", 1)] if show_values else []) + ([f"n = {nn.iat[i, j]}"] if show_cell_n else [])',
+      '            if txt:', '                ax.text(ci + 0.5, ri + 0.5, "\\n".join(txt), ha="center", va="center", fontsize=small_pt,', '                        color="white" if abs(val) >= 0.7 else "black")',
+      '    ax.set_xlim(0, len(cols_j))', '    ax.set_ylim(len(rows_i), 0)', '    ax.set_aspect("equal")',
+      '    ax.set_xticks([c + 0.5 for c in range(len(cols_j))], [vars[cols[j]] for j in cols_j], rotation=45, ha="right")',
+      '    ax.set_yticks([c + 0.5 for c in range(len(rows_i))], [vars[cols[i]] for i in rows_i])',
+      '    for side in ax.spines.values():', '        side.set_visible(False)', '    ax.tick_params(length=0)', '',
+      'HEAT_CMAP = LinearSegmentedColormap.from_list("div", ["#2166AC", "#67A9CF", "#D1E5F0", "#F7F7F7", "#FDDBC7", "#EF8A62", "#B2182B"])');
+  }
+  // legend handles
+  add('', '', 'def legend_handles():');
+  var lk = fam === 'group' && t !== 'inter' ? 'point' : (t === 'inter' || fam === 'long' || t === 'wave' || C.mod) ? 'line' : fam === 'dist' && t !== 'qq' ? 'area' : 'point';
+  if (I.dir) add('    cols = {"Increased": "#0072B2", "Decreased": "#D55E00"}');
+  else if (C.mod) add('    return [Line2D([], [], color=c, linewidth=line_pt * 2, label=n) for c, n in (("#D55E00", "-1 SD"), ("#555555", "Mean"), ("#0072B2", "+1 SD"))]');
+  else if (fam !== 'heat') add('    cols = ' + (C.subs ? 'sub_colors' : 'group_colors'));
+  if (fam === 'heat') add('    return []');
+  else if (!C.mod) {
+    if (lk === 'point') add('    return [Line2D([], [], marker=marker_for(i), linestyle="", color=c, markersize=point_mm * PT * 1.2, label=n) for i, (n, c) in enumerate(cols.items())]');
+    else if (lk === 'area') add('    return [Patch(facecolor=to_rgba(c, 0.55), edgecolor=c, label=n) for n, c in cols.items()]');
+    else add('    return [Line2D([], [], color=c, linewidth=line_pt * 2, linestyle=' + (I.dir ? '"-"' : (t === 'wave' ? '"-"' : 'mean_linestyle')) + ', label=n) for n, c in cols.items()]');
+  }
+  add('', '', 'def place_legend(fig, ax, handles):', '    if legend == "none" or not handles:', '        return', '    side, where = legend.split("-")',
+    '    kw = dict(handles=handles, fontsize=font_pt, handlelength=1.2, handletextpad=0.4, columnspacing=1.0)',
+    '    if side == "in":', '        loc = {"tl": "upper left", "tr": "upper right", "bl": "lower left", "br": "lower right"}[where]',
+    '        ax.legend(loc=loc, frameon=True, facecolor="white", edgecolor="#BDBDBD", framealpha=0.85, **kw)',
+    '    elif side == "right":', '        fig.legend(loc="outside right upper" if where == "top" else "outside right center", frameon=False, **kw)',
+    '    else:', '        fig.legend(loc=f"outside {\'upper\' if side == \'top\' else \'lower\'} {where}", ncol=len(handles), frameon=False, **kw)', '', '',
+    'def finish_axes(ax):');
+  if (fam === 'heat') add('    ax.tick_params(labelsize=font_pt, colors="black")');
+  else add('    for side in ("top", "right"):', '        ax.spines[side].set_visible(False)', '    for side in ("left", "bottom"):', '        ax.spines[side].set_linewidth(axis_pt)',
+    '    for axis in ("y", "x"):', '        ax.tick_params(axis=axis, direction="in" if ticks[axis] == "in" else "out", length=0 if ticks[axis] == "none" else 1.5 * PT,',
+    '                       width=axis_pt, labelsize=font_pt, colors="black")', '    if grid:', '        ax.yaxis.grid(True, color="#E3E3E3", linewidth=0.35)', '        ax.set_axisbelow(True)',
+    '    if y_range:', '        ax.set_ylim(*y_range)', '        ax.set_yticks(y_ticks)', '        ax.yaxis.set_major_formatter(FormatStrFormatter(f"%.{y_dec}f"))',
+    '    if x_range:', '        ax.set_xlim(*x_range)', '        ax.set_xticks(x_ticks)', '        ax.xaxis.set_major_formatter(FormatStrFormatter(f"%.{x_dec}f"))');
+  add('', '', '# ---- 5. Figure ---------------------------------------------------------------------------------',
+    'plt.rcParams.update({"font.family": [font_family, "DejaVu Sans"], "font.size": font_pt, "axes.linewidth": axis_pt,',
+    '                     "axes.labelsize": font_pt, "svg.fonttype": "none", "pdf.fonttype": 42})');
+  if (F) add('n_cols = ' + C.facet.cols, 'n_rows = -(-len(panel_levels) // n_cols)',
+    'fig, axes = plt.subplots(n_rows, n_cols, figsize=(fig_width_mm * MM, fig_height_mm * MM), squeeze=False, layout="constrained",',
+    '                         sharex=' + pb(C.facet.shared && fam !== 'heat') + ', sharey=' + pb(C.facet.shared && fam !== 'heat') + ')',
+    'for ax, name in zip(axes.flat, panel_levels):', '    draw_panel(ax, plot_data[plot_data["panel"] == name])', '    finish_axes(ax)', '    ax.set_title(name, fontweight="bold", fontsize=font_pt)',
+    'for ax in list(axes.flat)[len(panel_levels):]:', '    ax.set_visible(False)',
+    (fam === 'heat' ? '' : 'fig.supxlabel(x_label, fontsize=font_pt)\nfig.supylabel(y_label, fontsize=font_pt)'), 'main_ax = axes.flat[0]');
+  else add('fig, main_ax = plt.subplots(figsize=(fig_width_mm * MM, fig_height_mm * MM), layout="constrained")', 'draw_panel(main_ax, plot_data)', 'finish_axes(main_ax)',
+    fam === 'heat' ? '' : 'main_ax.set_xlabel(x_label)\nmain_ax.set_ylabel(y_label)');
+  if (fam === 'heat') add('fig.colorbar(ScalarMappable(norm=Normalize(-1, 1), cmap=HEAT_CMAP), ax=' + (F ? 'axes' : 'main_ax') + ', shrink=0.6, label=' + (S.corr === 'spearman' ? '"ρ"' : '"r"') + ', ticks=[-1, -0.5, 0, 0.5, 1])');
+  else add('place_legend(fig, main_ax, legend_handles())');
+  add('if title:', '    fig.suptitle(title, x=0.01, ha="left", fontweight="bold", fontsize=font_pt + 1)',
+    'if key:', '    fig.get_layout_engine().set(rect=(0, 0.05, 1, 0.95))', '    fig.text(0.01, 0.01, key, fontsize=small_pt, color="#333333", ha="left", va="bottom")', '',
+    '# ---- 6. Save and show ---------------------------------------------------------------------------',
+    'fig.savefig(' + jq(C.nameBase + '.png') + ', dpi=' + (+S.dpi || 600) + ', facecolor="white")', 'fig.savefig(' + jq(C.nameBase + '.svg') + ')   # vector, text stays editable', 'plt.show()');
+  return L.filter(function (l) { return l !== ''; }).length ? L.join('\n').replace(/\n{3,}/g, '\n\n\n') + '\n' : '';
+}
+function exScript(lang) {
+  var C = scriptCtx(); if (C.err) return status(C.err, true);
+  var embed = !!($('scEmbed') && $('scEmbed').checked);
+  var txt = lang === 'r' ? rScript(C, embed) : pyScript(C, embed);
+  saveFile(C.nameBase + (lang === 'r' ? '.R' : '.py'), txt, 'text/plain');
+  status('Downloaded ' + C.nameBase + (lang === 'r' ? '.R' : '.py') + (embed ? ' with the data inside it.' : '. Also download "Plot data for the script (.csv)" and keep both files in one folder.'));
+}
+function exPlotData() {
+  var C = scriptCtx(); if (C.err) return status(C.err, true);
+  saveFile(C.nameBase + '-plotdata.csv', plotDataText(C, true), 'text/csv');
+  status('Downloaded ' + C.nameBase + '-plotdata.csv (' + C.rows.length + ' rows of plotted values). It holds participant-level values: keep it with your data.');
 }
 
 /* ================= export ================= */
