@@ -9,6 +9,7 @@ Each tool is a single HTML file that runs in a modern web browser, with nothing 
 | Tool | Purpose |
 |---|---|
 | [CONSORT Flow Diagram Builder](consort-flow-builder/) | Build participant flow diagrams (CONSORT, STROBE-style) at print size, check that counts add up, and export SVG, PDF, or high-resolution PNG |
+| [Sankey Plot Builder](sankey-builder/) | Show how patients move between statuses across timepoints (e.g., return to sport), with editable labels and colors, optional descriptives per node, and SVG or high-resolution PNG export |
 
 ## How to open a tool
 
