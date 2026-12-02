@@ -1,0 +1,81 @@
+ID,Pet,Sex,Age_yr,Daily_steps_thousands,VO2max_mL_kg_min,Resting_HR_bpm
+SIM-001,Dog,Male,56,8.11,38.8,68
+SIM-002,Dog,Female,41,7.07,32.7,77
+SIM-003,Dog,Female,45,7.23,35.9,77
+SIM-004,Dog,Female,33,6.18,40.5,68
+SIM-005,Dog,Male,65,7.49,34.6,82
+SIM-006,Dog,Female,23,11.64,36.0,77
+SIM-007,Dog,Male,24,8.30,47.5,61
+SIM-008,Dog,Male,46,16.25,50.2,55
+SIM-009,Dog,Female,56,10.63,42.1,71
+SIM-010,Dog,Male,24,11.43,52.1,71
+SIM-011,Dog,Female,38,10.04,44.0,55
+SIM-012,Dog,Female,31,2.92,30.2,75
+SIM-013,Dog,Female,24,10.45,42.1,65
+SIM-014,Dog,Female,32,9.15,39.4,71
+SIM-015,Dog,Male,44,11.72,47.4,65
+SIM-016,Dog,Male,61,6.18,31.3,71
+SIM-017,Dog,Female,56,12.85,42.6,71
+SIM-018,Dog,Male,30,11.94,46.4,64
+SIM-019,Dog,Male,28,5.54,47.4,66
+SIM-020,Dog,Male,31,8.32,43.8,68
+SIM-021,Cat,Male,48,13.77,54.4,61
+SIM-022,Cat,Female,45,10.21,35.2,76
+SIM-023,Cat,Female,49,6.87,44.3,69
+SIM-024,Cat,Male,46,10.81,45.4,65
+SIM-025,Cat,Male,46,8.12,41.5,77
+SIM-026,Cat,Male,55,7.65,37.1,69
+SIM-027,Cat,Female,43,7.03,43.1,60
+SIM-028,Cat,Female,46,8.26,34.1,75
+SIM-029,Cat,Female,46,6.36,37.8,77
+SIM-030,Cat,Female,44,6.68,34.1,73
+SIM-031,Cat,Male,34,8.91,45.9,69
+SIM-032,Cat,Female,20,5.31,41.2,73
+SIM-033,Cat,Male,45,9.87,47.6,63
+SIM-034,Cat,Male,49,8.95,43.4,61
+SIM-035,Cat,Male,52,5.28,35.7,77
+SIM-036,Cat,Female,30,8.49,36.6,75
+SIM-037,Cat,Male,28,5.58,48.7,61
+SIM-038,Cat,Female,48,8.21,33.2,78
+SIM-039,Cat,Female,41,6.82,38.3,73
+SIM-040,Cat,Female,58,6.84,37.7,78
+SIM-041,Goldfish,Female,46,11.20,43.3,70
+SIM-042,Goldfish,Female,23,6.19,40.8,69
+SIM-043,Goldfish,Female,44,5.38,38.2,70
+SIM-044,Goldfish,Female,59,12.07,38.1,67
+SIM-045,Goldfish,Male,55,6.81,35.6,74
+SIM-046,Goldfish,Female,46,7.96,39.6,75
+SIM-047,Goldfish,Male,59,10.45,43.9,66
+SIM-048,Goldfish,Male,31,9.33,44.9,72
+SIM-049,Goldfish,Male,40,14.95,44.0,68
+SIM-050,Goldfish,Male,30,3.28,NA,67
+SIM-051,Goldfish,Female,22,5.13,45.1,72
+SIM-052,Goldfish,Female,52,5.45,30.6,73
+SIM-053,Goldfish,Male,63,9.59,45.8,71
+SIM-054,Goldfish,Male,28,7.33,50.5,65
+SIM-055,Goldfish,Male,59,9.96,38.5,71
+SIM-056,Goldfish,Male,63,10.65,39.5,77
+SIM-057,Goldfish,Male,38,1.20,43.6,76
+SIM-058,Goldfish,Male,27,7.68,47.7,67
+SIM-059,Goldfish,Male,55,11.92,45.4,74
+SIM-060,Goldfish,Male,37,7.24,45.2,72
+SIM-061,Pet rock,Male,38,3.93,38.7,65
+SIM-062,Pet rock,Female,58,7.79,34.5,69
+SIM-063,Pet rock,Female,29,6.59,39.4,72
+SIM-064,Pet rock,Female,29,5.03,38.3,79
+SIM-065,Pet rock,Male,58,5.44,32.6,67
+SIM-066,Pet rock,Male,31,3.98,43.9,63
+SIM-067,Pet rock,Male,61,1.20,27.0,73
+SIM-068,Pet rock,Male,40,4.99,35.7,81
+SIM-069,Pet rock,Female,49,3.17,32.6,79
+SIM-070,Pet rock,Male,43,6.25,40.3,79
+SIM-071,Pet rock,Female,51,5.27,29.9,76
+SIM-072,Pet rock,Female,50,3.60,27.7,73
+SIM-073,Pet rock,Male,21,6.06,49.6,64
+SIM-074,Pet rock,Female,45,2.24,32.0,72
+SIM-075,Pet rock,Female,60,5.09,27.6,72
+SIM-076,Pet rock,Male,44,1.64,34.4,80
+SIM-077,Pet rock,Male,50,4.44,40.1,71
+SIM-078,Pet rock,Male,50,9.03,43.5,69
+SIM-079,Pet rock,Male,36,6.20,45.6,69
+SIM-080,Pet rock,Male,55,3.57,35.5,68
