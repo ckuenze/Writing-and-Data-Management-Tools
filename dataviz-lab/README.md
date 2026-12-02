@@ -37,23 +37,6 @@ best-practice and accessibility checks that update as they edit.
 6. Optional: split into **panels** (step 7), combine charts into a **multi-panel figure** (step 10), and **save
    settings** to reuse with the same or updated data (step 11).
 
-The page has three tabs:
-
-- **Build a figure**: the steps above, with the live preview, checks and export.
-- **Good practices**: general guidance on effective and accessible figures (message first, showing data and
-  uncertainty, choosing a chart, axes, text and legends, color, accessibility beyond color, decluttering, panels,
-  integrity) and a before-you-submit checklist.
-- **Practice datasets**: a card for each built-in sample and fun dataset with its design, every variable, things to
-  try, a spoiler listing exactly what was simulated into the data, and an "Open in the builder" button.
-
-## Legend and statistics placement
-
-- **Legend position** (step 6): above the plot (left, centered or right), below the plot (left, centered or right),
-  to the right of the plot (top or centered), or inside a plot corner on a white box. Nudge it in mm.
-- **Statistics text** (step 5, scatter and interaction plots): top or bottom, left, center or right, or hidden.
-  Nudge it in mm.
-- Checks flag a legend inside the plot (it can cover data) and a legend in the same corner as the statistics text.
-
 ## Chart types
 
 | Question | Charts |
