@@ -37,13 +37,30 @@ best-practice and accessibility checks that update as they edit.
 6. Optional: split into **panels** (step 7), combine charts into a **multi-panel figure** (step 10), and **save
    settings** to reuse with the same or updated data (step 11).
 
+The page has three tabs:
+
+- **Build a figure**: the steps above, with the live preview, checks and export.
+- **Good practices**: general guidance on effective and accessible figures (message first, showing data and
+  uncertainty, choosing a chart, axes, text and legends, color, accessibility beyond color, decluttering, panels,
+  integrity) and a before-you-submit checklist.
+- **Practice datasets**: a card for each built-in sample and fun dataset with its design, every variable, things to
+  try, a spoiler listing exactly what was simulated into the data, and an "Open in the builder" button.
+
+## Legend and statistics placement
+
+- **Legend position** (step 6): above the plot (left, centered or right), below the plot (left, centered or right),
+  to the right of the plot (top or centered), or inside a plot corner on a white box. Nudge it in mm.
+- **Statistics text** (step 5, scatter and interaction plots): top or bottom, left, center or right, or hidden.
+  Nudge it in mm.
+- Checks flag a legend inside the plot (it can cover data) and a legend in the same corner as the statistics text.
+
 ## Chart types
 
 | Question | Charts |
 |---|---|
 | Compare groups | Dot/strip (mean ± SD, 95% CI, SE, or median + IQR, beside or over the points), raincloud, box + points, bar + points. Any of these can add a **second factor** (e.g. sex) that splits and colors each group. |
 | Two factors | **Interaction plot**: means ± error for each combination, one line per level of the second factor, with the interaction F test. |
-| Change over time | Spaghetti plot with group means and error bars; paired pre/post (color lines by group, direction of change, or grey). |
+| Change over time | Spaghetti plot with group means and error bars (individual participant lines can be turned off to show means only, or means plus points); paired pre/post (color lines by group, direction of change, or grey). |
 | Curves (waveforms) | **Waveform plot**: group mean curves with ± SD, 95% CI or ± SE bands and optional individual curves, for time-normalized data such as joint angles or forces across 0–100% of stance or a landing. Wide (one column per point; x from the trailing numbers in the column names) or long (ID, time, value). Rows sharing an ID are averaged into one curve per participant first. |
 | Many variables | **Correlation heatmap**: Pearson or Spearman for 2–15 variables, fixed −1 to +1 blue–white–red scale, lower triangle or full matrix, r (and optionally n) printed in each cell, labels set next to the variable list. |
 | Relationships | Scatter with least-squares line and 95% CI band; Pearson r or Spearman rho, R², equation, n, p; one line overall, **one line per group** (with a test of different slopes), or **simple slopes** at −1 SD, mean and +1 SD of a continuous moderator. |
@@ -96,8 +113,9 @@ observation with ID, time and value columns).
 ## Methods notes
 
 - SD uses n − 1; 95% CIs use the t distribution; quartiles use the R type 7 / Excel PERCENTILE.INC method.
-- Box whiskers reach the most extreme values within 1.5 × IQR. Density curves and raincloud clouds use a Gaussian
-  kernel with Silverman's bandwidth × the smoothing factor.
+- Box whiskers reach the most extreme values within 1.5 × IQR. Values beyond them (outliers) are drawn as open
+  circles when the points are hidden (default); step 5 can instead always circle them, or not mark them at all.
+- Density curves and raincloud clouds use a Gaussian kernel with Silverman's bandwidth × the smoothing factor.
 - Regression is ordinary least squares; the band is the 95% CI for the mean prediction. The r CI uses Fisher's z.
   With Spearman selected, rho and its p value are rank-based, while R², the line and the equation stay OLS.
 - Two-factor interaction: F test comparing the cell-means model with the additive model (the interaction test of a
