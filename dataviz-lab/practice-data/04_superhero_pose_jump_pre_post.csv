@@ -1,0 +1,37 @@
+ID,Pose,Sex,CMJ_pre_cm,CMJ_post_cm,Confidence_pre_0to10,Confidence_post_0to10
+SIM-001,Superhero pose,F,34.8,34.1,5,7
+SIM-002,Superhero pose,F,40.4,39.9,6,6
+SIM-003,Superhero pose,M,32.7,31.5,5,8
+SIM-004,Superhero pose,M,38.8,38.0,7,10
+SIM-005,Superhero pose,F,25.3,24.2,8,9
+SIM-006,Superhero pose,F,32.8,30.7,7,8
+SIM-007,Superhero pose,M,36.9,38.1,6,7
+SIM-008,Superhero pose,M,40.6,42.0,7,10
+SIM-009,Superhero pose,F,24.6,27.3,6,8
+SIM-010,Superhero pose,F,33.2,33.7,8,10
+SIM-011,Superhero pose,F,28.1,28.8,9,10
+SIM-012,Superhero pose,M,35.9,35.8,5,7
+SIM-013,Slouching,M,40.3,38.6,7,8
+SIM-014,Slouching,M,40.6,41.7,6,5
+SIM-015,Slouching,M,42.8,42.5,6,5
+SIM-016,Slouching,F,28.2,26.7,6,5
+SIM-017,Slouching,M,35.2,31.6,5,3
+SIM-018,Slouching,M,45.8,47.8,3,3
+SIM-019,Slouching,M,33.5,34.1,5,5
+SIM-020,Slouching,M,41.5,42.6,6,6
+SIM-021,Slouching,M,31.5,32.5,4,2
+SIM-022,Slouching,M,35.9,34.2,3,2
+SIM-023,Slouching,F,32.0,32.8,7,5
+SIM-024,Slouching,M,40.6,38.6,7,7
+SIM-025,Scrolling phone,M,40.4,39.3,7,6
+SIM-026,Scrolling phone,F,30.7,30.9,4,4
+SIM-027,Scrolling phone,M,33.1,33.5,6,6
+SIM-028,Scrolling phone,M,41.9,39.9,3,3
+SIM-029,Scrolling phone,M,38.7,38.4,8,7
+SIM-030,Scrolling phone,M,42.9,,6,5
+SIM-031,Scrolling phone,M,40.6,39.5,5,5
+SIM-032,Scrolling phone,M,37.8,38.8,5,5
+SIM-033,Scrolling phone,F,27.9,27.3,4,5
+SIM-034,Scrolling phone,M,42.0,43.3,7,6
+SIM-035,Scrolling phone,F,22.3,21.9,3,2
+SIM-036,Scrolling phone,M,33.1,32.6,5,4
