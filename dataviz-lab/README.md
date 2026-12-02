@@ -10,6 +10,8 @@ best-practice and accessibility checks that update as they edit.
 - The page has a Content-Security-Policy that blocks all network connections (`connect-src 'none'`), and it loads
   no external scripts, fonts or images.
 - The summary-statistics export holds group statistics only, never participant rows.
+- The R/Python plot-data file, and a script with the data embedded, do hold participant-level values (the plotted
+  points). Store and share them like the original data file.
 - Saved settings files (.json) hold no data rows, but they do include column names, group labels, and the alt text
   and caption (which can contain summary statistics).
 
@@ -33,7 +35,8 @@ best-practice and accessibility checks that update as they edit.
 3. Pick a chart type, choose variables, set labels (remembered per variable), size in mm, font and colors.
 4. Work through the **Checks** panel. Many items have a one-click fix.
 5. Edit the drafted **alt text and caption** (replace the [bracketed] parts), then download PNG (300/600/1200 dpi)
-   or SVG, plus the alt text/caption (.txt) and summary statistics (.csv).
+   or SVG, plus the alt text/caption (.txt) and summary statistics (.csv). For finer edits, export an **R or
+   Python script** that redraws the chart (see below).
 6. Optional: split into **panels** (step 7), combine charts into a **multi-panel figure** (step 10), and **save
    settings** to reuse with the same or updated data (step 11).
 
@@ -53,6 +56,43 @@ The page has three tabs:
 - **Statistics text** (step 5, scatter and interaction plots): top or bottom, left, center or right, or hidden.
   Nudge it in mm.
 - Checks flag a legend inside the plot (it can cover data) and a legend in the same corner as the statistics text.
+
+## Error bars and mean lines
+
+- **Possible range of the measure** (step 5): enter the lowest and/or highest possible value (e.g. 0 and 100 for
+  IKDC or KOOS). Error bars and waveform bands stop at those limits, the automatic y axis stops there too, and the
+  caption says the bars were truncated. Only the drawing is clipped; exported summary statistics are not. Checks flag
+  values outside the range (likely data-entry errors) and note that bars hitting a limit suggest a floor or ceiling
+  effect.
+- **Line connecting the means** (spaghetti, paired and interaction plots): solid, dashed or dotted, with its own
+  opacity.
+
+## Axes, points and fitted lines
+
+- **Axis range and tick spacing** (step 6): set the y (and, for scatter, Bland–Altman and distribution plots, x)
+  minimum, maximum and tick spacing, or leave them blank for automatic.
+- **Tick marks**: outside (default), inside, or none, set separately for each axis.
+- **Point spread** (any chart with individual points): a width multiplier, and a jitter pattern number. "New pattern"
+  draws a different random spread; the same number always gives the same spread, so a figure can be reproduced.
+- **Scatter plots**: the shaded band can show the 95% confidence band of the line, ± 1 standard error, or the 95%
+  prediction band (where new individuals are expected), with its own opacity and either the line's color or a
+  chosen color. The single fitted line's color can be changed too.
+
+## Export to R or Python
+
+The Export card can save the current chart as an editable **R script** (ggplot2 + dplyr) or **Python script** (pandas,
+matplotlib, scipy) for changes the lab can't make.
+
+- The script redraws the chart from a **plot-data table**: one row per plotted value, after the lab's missing-value
+  codes, labels, hidden groups, reshaping and trial averaging. Download it with "Plot data for the script (.csv)"
+  and keep it next to the script, or tick "Put the data inside the script" for a single file.
+- Colors, labels, font and sizes, error bars (and the possible range), mean line style, point spread and seed, axis
+  ranges and ticks, tick direction, legend position, panels, and the scatter band carry over. Each script opens with
+  a settings block to edit.
+- Expect small differences: beeswarm spacing becomes random jitter, and label placement is approximate.
+- The scripts print the matching tests where the lab shows one (interaction F, slopes by group, moderator model,
+  Bland–Altman bias and proportional bias) and save a PNG at the chosen dpi (R) or a PNG and SVG (Python).
+- Scripts are made for single charts; export each panel of a multi-panel figure on its own.
 
 ## Chart types
 
@@ -116,7 +156,8 @@ observation with ID, time and value columns).
 - Box whiskers reach the most extreme values within 1.5 × IQR. Values beyond them (outliers) are drawn as open
   circles when the points are hidden (default); step 5 can instead always circle them, or not mark them at all.
 - Density curves and raincloud clouds use a Gaussian kernel with Silverman's bandwidth × the smoothing factor.
-- Regression is ordinary least squares; the band is the 95% CI for the mean prediction. The r CI uses Fisher's z.
+- Regression is ordinary least squares; the band is the 95% CI for the mean prediction by default (or ± 1 SE, or the
+  95% prediction interval). The r CI uses Fisher's z.
   With Spearman selected, rho and its p value are rank-based, while R², the line and the equation stay OLS.
 - Two-factor interaction: F test comparing the cell-means model with the additive model (the interaction test of a
   two-way ANOVA; with unbalanced cells it matches a Type II/III test only when no cell is empty).
