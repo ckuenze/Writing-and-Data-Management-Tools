@@ -1,0 +1,1531 @@
+ID,Landing_gear,Percent_of_landing,vGRF_body_weights
+SIM-001,Sneakers,0,0.28
+SIM-001,Sneakers,2,0.70
+SIM-001,Sneakers,4,1.23
+SIM-001,Sneakers,6,1.87
+SIM-001,Sneakers,8,2.50
+SIM-001,Sneakers,10,3.00
+SIM-001,Sneakers,12,3.20
+SIM-001,Sneakers,14,3.06
+SIM-001,Sneakers,16,2.66
+SIM-001,Sneakers,18,2.13
+SIM-001,Sneakers,20,1.64
+SIM-001,Sneakers,22,1.28
+SIM-001,Sneakers,24,1.06
+SIM-001,Sneakers,26,0.95
+SIM-001,Sneakers,28,0.91
+SIM-001,Sneakers,30,0.91
+SIM-001,Sneakers,32,0.92
+SIM-001,Sneakers,34,0.94
+SIM-001,Sneakers,36,0.96
+SIM-001,Sneakers,38,0.97
+SIM-001,Sneakers,40,0.98
+SIM-001,Sneakers,42,0.99
+SIM-001,Sneakers,44,1.00
+SIM-001,Sneakers,46,1.00
+SIM-001,Sneakers,48,1.00
+SIM-001,Sneakers,50,1.00
+SIM-001,Sneakers,52,1.00
+SIM-001,Sneakers,54,0.99
+SIM-001,Sneakers,56,0.98
+SIM-001,Sneakers,58,0.98
+SIM-001,Sneakers,60,0.97
+SIM-001,Sneakers,62,0.97
+SIM-001,Sneakers,64,0.96
+SIM-001,Sneakers,66,0.96
+SIM-001,Sneakers,68,0.96
+SIM-001,Sneakers,70,0.97
+SIM-001,Sneakers,72,0.97
+SIM-001,Sneakers,74,0.98
+SIM-001,Sneakers,76,0.99
+SIM-001,Sneakers,78,0.99
+SIM-001,Sneakers,80,1.00
+SIM-001,Sneakers,82,1.01
+SIM-001,Sneakers,84,1.02
+SIM-001,Sneakers,86,1.02
+SIM-001,Sneakers,88,1.02
+SIM-001,Sneakers,90,1.02
+SIM-001,Sneakers,92,1.02
+SIM-001,Sneakers,94,1.02
+SIM-001,Sneakers,96,1.01
+SIM-001,Sneakers,98,1.01
+SIM-001,Sneakers,100,1.00
+SIM-002,Sneakers,0,0.26
+SIM-002,Sneakers,2,0.64
+SIM-002,Sneakers,4,1.10
+SIM-002,Sneakers,6,1.60
+SIM-002,Sneakers,8,2.05
+SIM-002,Sneakers,10,2.35
+SIM-002,Sneakers,12,2.41
+SIM-002,Sneakers,14,2.24
+SIM-002,Sneakers,16,1.92
+SIM-002,Sneakers,18,1.56
+SIM-002,Sneakers,20,1.27
+SIM-002,Sneakers,22,1.07
+SIM-002,Sneakers,24,0.97
+SIM-002,Sneakers,26,0.93
+SIM-002,Sneakers,28,0.93
+SIM-002,Sneakers,30,0.94
+SIM-002,Sneakers,32,0.95
+SIM-002,Sneakers,34,0.97
+SIM-002,Sneakers,36,0.98
+SIM-002,Sneakers,38,0.98
+SIM-002,Sneakers,40,0.98
+SIM-002,Sneakers,42,0.98
+SIM-002,Sneakers,44,0.98
+SIM-002,Sneakers,46,0.98
+SIM-002,Sneakers,48,0.97
+SIM-002,Sneakers,50,0.97
+SIM-002,Sneakers,52,0.96
+SIM-002,Sneakers,54,0.96
+SIM-002,Sneakers,56,0.96
+SIM-002,Sneakers,58,0.96
+SIM-002,Sneakers,60,0.96
+SIM-002,Sneakers,62,0.97
+SIM-002,Sneakers,64,0.97
+SIM-002,Sneakers,66,0.98
+SIM-002,Sneakers,68,0.99
+SIM-002,Sneakers,70,1.00
+SIM-002,Sneakers,72,1.01
+SIM-002,Sneakers,74,1.01
+SIM-002,Sneakers,76,1.02
+SIM-002,Sneakers,78,1.02
+SIM-002,Sneakers,80,1.02
+SIM-002,Sneakers,82,1.02
+SIM-002,Sneakers,84,1.02
+SIM-002,Sneakers,86,1.02
+SIM-002,Sneakers,88,1.01
+SIM-002,Sneakers,90,1.00
+SIM-002,Sneakers,92,0.99
+SIM-002,Sneakers,94,0.98
+SIM-002,Sneakers,96,0.98
+SIM-002,Sneakers,98,0.97
+SIM-002,Sneakers,100,0.97
+SIM-003,Sneakers,0,0.17
+SIM-003,Sneakers,2,0.50
+SIM-003,Sneakers,4,0.88
+SIM-003,Sneakers,6,1.33
+SIM-003,Sneakers,8,1.77
+SIM-003,Sneakers,10,2.12
+SIM-003,Sneakers,12,2.27
+SIM-003,Sneakers,14,2.21
+SIM-003,Sneakers,16,1.96
+SIM-003,Sneakers,18,1.64
+SIM-003,Sneakers,20,1.34
+SIM-003,Sneakers,22,1.11
+SIM-003,Sneakers,24,0.97
+SIM-003,Sneakers,26,0.90
+SIM-003,Sneakers,28,0.87
+SIM-003,Sneakers,30,0.87
+SIM-003,Sneakers,32,0.88
+SIM-003,Sneakers,34,0.89
+SIM-003,Sneakers,36,0.91
+SIM-003,Sneakers,38,0.92
+SIM-003,Sneakers,40,0.94
+SIM-003,Sneakers,42,0.95
+SIM-003,Sneakers,44,0.96
+SIM-003,Sneakers,46,0.98
+SIM-003,Sneakers,48,0.98
+SIM-003,Sneakers,50,0.99
+SIM-003,Sneakers,52,0.99
+SIM-003,Sneakers,54,0.99
+SIM-003,Sneakers,56,0.99
+SIM-003,Sneakers,58,0.99
+SIM-003,Sneakers,60,0.98
+SIM-003,Sneakers,62,0.97
+SIM-003,Sneakers,64,0.97
+SIM-003,Sneakers,66,0.96
+SIM-003,Sneakers,68,0.95
+SIM-003,Sneakers,70,0.95
+SIM-003,Sneakers,72,0.94
+SIM-003,Sneakers,74,0.94
+SIM-003,Sneakers,76,0.94
+SIM-003,Sneakers,78,0.95
+SIM-003,Sneakers,80,0.95
+SIM-003,Sneakers,82,0.96
+SIM-003,Sneakers,84,0.97
+SIM-003,Sneakers,86,0.98
+SIM-003,Sneakers,88,0.99
+SIM-003,Sneakers,90,0.99
+SIM-003,Sneakers,92,1.00
+SIM-003,Sneakers,94,1.00
+SIM-003,Sneakers,96,1.01
+SIM-003,Sneakers,98,1.00
+SIM-003,Sneakers,100,1.00
+SIM-004,Sneakers,0,0.10
+SIM-004,Sneakers,2,0.40
+SIM-004,Sneakers,4,0.78
+SIM-004,Sneakers,6,1.26
+SIM-004,Sneakers,8,1.82
+SIM-004,Sneakers,10,2.39
+SIM-004,Sneakers,12,2.82
+SIM-004,Sneakers,14,3.00
+SIM-004,Sneakers,16,2.88
+SIM-004,Sneakers,18,2.53
+SIM-004,Sneakers,20,2.06
+SIM-004,Sneakers,22,1.63
+SIM-004,Sneakers,24,1.31
+SIM-004,Sneakers,26,1.11
+SIM-004,Sneakers,28,1.01
+SIM-004,Sneakers,30,0.97
+SIM-004,Sneakers,32,0.96
+SIM-004,Sneakers,34,0.97
+SIM-004,Sneakers,36,0.98
+SIM-004,Sneakers,38,1.00
+SIM-004,Sneakers,40,1.01
+SIM-004,Sneakers,42,1.02
+SIM-004,Sneakers,44,1.04
+SIM-004,Sneakers,46,1.05
+SIM-004,Sneakers,48,1.06
+SIM-004,Sneakers,50,1.07
+SIM-004,Sneakers,52,1.07
+SIM-004,Sneakers,54,1.08
+SIM-004,Sneakers,56,1.08
+SIM-004,Sneakers,58,1.07
+SIM-004,Sneakers,60,1.07
+SIM-004,Sneakers,62,1.06
+SIM-004,Sneakers,64,1.06
+SIM-004,Sneakers,66,1.05
+SIM-004,Sneakers,68,1.04
+SIM-004,Sneakers,70,1.03
+SIM-004,Sneakers,72,1.03
+SIM-004,Sneakers,74,1.03
+SIM-004,Sneakers,76,1.03
+SIM-004,Sneakers,78,1.03
+SIM-004,Sneakers,80,1.03
+SIM-004,Sneakers,82,1.04
+SIM-004,Sneakers,84,1.04
+SIM-004,Sneakers,86,1.05
+SIM-004,Sneakers,88,1.06
+SIM-004,Sneakers,90,1.07
+SIM-004,Sneakers,92,1.08
+SIM-004,Sneakers,94,1.08
+SIM-004,Sneakers,96,1.09
+SIM-004,Sneakers,98,1.09
+SIM-004,Sneakers,100,1.09
+SIM-005,Sneakers,0,0.16
+SIM-005,Sneakers,2,0.49
+SIM-005,Sneakers,4,0.91
+SIM-005,Sneakers,6,1.42
+SIM-005,Sneakers,8,1.95
+SIM-005,Sneakers,10,2.40
+SIM-005,Sneakers,12,2.64
+SIM-005,Sneakers,14,2.62
+SIM-005,Sneakers,16,2.37
+SIM-005,Sneakers,18,2.00
+SIM-005,Sneakers,20,1.63
+SIM-005,Sneakers,22,1.34
+SIM-005,Sneakers,24,1.16
+SIM-005,Sneakers,26,1.07
+SIM-005,Sneakers,28,1.03
+SIM-005,Sneakers,30,1.03
+SIM-005,Sneakers,32,1.04
+SIM-005,Sneakers,34,1.05
+SIM-005,Sneakers,36,1.05
+SIM-005,Sneakers,38,1.06
+SIM-005,Sneakers,40,1.06
+SIM-005,Sneakers,42,1.05
+SIM-005,Sneakers,44,1.05
+SIM-005,Sneakers,46,1.05
+SIM-005,Sneakers,48,1.04
+SIM-005,Sneakers,50,1.04
+SIM-005,Sneakers,52,1.04
+SIM-005,Sneakers,54,1.04
+SIM-005,Sneakers,56,1.04
+SIM-005,Sneakers,58,1.04
+SIM-005,Sneakers,60,1.05
+SIM-005,Sneakers,62,1.06
+SIM-005,Sneakers,64,1.06
+SIM-005,Sneakers,66,1.07
+SIM-005,Sneakers,68,1.08
+SIM-005,Sneakers,70,1.09
+SIM-005,Sneakers,72,1.10
+SIM-005,Sneakers,74,1.10
+SIM-005,Sneakers,76,1.11
+SIM-005,Sneakers,78,1.11
+SIM-005,Sneakers,80,1.11
+SIM-005,Sneakers,82,1.10
+SIM-005,Sneakers,84,1.10
+SIM-005,Sneakers,86,1.09
+SIM-005,Sneakers,88,1.08
+SIM-005,Sneakers,90,1.07
+SIM-005,Sneakers,92,1.07
+SIM-005,Sneakers,94,1.06
+SIM-005,Sneakers,96,1.05
+SIM-005,Sneakers,98,1.05
+SIM-005,Sneakers,100,1.05
+SIM-006,Sneakers,0,0.08
+SIM-006,Sneakers,2,0.34
+SIM-006,Sneakers,4,0.66
+SIM-006,Sneakers,6,1.05
+SIM-006,Sneakers,8,1.52
+SIM-006,Sneakers,10,1.98
+SIM-006,Sneakers,12,2.34
+SIM-006,Sneakers,14,2.49
+SIM-006,Sneakers,16,2.40
+SIM-006,Sneakers,18,2.12
+SIM-006,Sneakers,20,1.76
+SIM-006,Sneakers,22,1.41
+SIM-006,Sneakers,24,1.16
+SIM-006,Sneakers,26,1.00
+SIM-006,Sneakers,28,0.92
+SIM-006,Sneakers,30,0.89
+SIM-006,Sneakers,32,0.88
+SIM-006,Sneakers,34,0.89
+SIM-006,Sneakers,36,0.90
+SIM-006,Sneakers,38,0.91
+SIM-006,Sneakers,40,0.92
+SIM-006,Sneakers,42,0.94
+SIM-006,Sneakers,44,0.95
+SIM-006,Sneakers,46,0.96
+SIM-006,Sneakers,48,0.97
+SIM-006,Sneakers,50,0.98
+SIM-006,Sneakers,52,0.99
+SIM-006,Sneakers,54,0.99
+SIM-006,Sneakers,56,0.99
+SIM-006,Sneakers,58,0.99
+SIM-006,Sneakers,60,0.99
+SIM-006,Sneakers,62,0.98
+SIM-006,Sneakers,64,0.97
+SIM-006,Sneakers,66,0.97
+SIM-006,Sneakers,68,0.96
+SIM-006,Sneakers,70,0.95
+SIM-006,Sneakers,72,0.95
+SIM-006,Sneakers,74,0.94
+SIM-006,Sneakers,76,0.94
+SIM-006,Sneakers,78,0.94
+SIM-006,Sneakers,80,0.94
+SIM-006,Sneakers,82,0.95
+SIM-006,Sneakers,84,0.95
+SIM-006,Sneakers,86,0.96
+SIM-006,Sneakers,88,0.97
+SIM-006,Sneakers,90,0.98
+SIM-006,Sneakers,92,0.99
+SIM-006,Sneakers,94,0.99
+SIM-006,Sneakers,96,1.00
+SIM-006,Sneakers,98,1.00
+SIM-006,Sneakers,100,1.00
+SIM-007,Sneakers,0,0.15
+SIM-007,Sneakers,2,0.50
+SIM-007,Sneakers,4,0.94
+SIM-007,Sneakers,6,1.48
+SIM-007,Sneakers,8,2.05
+SIM-007,Sneakers,10,2.53
+SIM-007,Sneakers,12,2.80
+SIM-007,Sneakers,14,2.79
+SIM-007,Sneakers,16,2.52
+SIM-007,Sneakers,18,2.11
+SIM-007,Sneakers,20,1.69
+SIM-007,Sneakers,22,1.37
+SIM-007,Sneakers,24,1.16
+SIM-007,Sneakers,26,1.05
+SIM-007,Sneakers,28,1.01
+SIM-007,Sneakers,30,1.00
+SIM-007,Sneakers,32,1.00
+SIM-007,Sneakers,34,1.00
+SIM-007,Sneakers,36,1.01
+SIM-007,Sneakers,38,1.01
+SIM-007,Sneakers,40,1.00
+SIM-007,Sneakers,42,1.00
+SIM-007,Sneakers,44,1.00
+SIM-007,Sneakers,46,1.00
+SIM-007,Sneakers,48,1.00
+SIM-007,Sneakers,50,1.00
+SIM-007,Sneakers,52,1.00
+SIM-007,Sneakers,54,1.00
+SIM-007,Sneakers,56,1.01
+SIM-007,Sneakers,58,1.02
+SIM-007,Sneakers,60,1.03
+SIM-007,Sneakers,62,1.04
+SIM-007,Sneakers,64,1.05
+SIM-007,Sneakers,66,1.05
+SIM-007,Sneakers,68,1.06
+SIM-007,Sneakers,70,1.07
+SIM-007,Sneakers,72,1.07
+SIM-007,Sneakers,74,1.07
+SIM-007,Sneakers,76,1.07
+SIM-007,Sneakers,78,1.06
+SIM-007,Sneakers,80,1.06
+SIM-007,Sneakers,82,1.05
+SIM-007,Sneakers,84,1.04
+SIM-007,Sneakers,86,1.04
+SIM-007,Sneakers,88,1.03
+SIM-007,Sneakers,90,1.02
+SIM-007,Sneakers,92,1.02
+SIM-007,Sneakers,94,1.01
+SIM-007,Sneakers,96,1.01
+SIM-007,Sneakers,98,1.01
+SIM-007,Sneakers,100,1.02
+SIM-008,Sneakers,0,0.09
+SIM-008,Sneakers,2,0.37
+SIM-008,Sneakers,4,0.74
+SIM-008,Sneakers,6,1.20
+SIM-008,Sneakers,8,1.71
+SIM-008,Sneakers,10,2.20
+SIM-008,Sneakers,12,2.53
+SIM-008,Sneakers,14,2.61
+SIM-008,Sneakers,16,2.44
+SIM-008,Sneakers,18,2.11
+SIM-008,Sneakers,20,1.72
+SIM-008,Sneakers,22,1.38
+SIM-008,Sneakers,24,1.15
+SIM-008,Sneakers,26,1.02
+SIM-008,Sneakers,28,0.96
+SIM-008,Sneakers,30,0.94
+SIM-008,Sneakers,32,0.94
+SIM-008,Sneakers,34,0.94
+SIM-008,Sneakers,36,0.94
+SIM-008,Sneakers,38,0.94
+SIM-008,Sneakers,40,0.94
+SIM-008,Sneakers,42,0.93
+SIM-008,Sneakers,44,0.93
+SIM-008,Sneakers,46,0.93
+SIM-008,Sneakers,48,0.93
+SIM-008,Sneakers,50,0.93
+SIM-008,Sneakers,52,0.93
+SIM-008,Sneakers,54,0.93
+SIM-008,Sneakers,56,0.94
+SIM-008,Sneakers,58,0.95
+SIM-008,Sneakers,60,0.95
+SIM-008,Sneakers,62,0.96
+SIM-008,Sneakers,64,0.97
+SIM-008,Sneakers,66,0.98
+SIM-008,Sneakers,68,0.99
+SIM-008,Sneakers,70,0.99
+SIM-008,Sneakers,72,1.00
+SIM-008,Sneakers,74,1.00
+SIM-008,Sneakers,76,1.00
+SIM-008,Sneakers,78,0.99
+SIM-008,Sneakers,80,0.99
+SIM-008,Sneakers,82,0.98
+SIM-008,Sneakers,84,0.97
+SIM-008,Sneakers,86,0.96
+SIM-008,Sneakers,88,0.96
+SIM-008,Sneakers,90,0.95
+SIM-008,Sneakers,92,0.94
+SIM-008,Sneakers,94,0.94
+SIM-008,Sneakers,96,0.94
+SIM-008,Sneakers,98,0.94
+SIM-008,Sneakers,100,0.95
+SIM-009,Sneakers,0,0.38
+SIM-009,Sneakers,2,0.84
+SIM-009,Sneakers,4,1.37
+SIM-009,Sneakers,6,1.90
+SIM-009,Sneakers,8,2.32
+SIM-009,Sneakers,10,2.52
+SIM-009,Sneakers,12,2.46
+SIM-009,Sneakers,14,2.19
+SIM-009,Sneakers,16,1.81
+SIM-009,Sneakers,18,1.45
+SIM-009,Sneakers,20,1.18
+SIM-009,Sneakers,22,1.01
+SIM-009,Sneakers,24,0.93
+SIM-009,Sneakers,26,0.90
+SIM-009,Sneakers,28,0.89
+SIM-009,Sneakers,30,0.90
+SIM-009,Sneakers,32,0.91
+SIM-009,Sneakers,34,0.93
+SIM-009,Sneakers,36,0.94
+SIM-009,Sneakers,38,0.96
+SIM-009,Sneakers,40,0.97
+SIM-009,Sneakers,42,0.99
+SIM-009,Sneakers,44,1.00
+SIM-009,Sneakers,46,1.01
+SIM-009,Sneakers,48,1.02
+SIM-009,Sneakers,50,1.02
+SIM-009,Sneakers,52,1.03
+SIM-009,Sneakers,54,1.03
+SIM-009,Sneakers,56,1.03
+SIM-009,Sneakers,58,1.02
+SIM-009,Sneakers,60,1.02
+SIM-009,Sneakers,62,1.01
+SIM-009,Sneakers,64,1.00
+SIM-009,Sneakers,66,0.99
+SIM-009,Sneakers,68,0.99
+SIM-009,Sneakers,70,0.98
+SIM-009,Sneakers,72,0.98
+SIM-009,Sneakers,74,0.98
+SIM-009,Sneakers,76,0.98
+SIM-009,Sneakers,78,0.98
+SIM-009,Sneakers,80,0.99
+SIM-009,Sneakers,82,1.00
+SIM-009,Sneakers,84,1.00
+SIM-009,Sneakers,86,1.01
+SIM-009,Sneakers,88,1.02
+SIM-009,Sneakers,90,1.03
+SIM-009,Sneakers,92,1.03
+SIM-009,Sneakers,94,1.04
+SIM-009,Sneakers,96,1.04
+SIM-009,Sneakers,98,1.04
+SIM-009,Sneakers,100,1.04
+SIM-010,Sneakers,0,0.09
+SIM-010,Sneakers,2,0.34
+SIM-010,Sneakers,4,0.65
+SIM-010,Sneakers,6,1.06
+SIM-010,Sneakers,8,1.57
+SIM-010,Sneakers,10,2.12
+SIM-010,Sneakers,12,2.58
+SIM-010,Sneakers,14,2.84
+SIM-010,Sneakers,16,2.81
+SIM-010,Sneakers,18,2.53
+SIM-010,Sneakers,20,2.10
+SIM-010,Sneakers,22,1.66
+SIM-010,Sneakers,24,1.31
+SIM-010,Sneakers,26,1.08
+SIM-010,Sneakers,28,0.96
+SIM-010,Sneakers,30,0.91
+SIM-010,Sneakers,32,0.90
+SIM-010,Sneakers,34,0.91
+SIM-010,Sneakers,36,0.92
+SIM-010,Sneakers,38,0.94
+SIM-010,Sneakers,40,0.95
+SIM-010,Sneakers,42,0.96
+SIM-010,Sneakers,44,0.98
+SIM-010,Sneakers,46,0.98
+SIM-010,Sneakers,48,0.99
+SIM-010,Sneakers,50,0.99
+SIM-010,Sneakers,52,0.99
+SIM-010,Sneakers,54,0.99
+SIM-010,Sneakers,56,0.99
+SIM-010,Sneakers,58,0.98
+SIM-010,Sneakers,60,0.98
+SIM-010,Sneakers,62,0.97
+SIM-010,Sneakers,64,0.96
+SIM-010,Sneakers,66,0.96
+SIM-010,Sneakers,68,0.95
+SIM-010,Sneakers,70,0.95
+SIM-010,Sneakers,72,0.95
+SIM-010,Sneakers,74,0.95
+SIM-010,Sneakers,76,0.95
+SIM-010,Sneakers,78,0.96
+SIM-010,Sneakers,80,0.97
+SIM-010,Sneakers,82,0.97
+SIM-010,Sneakers,84,0.98
+SIM-010,Sneakers,86,0.99
+SIM-010,Sneakers,88,1.00
+SIM-010,Sneakers,90,1.00
+SIM-010,Sneakers,92,1.01
+SIM-010,Sneakers,94,1.01
+SIM-010,Sneakers,96,1.01
+SIM-010,Sneakers,98,1.01
+SIM-010,Sneakers,100,1.00
+SIM-011,Socks,0,0.17
+SIM-011,Socks,2,0.56
+SIM-011,Socks,4,1.12
+SIM-011,Socks,6,1.77
+SIM-011,Socks,8,2.26
+SIM-011,Socks,10,2.35
+SIM-011,Socks,12,2.02
+SIM-011,Socks,14,1.51
+SIM-011,Socks,16,1.09
+SIM-011,Socks,18,0.85
+SIM-011,Socks,20,0.77
+SIM-011,Socks,22,0.77
+SIM-011,Socks,24,0.78
+SIM-011,Socks,26,0.81
+SIM-011,Socks,28,0.83
+SIM-011,Socks,30,0.85
+SIM-011,Socks,32,0.87
+SIM-011,Socks,34,0.89
+SIM-011,Socks,36,0.90
+SIM-011,Socks,38,0.92
+SIM-011,Socks,40,0.93
+SIM-011,Socks,42,0.94
+SIM-011,Socks,44,0.94
+SIM-011,Socks,46,0.94
+SIM-011,Socks,48,0.94
+SIM-011,Socks,50,0.94
+SIM-011,Socks,52,0.93
+SIM-011,Socks,54,0.93
+SIM-011,Socks,56,0.92
+SIM-011,Socks,58,0.91
+SIM-011,Socks,60,0.91
+SIM-011,Socks,62,0.90
+SIM-011,Socks,64,0.90
+SIM-011,Socks,66,0.90
+SIM-011,Socks,68,0.90
+SIM-011,Socks,70,0.91
+SIM-011,Socks,72,0.91
+SIM-011,Socks,74,0.92
+SIM-011,Socks,76,0.93
+SIM-011,Socks,78,0.94
+SIM-011,Socks,80,0.95
+SIM-011,Socks,82,0.95
+SIM-011,Socks,84,0.96
+SIM-011,Socks,86,0.96
+SIM-011,Socks,88,0.96
+SIM-011,Socks,90,0.96
+SIM-011,Socks,92,0.96
+SIM-011,Socks,94,0.96
+SIM-011,Socks,96,0.95
+SIM-011,Socks,98,0.94
+SIM-011,Socks,100,0.93
+SIM-012,Socks,0,0.11
+SIM-012,Socks,2,0.48
+SIM-012,Socks,4,1.12
+SIM-012,Socks,6,2.08
+SIM-012,Socks,8,3.18
+SIM-012,Socks,10,3.92
+SIM-012,Socks,12,3.89
+SIM-012,Socks,14,3.15
+SIM-012,Socks,16,2.19
+SIM-012,Socks,18,1.44
+SIM-012,Socks,20,1.05
+SIM-012,Socks,22,0.91
+SIM-012,Socks,24,0.89
+SIM-012,Socks,26,0.90
+SIM-012,Socks,28,0.93
+SIM-012,Socks,30,0.95
+SIM-012,Socks,32,0.97
+SIM-012,Socks,34,0.99
+SIM-012,Socks,36,1.01
+SIM-012,Socks,38,1.02
+SIM-012,Socks,40,1.03
+SIM-012,Socks,42,1.03
+SIM-012,Socks,44,1.03
+SIM-012,Socks,46,1.03
+SIM-012,Socks,48,1.03
+SIM-012,Socks,50,1.03
+SIM-012,Socks,52,1.02
+SIM-012,Socks,54,1.01
+SIM-012,Socks,56,1.01
+SIM-012,Socks,58,1.00
+SIM-012,Socks,60,1.00
+SIM-012,Socks,62,1.00
+SIM-012,Socks,64,1.00
+SIM-012,Socks,66,1.00
+SIM-012,Socks,68,1.01
+SIM-012,Socks,70,1.01
+SIM-012,Socks,72,1.02
+SIM-012,Socks,74,1.03
+SIM-012,Socks,76,1.04
+SIM-012,Socks,78,1.05
+SIM-012,Socks,80,1.05
+SIM-012,Socks,82,1.06
+SIM-012,Socks,84,1.06
+SIM-012,Socks,86,1.06
+SIM-012,Socks,88,1.06
+SIM-012,Socks,90,1.06
+SIM-012,Socks,92,1.05
+SIM-012,Socks,94,1.04
+SIM-012,Socks,96,1.04
+SIM-012,Socks,98,1.03
+SIM-012,Socks,100,1.02
+SIM-013,Socks,0,0.07
+SIM-013,Socks,2,0.35
+SIM-013,Socks,4,0.82
+SIM-013,Socks,6,1.63
+SIM-013,Socks,8,2.73
+SIM-013,Socks,10,3.76
+SIM-013,Socks,12,4.18
+SIM-013,Socks,14,3.76
+SIM-013,Socks,16,2.79
+SIM-013,Socks,18,1.84
+SIM-013,Socks,20,1.22
+SIM-013,Socks,22,0.94
+SIM-013,Socks,24,0.86
+SIM-013,Socks,26,0.85
+SIM-013,Socks,28,0.87
+SIM-013,Socks,30,0.89
+SIM-013,Socks,32,0.91
+SIM-013,Socks,34,0.93
+SIM-013,Socks,36,0.94
+SIM-013,Socks,38,0.96
+SIM-013,Socks,40,0.97
+SIM-013,Socks,42,0.98
+SIM-013,Socks,44,0.99
+SIM-013,Socks,46,1.00
+SIM-013,Socks,48,1.00
+SIM-013,Socks,50,1.00
+SIM-013,Socks,52,0.99
+SIM-013,Socks,54,0.99
+SIM-013,Socks,56,0.98
+SIM-013,Socks,58,0.98
+SIM-013,Socks,60,0.97
+SIM-013,Socks,62,0.96
+SIM-013,Socks,64,0.96
+SIM-013,Socks,66,0.95
+SIM-013,Socks,68,0.95
+SIM-013,Socks,70,0.95
+SIM-013,Socks,72,0.96
+SIM-013,Socks,74,0.96
+SIM-013,Socks,76,0.97
+SIM-013,Socks,78,0.98
+SIM-013,Socks,80,0.99
+SIM-013,Socks,82,1.00
+SIM-013,Socks,84,1.00
+SIM-013,Socks,86,1.01
+SIM-013,Socks,88,1.01
+SIM-013,Socks,90,1.02
+SIM-013,Socks,92,1.02
+SIM-013,Socks,94,1.01
+SIM-013,Socks,96,1.01
+SIM-013,Socks,98,1.00
+SIM-013,Socks,100,1.00
+SIM-014,Socks,0,0.02
+SIM-014,Socks,2,0.27
+SIM-014,Socks,4,0.66
+SIM-014,Socks,6,1.30
+SIM-014,Socks,8,2.16
+SIM-014,Socks,10,2.96
+SIM-014,Socks,12,3.29
+SIM-014,Socks,14,2.99
+SIM-014,Socks,16,2.30
+SIM-014,Socks,18,1.61
+SIM-014,Socks,20,1.17
+SIM-014,Socks,22,0.98
+SIM-014,Socks,24,0.93
+SIM-014,Socks,26,0.94
+SIM-014,Socks,28,0.96
+SIM-014,Socks,30,0.97
+SIM-014,Socks,32,0.99
+SIM-014,Socks,34,1.00
+SIM-014,Socks,36,1.00
+SIM-014,Socks,38,1.00
+SIM-014,Socks,40,1.00
+SIM-014,Socks,42,1.00
+SIM-014,Socks,44,0.99
+SIM-014,Socks,46,0.99
+SIM-014,Socks,48,0.99
+SIM-014,Socks,50,0.99
+SIM-014,Socks,52,0.99
+SIM-014,Socks,54,0.99
+SIM-014,Socks,56,0.99
+SIM-014,Socks,58,1.00
+SIM-014,Socks,60,1.00
+SIM-014,Socks,62,1.01
+SIM-014,Socks,64,1.02
+SIM-014,Socks,66,1.03
+SIM-014,Socks,68,1.04
+SIM-014,Socks,70,1.05
+SIM-014,Socks,72,1.05
+SIM-014,Socks,74,1.05
+SIM-014,Socks,76,1.06
+SIM-014,Socks,78,1.06
+SIM-014,Socks,80,1.05
+SIM-014,Socks,82,1.05
+SIM-014,Socks,84,1.04
+SIM-014,Socks,86,1.03
+SIM-014,Socks,88,1.02
+SIM-014,Socks,90,1.02
+SIM-014,Socks,92,1.01
+SIM-014,Socks,94,1.00
+SIM-014,Socks,96,1.00
+SIM-014,Socks,98,1.00
+SIM-014,Socks,100,1.00
+SIM-015,Socks,0,0.13
+SIM-015,Socks,2,0.50
+SIM-015,Socks,4,1.11
+SIM-015,Socks,6,2.01
+SIM-015,Socks,8,2.97
+SIM-015,Socks,10,3.54
+SIM-015,Socks,12,3.41
+SIM-015,Socks,14,2.70
+SIM-015,Socks,16,1.87
+SIM-015,Socks,18,1.26
+SIM-015,Socks,20,0.95
+SIM-015,Socks,22,0.85
+SIM-015,Socks,24,0.83
+SIM-015,Socks,26,0.85
+SIM-015,Socks,28,0.87
+SIM-015,Socks,30,0.89
+SIM-015,Socks,32,0.91
+SIM-015,Socks,34,0.92
+SIM-015,Socks,36,0.94
+SIM-015,Socks,38,0.96
+SIM-015,Socks,40,0.97
+SIM-015,Socks,42,0.98
+SIM-015,Socks,44,0.99
+SIM-015,Socks,46,0.99
+SIM-015,Socks,48,1.00
+SIM-015,Socks,50,1.00
+SIM-015,Socks,52,0.99
+SIM-015,Socks,54,0.99
+SIM-015,Socks,56,0.98
+SIM-015,Socks,58,0.97
+SIM-015,Socks,60,0.97
+SIM-015,Socks,62,0.96
+SIM-015,Socks,64,0.96
+SIM-015,Socks,66,0.95
+SIM-015,Socks,68,0.95
+SIM-015,Socks,70,0.95
+SIM-015,Socks,72,0.96
+SIM-015,Socks,74,0.96
+SIM-015,Socks,76,0.97
+SIM-015,Socks,78,0.98
+SIM-015,Socks,80,0.99
+SIM-015,Socks,82,0.99
+SIM-015,Socks,84,1.00
+SIM-015,Socks,86,1.01
+SIM-015,Socks,88,1.01
+SIM-015,Socks,90,1.01
+SIM-015,Socks,92,1.01
+SIM-015,Socks,94,1.01
+SIM-015,Socks,96,1.01
+SIM-015,Socks,98,1.00
+SIM-015,Socks,100,0.99
+SIM-016,Socks,0,0.20
+SIM-016,Socks,2,0.69
+SIM-016,Socks,4,1.48
+SIM-016,Socks,6,2.50
+SIM-016,Socks,8,3.41
+SIM-016,Socks,10,3.73
+SIM-016,Socks,12,3.31
+SIM-016,Socks,14,2.44
+SIM-016,Socks,16,1.63
+SIM-016,Socks,18,1.13
+SIM-016,Socks,20,0.91
+SIM-016,Socks,22,0.86
+SIM-016,Socks,24,0.87
+SIM-016,Socks,26,0.89
+SIM-016,Socks,28,0.91
+SIM-016,Socks,30,0.94
+SIM-016,Socks,32,0.96
+SIM-016,Socks,34,0.98
+SIM-016,Socks,36,0.99
+SIM-016,Socks,38,1.01
+SIM-016,Socks,40,1.02
+SIM-016,Socks,42,1.02
+SIM-016,Socks,44,1.03
+SIM-016,Socks,46,1.03
+SIM-016,Socks,48,1.03
+SIM-016,Socks,50,1.02
+SIM-016,Socks,52,1.02
+SIM-016,Socks,54,1.01
+SIM-016,Socks,56,1.00
+SIM-016,Socks,58,1.00
+SIM-016,Socks,60,0.99
+SIM-016,Socks,62,0.99
+SIM-016,Socks,64,0.99
+SIM-016,Socks,66,0.99
+SIM-016,Socks,68,0.99
+SIM-016,Socks,70,1.00
+SIM-016,Socks,72,1.01
+SIM-016,Socks,74,1.01
+SIM-016,Socks,76,1.02
+SIM-016,Socks,78,1.03
+SIM-016,Socks,80,1.04
+SIM-016,Socks,82,1.05
+SIM-016,Socks,84,1.05
+SIM-016,Socks,86,1.05
+SIM-016,Socks,88,1.05
+SIM-016,Socks,90,1.05
+SIM-016,Socks,92,1.05
+SIM-016,Socks,94,1.04
+SIM-016,Socks,96,1.03
+SIM-016,Socks,98,1.03
+SIM-016,Socks,100,1.02
+SIM-017,Socks,0,0.13
+SIM-017,Socks,2,0.51
+SIM-017,Socks,4,1.13
+SIM-017,Socks,6,1.99
+SIM-017,Socks,8,2.84
+SIM-017,Socks,10,3.29
+SIM-017,Socks,12,3.10
+SIM-017,Socks,14,2.43
+SIM-017,Socks,16,1.70
+SIM-017,Socks,18,1.19
+SIM-017,Socks,20,0.95
+SIM-017,Socks,22,0.87
+SIM-017,Socks,24,0.87
+SIM-017,Socks,26,0.88
+SIM-017,Socks,28,0.89
+SIM-017,Socks,30,0.91
+SIM-017,Socks,32,0.93
+SIM-017,Socks,34,0.94
+SIM-017,Socks,36,0.96
+SIM-017,Socks,38,0.97
+SIM-017,Socks,40,0.99
+SIM-017,Socks,42,1.00
+SIM-017,Socks,44,1.02
+SIM-017,Socks,46,1.03
+SIM-017,Socks,48,1.03
+SIM-017,Socks,50,1.04
+SIM-017,Socks,52,1.04
+SIM-017,Socks,54,1.04
+SIM-017,Socks,56,1.03
+SIM-017,Socks,58,1.03
+SIM-017,Socks,60,1.02
+SIM-017,Socks,62,1.02
+SIM-017,Socks,64,1.01
+SIM-017,Socks,66,1.00
+SIM-017,Socks,68,1.00
+SIM-017,Socks,70,0.99
+SIM-017,Socks,72,0.99
+SIM-017,Socks,74,0.99
+SIM-017,Socks,76,0.99
+SIM-017,Socks,78,1.00
+SIM-017,Socks,80,1.01
+SIM-017,Socks,82,1.01
+SIM-017,Socks,84,1.02
+SIM-017,Socks,86,1.03
+SIM-017,Socks,88,1.04
+SIM-017,Socks,90,1.04
+SIM-017,Socks,92,1.05
+SIM-017,Socks,94,1.05
+SIM-017,Socks,96,1.05
+SIM-017,Socks,98,1.05
+SIM-017,Socks,100,1.05
+SIM-018,Socks,0,0.06
+SIM-018,Socks,2,0.42
+SIM-018,Socks,4,1.01
+SIM-018,Socks,6,1.84
+SIM-018,Socks,8,2.71
+SIM-018,Socks,10,3.22
+SIM-018,Socks,12,3.10
+SIM-018,Socks,14,2.47
+SIM-018,Socks,16,1.75
+SIM-018,Socks,18,1.23
+SIM-018,Socks,20,0.98
+SIM-018,Socks,22,0.90
+SIM-018,Socks,24,0.90
+SIM-018,Socks,26,0.91
+SIM-018,Socks,28,0.92
+SIM-018,Socks,30,0.93
+SIM-018,Socks,32,0.93
+SIM-018,Socks,34,0.94
+SIM-018,Socks,36,0.94
+SIM-018,Socks,38,0.94
+SIM-018,Socks,40,0.94
+SIM-018,Socks,42,0.94
+SIM-018,Socks,44,0.94
+SIM-018,Socks,46,0.94
+SIM-018,Socks,48,0.95
+SIM-018,Socks,50,0.95
+SIM-018,Socks,52,0.96
+SIM-018,Socks,54,0.97
+SIM-018,Socks,56,0.98
+SIM-018,Socks,58,0.99
+SIM-018,Socks,60,1.00
+SIM-018,Socks,62,1.01
+SIM-018,Socks,64,1.01
+SIM-018,Socks,66,1.02
+SIM-018,Socks,68,1.02
+SIM-018,Socks,70,1.02
+SIM-018,Socks,72,1.02
+SIM-018,Socks,74,1.01
+SIM-018,Socks,76,1.00
+SIM-018,Socks,78,1.00
+SIM-018,Socks,80,0.99
+SIM-018,Socks,82,0.98
+SIM-018,Socks,84,0.97
+SIM-018,Socks,86,0.97
+SIM-018,Socks,88,0.96
+SIM-018,Socks,90,0.96
+SIM-018,Socks,92,0.96
+SIM-018,Socks,94,0.97
+SIM-018,Socks,96,0.97
+SIM-018,Socks,98,0.98
+SIM-018,Socks,100,0.99
+SIM-019,Socks,0,0.68
+SIM-019,Socks,2,1.71
+SIM-019,Socks,4,3.04
+SIM-019,Socks,6,4.16
+SIM-019,Socks,8,4.50
+SIM-019,Socks,10,3.89
+SIM-019,Socks,12,2.79
+SIM-019,Socks,14,1.80
+SIM-019,Socks,16,1.20
+SIM-019,Socks,18,0.97
+SIM-019,Socks,20,0.91
+SIM-019,Socks,22,0.92
+SIM-019,Socks,24,0.95
+SIM-019,Socks,26,0.97
+SIM-019,Socks,28,0.99
+SIM-019,Socks,30,1.00
+SIM-019,Socks,32,1.01
+SIM-019,Socks,34,1.01
+SIM-019,Socks,36,1.01
+SIM-019,Socks,38,1.01
+SIM-019,Socks,40,1.01
+SIM-019,Socks,42,1.01
+SIM-019,Socks,44,1.01
+SIM-019,Socks,46,1.01
+SIM-019,Socks,48,1.01
+SIM-019,Socks,50,1.02
+SIM-019,Socks,52,1.02
+SIM-019,Socks,54,1.03
+SIM-019,Socks,56,1.04
+SIM-019,Socks,58,1.05
+SIM-019,Socks,60,1.06
+SIM-019,Socks,62,1.07
+SIM-019,Socks,64,1.07
+SIM-019,Socks,66,1.08
+SIM-019,Socks,68,1.09
+SIM-019,Socks,70,1.09
+SIM-019,Socks,72,1.09
+SIM-019,Socks,74,1.09
+SIM-019,Socks,76,1.08
+SIM-019,Socks,78,1.07
+SIM-019,Socks,80,1.07
+SIM-019,Socks,82,1.06
+SIM-019,Socks,84,1.05
+SIM-019,Socks,86,1.04
+SIM-019,Socks,88,1.04
+SIM-019,Socks,90,1.03
+SIM-019,Socks,92,1.03
+SIM-019,Socks,94,1.03
+SIM-019,Socks,96,1.03
+SIM-019,Socks,98,1.04
+SIM-019,Socks,100,1.04
+SIM-020,Socks,0,0.10
+SIM-020,Socks,2,0.49
+SIM-020,Socks,4,1.11
+SIM-020,Socks,6,1.94
+SIM-020,Socks,8,2.74
+SIM-020,Socks,10,3.11
+SIM-020,Socks,12,2.86
+SIM-020,Socks,14,2.22
+SIM-020,Socks,16,1.56
+SIM-020,Socks,18,1.13
+SIM-020,Socks,20,0.95
+SIM-020,Socks,22,0.90
+SIM-020,Socks,24,0.91
+SIM-020,Socks,26,0.93
+SIM-020,Socks,28,0.95
+SIM-020,Socks,30,0.97
+SIM-020,Socks,32,0.98
+SIM-020,Socks,34,0.98
+SIM-020,Socks,36,0.99
+SIM-020,Socks,38,0.99
+SIM-020,Socks,40,0.99
+SIM-020,Socks,42,0.98
+SIM-020,Socks,44,0.98
+SIM-020,Socks,46,0.98
+SIM-020,Socks,48,0.98
+SIM-020,Socks,50,0.98
+SIM-020,Socks,52,0.98
+SIM-020,Socks,54,0.98
+SIM-020,Socks,56,0.99
+SIM-020,Socks,58,1.00
+SIM-020,Socks,60,1.01
+SIM-020,Socks,62,1.02
+SIM-020,Socks,64,1.03
+SIM-020,Socks,66,1.03
+SIM-020,Socks,68,1.04
+SIM-020,Socks,70,1.05
+SIM-020,Socks,72,1.05
+SIM-020,Socks,74,1.05
+SIM-020,Socks,76,1.05
+SIM-020,Socks,78,1.05
+SIM-020,Socks,80,1.04
+SIM-020,Socks,82,1.03
+SIM-020,Socks,84,1.02
+SIM-020,Socks,86,1.02
+SIM-020,Socks,88,1.01
+SIM-020,Socks,90,1.00
+SIM-020,Socks,92,1.00
+SIM-020,Socks,94,0.99
+SIM-020,Socks,96,0.99
+SIM-020,Socks,98,0.99
+SIM-020,Socks,100,1.00
+SIM-021,Inflatable dinosaur costume,0,0.10
+SIM-021,Inflatable dinosaur costume,2,0.31
+SIM-021,Inflatable dinosaur costume,4,0.52
+SIM-021,Inflatable dinosaur costume,6,0.74
+SIM-021,Inflatable dinosaur costume,8,0.99
+SIM-021,Inflatable dinosaur costume,10,1.25
+SIM-021,Inflatable dinosaur costume,12,1.51
+SIM-021,Inflatable dinosaur costume,14,1.76
+SIM-021,Inflatable dinosaur costume,16,1.97
+SIM-021,Inflatable dinosaur costume,18,2.12
+SIM-021,Inflatable dinosaur costume,20,2.17
+SIM-021,Inflatable dinosaur costume,22,2.14
+SIM-021,Inflatable dinosaur costume,24,2.03
+SIM-021,Inflatable dinosaur costume,26,1.87
+SIM-021,Inflatable dinosaur costume,28,1.69
+SIM-021,Inflatable dinosaur costume,30,1.51
+SIM-021,Inflatable dinosaur costume,32,1.35
+SIM-021,Inflatable dinosaur costume,34,1.22
+SIM-021,Inflatable dinosaur costume,36,1.14
+SIM-021,Inflatable dinosaur costume,38,1.08
+SIM-021,Inflatable dinosaur costume,40,1.05
+SIM-021,Inflatable dinosaur costume,42,1.03
+SIM-021,Inflatable dinosaur costume,44,1.02
+SIM-021,Inflatable dinosaur costume,46,1.02
+SIM-021,Inflatable dinosaur costume,48,1.02
+SIM-021,Inflatable dinosaur costume,50,1.03
+SIM-021,Inflatable dinosaur costume,52,1.06
+SIM-021,Inflatable dinosaur costume,54,1.10
+SIM-021,Inflatable dinosaur costume,56,1.17
+SIM-021,Inflatable dinosaur costume,58,1.24
+SIM-021,Inflatable dinosaur costume,60,1.31
+SIM-021,Inflatable dinosaur costume,62,1.33
+SIM-021,Inflatable dinosaur costume,64,1.30
+SIM-021,Inflatable dinosaur costume,66,1.23
+SIM-021,Inflatable dinosaur costume,68,1.14
+SIM-021,Inflatable dinosaur costume,70,1.07
+SIM-021,Inflatable dinosaur costume,72,1.03
+SIM-021,Inflatable dinosaur costume,74,1.01
+SIM-021,Inflatable dinosaur costume,76,1.00
+SIM-021,Inflatable dinosaur costume,78,1.01
+SIM-021,Inflatable dinosaur costume,80,1.01
+SIM-021,Inflatable dinosaur costume,82,1.02
+SIM-021,Inflatable dinosaur costume,84,1.03
+SIM-021,Inflatable dinosaur costume,86,1.03
+SIM-021,Inflatable dinosaur costume,88,1.04
+SIM-021,Inflatable dinosaur costume,90,1.04
+SIM-021,Inflatable dinosaur costume,92,1.03
+SIM-021,Inflatable dinosaur costume,94,1.03
+SIM-021,Inflatable dinosaur costume,96,1.02
+SIM-021,Inflatable dinosaur costume,98,1.02
+SIM-021,Inflatable dinosaur costume,100,1.01
+SIM-022,Inflatable dinosaur costume,0,0.07
+SIM-022,Inflatable dinosaur costume,2,0.26
+SIM-022,Inflatable dinosaur costume,4,0.45
+SIM-022,Inflatable dinosaur costume,6,0.64
+SIM-022,Inflatable dinosaur costume,8,0.83
+SIM-022,Inflatable dinosaur costume,10,1.04
+SIM-022,Inflatable dinosaur costume,12,1.23
+SIM-022,Inflatable dinosaur costume,14,1.40
+SIM-022,Inflatable dinosaur costume,16,1.54
+SIM-022,Inflatable dinosaur costume,18,1.63
+SIM-022,Inflatable dinosaur costume,20,1.65
+SIM-022,Inflatable dinosaur costume,22,1.63
+SIM-022,Inflatable dinosaur costume,24,1.55
+SIM-022,Inflatable dinosaur costume,26,1.46
+SIM-022,Inflatable dinosaur costume,28,1.35
+SIM-022,Inflatable dinosaur costume,30,1.25
+SIM-022,Inflatable dinosaur costume,32,1.17
+SIM-022,Inflatable dinosaur costume,34,1.10
+SIM-022,Inflatable dinosaur costume,36,1.06
+SIM-022,Inflatable dinosaur costume,38,1.03
+SIM-022,Inflatable dinosaur costume,40,1.01
+SIM-022,Inflatable dinosaur costume,42,1.00
+SIM-022,Inflatable dinosaur costume,44,0.99
+SIM-022,Inflatable dinosaur costume,46,0.99
+SIM-022,Inflatable dinosaur costume,48,0.99
+SIM-022,Inflatable dinosaur costume,50,0.99
+SIM-022,Inflatable dinosaur costume,52,1.02
+SIM-022,Inflatable dinosaur costume,54,1.06
+SIM-022,Inflatable dinosaur costume,56,1.13
+SIM-022,Inflatable dinosaur costume,58,1.21
+SIM-022,Inflatable dinosaur costume,60,1.28
+SIM-022,Inflatable dinosaur costume,62,1.31
+SIM-022,Inflatable dinosaur costume,64,1.29
+SIM-022,Inflatable dinosaur costume,66,1.23
+SIM-022,Inflatable dinosaur costume,68,1.15
+SIM-022,Inflatable dinosaur costume,70,1.09
+SIM-022,Inflatable dinosaur costume,72,1.05
+SIM-022,Inflatable dinosaur costume,74,1.03
+SIM-022,Inflatable dinosaur costume,76,1.02
+SIM-022,Inflatable dinosaur costume,78,1.02
+SIM-022,Inflatable dinosaur costume,80,1.03
+SIM-022,Inflatable dinosaur costume,82,1.03
+SIM-022,Inflatable dinosaur costume,84,1.02
+SIM-022,Inflatable dinosaur costume,86,1.02
+SIM-022,Inflatable dinosaur costume,88,1.02
+SIM-022,Inflatable dinosaur costume,90,1.01
+SIM-022,Inflatable dinosaur costume,92,1.00
+SIM-022,Inflatable dinosaur costume,94,0.99
+SIM-022,Inflatable dinosaur costume,96,0.98
+SIM-022,Inflatable dinosaur costume,98,0.98
+SIM-022,Inflatable dinosaur costume,100,0.97
+SIM-023,Inflatable dinosaur costume,0,0.07
+SIM-023,Inflatable dinosaur costume,2,0.29
+SIM-023,Inflatable dinosaur costume,4,0.53
+SIM-023,Inflatable dinosaur costume,6,0.79
+SIM-023,Inflatable dinosaur costume,8,1.07
+SIM-023,Inflatable dinosaur costume,10,1.36
+SIM-023,Inflatable dinosaur costume,12,1.65
+SIM-023,Inflatable dinosaur costume,14,1.91
+SIM-023,Inflatable dinosaur costume,16,2.12
+SIM-023,Inflatable dinosaur costume,18,2.23
+SIM-023,Inflatable dinosaur costume,20,2.26
+SIM-023,Inflatable dinosaur costume,22,2.18
+SIM-023,Inflatable dinosaur costume,24,2.03
+SIM-023,Inflatable dinosaur costume,26,1.83
+SIM-023,Inflatable dinosaur costume,28,1.62
+SIM-023,Inflatable dinosaur costume,30,1.42
+SIM-023,Inflatable dinosaur costume,32,1.25
+SIM-023,Inflatable dinosaur costume,34,1.12
+SIM-023,Inflatable dinosaur costume,36,1.02
+SIM-023,Inflatable dinosaur costume,38,0.97
+SIM-023,Inflatable dinosaur costume,40,0.93
+SIM-023,Inflatable dinosaur costume,42,0.92
+SIM-023,Inflatable dinosaur costume,44,0.91
+SIM-023,Inflatable dinosaur costume,46,0.92
+SIM-023,Inflatable dinosaur costume,48,0.93
+SIM-023,Inflatable dinosaur costume,50,0.96
+SIM-023,Inflatable dinosaur costume,52,0.99
+SIM-023,Inflatable dinosaur costume,54,1.05
+SIM-023,Inflatable dinosaur costume,56,1.13
+SIM-023,Inflatable dinosaur costume,58,1.22
+SIM-023,Inflatable dinosaur costume,60,1.30
+SIM-023,Inflatable dinosaur costume,62,1.33
+SIM-023,Inflatable dinosaur costume,64,1.30
+SIM-023,Inflatable dinosaur costume,66,1.23
+SIM-023,Inflatable dinosaur costume,68,1.14
+SIM-023,Inflatable dinosaur costume,70,1.06
+SIM-023,Inflatable dinosaur costume,72,1.00
+SIM-023,Inflatable dinosaur costume,74,0.97
+SIM-023,Inflatable dinosaur costume,76,0.95
+SIM-023,Inflatable dinosaur costume,78,0.93
+SIM-023,Inflatable dinosaur costume,80,0.93
+SIM-023,Inflatable dinosaur costume,82,0.92
+SIM-023,Inflatable dinosaur costume,84,0.92
+SIM-023,Inflatable dinosaur costume,86,0.92
+SIM-023,Inflatable dinosaur costume,88,0.93
+SIM-023,Inflatable dinosaur costume,90,0.93
+SIM-023,Inflatable dinosaur costume,92,0.94
+SIM-023,Inflatable dinosaur costume,94,0.95
+SIM-023,Inflatable dinosaur costume,96,0.95
+SIM-023,Inflatable dinosaur costume,98,0.96
+SIM-023,Inflatable dinosaur costume,100,0.97
+SIM-024,Inflatable dinosaur costume,0,0.10
+SIM-024,Inflatable dinosaur costume,2,0.31
+SIM-024,Inflatable dinosaur costume,4,0.53
+SIM-024,Inflatable dinosaur costume,6,0.78
+SIM-024,Inflatable dinosaur costume,8,1.05
+SIM-024,Inflatable dinosaur costume,10,1.34
+SIM-024,Inflatable dinosaur costume,12,1.65
+SIM-024,Inflatable dinosaur costume,14,1.94
+SIM-024,Inflatable dinosaur costume,16,2.18
+SIM-024,Inflatable dinosaur costume,18,2.34
+SIM-024,Inflatable dinosaur costume,20,2.41
+SIM-024,Inflatable dinosaur costume,22,2.37
+SIM-024,Inflatable dinosaur costume,24,2.24
+SIM-024,Inflatable dinosaur costume,26,2.05
+SIM-024,Inflatable dinosaur costume,28,1.83
+SIM-024,Inflatable dinosaur costume,30,1.61
+SIM-024,Inflatable dinosaur costume,32,1.43
+SIM-024,Inflatable dinosaur costume,34,1.28
+SIM-024,Inflatable dinosaur costume,36,1.17
+SIM-024,Inflatable dinosaur costume,38,1.09
+SIM-024,Inflatable dinosaur costume,40,1.05
+SIM-024,Inflatable dinosaur costume,42,1.02
+SIM-024,Inflatable dinosaur costume,44,1.00
+SIM-024,Inflatable dinosaur costume,46,0.99
+SIM-024,Inflatable dinosaur costume,48,0.99
+SIM-024,Inflatable dinosaur costume,50,0.99
+SIM-024,Inflatable dinosaur costume,52,1.02
+SIM-024,Inflatable dinosaur costume,54,1.06
+SIM-024,Inflatable dinosaur costume,56,1.13
+SIM-024,Inflatable dinosaur costume,58,1.21
+SIM-024,Inflatable dinosaur costume,60,1.28
+SIM-024,Inflatable dinosaur costume,62,1.31
+SIM-024,Inflatable dinosaur costume,64,1.28
+SIM-024,Inflatable dinosaur costume,66,1.22
+SIM-024,Inflatable dinosaur costume,68,1.14
+SIM-024,Inflatable dinosaur costume,70,1.08
+SIM-024,Inflatable dinosaur costume,72,1.04
+SIM-024,Inflatable dinosaur costume,74,1.02
+SIM-024,Inflatable dinosaur costume,76,1.01
+SIM-024,Inflatable dinosaur costume,78,1.01
+SIM-024,Inflatable dinosaur costume,80,1.02
+SIM-024,Inflatable dinosaur costume,82,1.02
+SIM-024,Inflatable dinosaur costume,84,1.02
+SIM-024,Inflatable dinosaur costume,86,1.02
+SIM-024,Inflatable dinosaur costume,88,1.01
+SIM-024,Inflatable dinosaur costume,90,1.01
+SIM-024,Inflatable dinosaur costume,92,1.00
+SIM-024,Inflatable dinosaur costume,94,0.99
+SIM-024,Inflatable dinosaur costume,96,0.98
+SIM-024,Inflatable dinosaur costume,98,0.98
+SIM-024,Inflatable dinosaur costume,100,0.97
+SIM-025,Inflatable dinosaur costume,0,0.06
+SIM-025,Inflatable dinosaur costume,2,0.27
+SIM-025,Inflatable dinosaur costume,4,0.49
+SIM-025,Inflatable dinosaur costume,6,0.72
+SIM-025,Inflatable dinosaur costume,8,0.96
+SIM-025,Inflatable dinosaur costume,10,1.20
+SIM-025,Inflatable dinosaur costume,12,1.42
+SIM-025,Inflatable dinosaur costume,14,1.61
+SIM-025,Inflatable dinosaur costume,16,1.75
+SIM-025,Inflatable dinosaur costume,18,1.82
+SIM-025,Inflatable dinosaur costume,20,1.82
+SIM-025,Inflatable dinosaur costume,22,1.75
+SIM-025,Inflatable dinosaur costume,24,1.64
+SIM-025,Inflatable dinosaur costume,26,1.51
+SIM-025,Inflatable dinosaur costume,28,1.37
+SIM-025,Inflatable dinosaur costume,30,1.24
+SIM-025,Inflatable dinosaur costume,32,1.13
+SIM-025,Inflatable dinosaur costume,34,1.06
+SIM-025,Inflatable dinosaur costume,36,1.00
+SIM-025,Inflatable dinosaur costume,38,0.97
+SIM-025,Inflatable dinosaur costume,40,0.95
+SIM-025,Inflatable dinosaur costume,42,0.94
+SIM-025,Inflatable dinosaur costume,44,0.94
+SIM-025,Inflatable dinosaur costume,46,0.94
+SIM-025,Inflatable dinosaur costume,48,0.95
+SIM-025,Inflatable dinosaur costume,50,0.97
+SIM-025,Inflatable dinosaur costume,52,1.01
+SIM-025,Inflatable dinosaur costume,54,1.07
+SIM-025,Inflatable dinosaur costume,56,1.15
+SIM-025,Inflatable dinosaur costume,58,1.25
+SIM-025,Inflatable dinosaur costume,60,1.32
+SIM-025,Inflatable dinosaur costume,62,1.36
+SIM-025,Inflatable dinosaur costume,64,1.33
+SIM-025,Inflatable dinosaur costume,66,1.27
+SIM-025,Inflatable dinosaur costume,68,1.18
+SIM-025,Inflatable dinosaur costume,70,1.11
+SIM-025,Inflatable dinosaur costume,72,1.05
+SIM-025,Inflatable dinosaur costume,74,1.02
+SIM-025,Inflatable dinosaur costume,76,1.00
+SIM-025,Inflatable dinosaur costume,78,0.99
+SIM-025,Inflatable dinosaur costume,80,0.98
+SIM-025,Inflatable dinosaur costume,82,0.97
+SIM-025,Inflatable dinosaur costume,84,0.96
+SIM-025,Inflatable dinosaur costume,86,0.96
+SIM-025,Inflatable dinosaur costume,88,0.96
+SIM-025,Inflatable dinosaur costume,90,0.96
+SIM-025,Inflatable dinosaur costume,92,0.96
+SIM-025,Inflatable dinosaur costume,94,0.97
+SIM-025,Inflatable dinosaur costume,96,0.97
+SIM-025,Inflatable dinosaur costume,98,0.98
+SIM-025,Inflatable dinosaur costume,100,0.99
+SIM-026,Inflatable dinosaur costume,0,0.13
+SIM-026,Inflatable dinosaur costume,2,0.36
+SIM-026,Inflatable dinosaur costume,4,0.61
+SIM-026,Inflatable dinosaur costume,6,0.88
+SIM-026,Inflatable dinosaur costume,8,1.18
+SIM-026,Inflatable dinosaur costume,10,1.50
+SIM-026,Inflatable dinosaur costume,12,1.84
+SIM-026,Inflatable dinosaur costume,14,2.15
+SIM-026,Inflatable dinosaur costume,16,2.40
+SIM-026,Inflatable dinosaur costume,18,2.56
+SIM-026,Inflatable dinosaur costume,20,2.60
+SIM-026,Inflatable dinosaur costume,22,2.53
+SIM-026,Inflatable dinosaur costume,24,2.37
+SIM-026,Inflatable dinosaur costume,26,2.15
+SIM-026,Inflatable dinosaur costume,28,1.89
+SIM-026,Inflatable dinosaur costume,30,1.65
+SIM-026,Inflatable dinosaur costume,32,1.44
+SIM-026,Inflatable dinosaur costume,34,1.28
+SIM-026,Inflatable dinosaur costume,36,1.17
+SIM-026,Inflatable dinosaur costume,38,1.10
+SIM-026,Inflatable dinosaur costume,40,1.06
+SIM-026,Inflatable dinosaur costume,42,1.04
+SIM-026,Inflatable dinosaur costume,44,1.03
+SIM-026,Inflatable dinosaur costume,46,1.03
+SIM-026,Inflatable dinosaur costume,48,1.03
+SIM-026,Inflatable dinosaur costume,50,1.04
+SIM-026,Inflatable dinosaur costume,52,1.07
+SIM-026,Inflatable dinosaur costume,54,1.12
+SIM-026,Inflatable dinosaur costume,56,1.18
+SIM-026,Inflatable dinosaur costume,58,1.26
+SIM-026,Inflatable dinosaur costume,60,1.32
+SIM-026,Inflatable dinosaur costume,62,1.34
+SIM-026,Inflatable dinosaur costume,64,1.31
+SIM-026,Inflatable dinosaur costume,66,1.24
+SIM-026,Inflatable dinosaur costume,68,1.15
+SIM-026,Inflatable dinosaur costume,70,1.08
+SIM-026,Inflatable dinosaur costume,72,1.03
+SIM-026,Inflatable dinosaur costume,74,1.01
+SIM-026,Inflatable dinosaur costume,76,1.00
+SIM-026,Inflatable dinosaur costume,78,1.00
+SIM-026,Inflatable dinosaur costume,80,1.01
+SIM-026,Inflatable dinosaur costume,82,1.02
+SIM-026,Inflatable dinosaur costume,84,1.02
+SIM-026,Inflatable dinosaur costume,86,1.03
+SIM-026,Inflatable dinosaur costume,88,1.04
+SIM-026,Inflatable dinosaur costume,90,1.04
+SIM-026,Inflatable dinosaur costume,92,1.04
+SIM-026,Inflatable dinosaur costume,94,1.04
+SIM-026,Inflatable dinosaur costume,96,1.04
+SIM-026,Inflatable dinosaur costume,98,1.03
+SIM-026,Inflatable dinosaur costume,100,1.02
+SIM-027,Inflatable dinosaur costume,0,0.06
+SIM-027,Inflatable dinosaur costume,2,0.27
+SIM-027,Inflatable dinosaur costume,4,0.49
+SIM-027,Inflatable dinosaur costume,6,0.72
+SIM-027,Inflatable dinosaur costume,8,0.97
+SIM-027,Inflatable dinosaur costume,10,1.22
+SIM-027,Inflatable dinosaur costume,12,1.46
+SIM-027,Inflatable dinosaur costume,14,1.66
+SIM-027,Inflatable dinosaur costume,16,1.82
+SIM-027,Inflatable dinosaur costume,18,1.90
+SIM-027,Inflatable dinosaur costume,20,1.91
+SIM-027,Inflatable dinosaur costume,22,1.84
+SIM-027,Inflatable dinosaur costume,24,1.73
+SIM-027,Inflatable dinosaur costume,26,1.58
+SIM-027,Inflatable dinosaur costume,28,1.43
+SIM-027,Inflatable dinosaur costume,30,1.29
+SIM-027,Inflatable dinosaur costume,32,1.17
+SIM-027,Inflatable dinosaur costume,34,1.08
+SIM-027,Inflatable dinosaur costume,36,1.02
+SIM-027,Inflatable dinosaur costume,38,0.98
+SIM-027,Inflatable dinosaur costume,40,0.96
+SIM-027,Inflatable dinosaur costume,42,0.94
+SIM-027,Inflatable dinosaur costume,44,0.94
+SIM-027,Inflatable dinosaur costume,46,0.94
+SIM-027,Inflatable dinosaur costume,48,0.95
+SIM-027,Inflatable dinosaur costume,50,0.96
+SIM-027,Inflatable dinosaur costume,52,1.00
+SIM-027,Inflatable dinosaur costume,54,1.06
+SIM-027,Inflatable dinosaur costume,56,1.14
+SIM-027,Inflatable dinosaur costume,58,1.23
+SIM-027,Inflatable dinosaur costume,60,1.31
+SIM-027,Inflatable dinosaur costume,62,1.35
+SIM-027,Inflatable dinosaur costume,64,1.33
+SIM-027,Inflatable dinosaur costume,66,1.26
+SIM-027,Inflatable dinosaur costume,68,1.18
+SIM-027,Inflatable dinosaur costume,70,1.11
+SIM-027,Inflatable dinosaur costume,72,1.06
+SIM-027,Inflatable dinosaur costume,74,1.02
+SIM-027,Inflatable dinosaur costume,76,1.01
+SIM-027,Inflatable dinosaur costume,78,0.99
+SIM-027,Inflatable dinosaur costume,80,0.98
+SIM-027,Inflatable dinosaur costume,82,0.98
+SIM-027,Inflatable dinosaur costume,84,0.97
+SIM-027,Inflatable dinosaur costume,86,0.96
+SIM-027,Inflatable dinosaur costume,88,0.96
+SIM-027,Inflatable dinosaur costume,90,0.95
+SIM-027,Inflatable dinosaur costume,92,0.95
+SIM-027,Inflatable dinosaur costume,94,0.96
+SIM-027,Inflatable dinosaur costume,96,0.96
+SIM-027,Inflatable dinosaur costume,98,0.97
+SIM-027,Inflatable dinosaur costume,100,0.97
+SIM-028,Inflatable dinosaur costume,0,0.19
+SIM-028,Inflatable dinosaur costume,2,0.44
+SIM-028,Inflatable dinosaur costume,4,0.71
+SIM-028,Inflatable dinosaur costume,6,1.01
+SIM-028,Inflatable dinosaur costume,8,1.34
+SIM-028,Inflatable dinosaur costume,10,1.67
+SIM-028,Inflatable dinosaur costume,12,1.98
+SIM-028,Inflatable dinosaur costume,14,2.23
+SIM-028,Inflatable dinosaur costume,16,2.40
+SIM-028,Inflatable dinosaur costume,18,2.46
+SIM-028,Inflatable dinosaur costume,20,2.40
+SIM-028,Inflatable dinosaur costume,22,2.25
+SIM-028,Inflatable dinosaur costume,24,2.04
+SIM-028,Inflatable dinosaur costume,26,1.79
+SIM-028,Inflatable dinosaur costume,28,1.56
+SIM-028,Inflatable dinosaur costume,30,1.35
+SIM-028,Inflatable dinosaur costume,32,1.19
+SIM-028,Inflatable dinosaur costume,34,1.08
+SIM-028,Inflatable dinosaur costume,36,1.01
+SIM-028,Inflatable dinosaur costume,38,0.96
+SIM-028,Inflatable dinosaur costume,40,0.95
+SIM-028,Inflatable dinosaur costume,42,0.94
+SIM-028,Inflatable dinosaur costume,44,0.94
+SIM-028,Inflatable dinosaur costume,46,0.94
+SIM-028,Inflatable dinosaur costume,48,0.95
+SIM-028,Inflatable dinosaur costume,50,0.96
+SIM-028,Inflatable dinosaur costume,52,0.99
+SIM-028,Inflatable dinosaur costume,54,1.03
+SIM-028,Inflatable dinosaur costume,56,1.10
+SIM-028,Inflatable dinosaur costume,58,1.18
+SIM-028,Inflatable dinosaur costume,60,1.24
+SIM-028,Inflatable dinosaur costume,62,1.26
+SIM-028,Inflatable dinosaur costume,64,1.22
+SIM-028,Inflatable dinosaur costume,66,1.15
+SIM-028,Inflatable dinosaur costume,68,1.07
+SIM-028,Inflatable dinosaur costume,70,0.99
+SIM-028,Inflatable dinosaur costume,72,0.95
+SIM-028,Inflatable dinosaur costume,74,0.92
+SIM-028,Inflatable dinosaur costume,76,0.92
+SIM-028,Inflatable dinosaur costume,78,0.92
+SIM-028,Inflatable dinosaur costume,80,0.93
+SIM-028,Inflatable dinosaur costume,82,0.93
+SIM-028,Inflatable dinosaur costume,84,0.94
+SIM-028,Inflatable dinosaur costume,86,0.95
+SIM-028,Inflatable dinosaur costume,88,0.95
+SIM-028,Inflatable dinosaur costume,90,0.96
+SIM-028,Inflatable dinosaur costume,92,0.96
+SIM-028,Inflatable dinosaur costume,94,0.96
+SIM-028,Inflatable dinosaur costume,96,0.95
+SIM-028,Inflatable dinosaur costume,98,0.95
+SIM-028,Inflatable dinosaur costume,100,0.94
+SIM-029,Inflatable dinosaur costume,0,0.09
+SIM-029,Inflatable dinosaur costume,2,0.31
+SIM-029,Inflatable dinosaur costume,4,0.54
+SIM-029,Inflatable dinosaur costume,6,0.78
+SIM-029,Inflatable dinosaur costume,8,1.04
+SIM-029,Inflatable dinosaur costume,10,1.32
+SIM-029,Inflatable dinosaur costume,12,1.61
+SIM-029,Inflatable dinosaur costume,14,1.88
+SIM-029,Inflatable dinosaur costume,16,2.10
+SIM-029,Inflatable dinosaur costume,18,2.25
+SIM-029,Inflatable dinosaur costume,20,2.30
+SIM-029,Inflatable dinosaur costume,22,2.26
+SIM-029,Inflatable dinosaur costume,24,2.14
+SIM-029,Inflatable dinosaur costume,26,1.95
+SIM-029,Inflatable dinosaur costume,28,1.75
+SIM-029,Inflatable dinosaur costume,30,1.54
+SIM-029,Inflatable dinosaur costume,32,1.37
+SIM-029,Inflatable dinosaur costume,34,1.23
+SIM-029,Inflatable dinosaur costume,36,1.13
+SIM-029,Inflatable dinosaur costume,38,1.07
+SIM-029,Inflatable dinosaur costume,40,1.04
+SIM-029,Inflatable dinosaur costume,42,1.02
+SIM-029,Inflatable dinosaur costume,44,1.02
+SIM-029,Inflatable dinosaur costume,46,1.03
+SIM-029,Inflatable dinosaur costume,48,1.03
+SIM-029,Inflatable dinosaur costume,50,1.05
+SIM-029,Inflatable dinosaur costume,52,1.08
+SIM-029,Inflatable dinosaur costume,54,1.13
+SIM-029,Inflatable dinosaur costume,56,1.20
+SIM-029,Inflatable dinosaur costume,58,1.28
+SIM-029,Inflatable dinosaur costume,60,1.34
+SIM-029,Inflatable dinosaur costume,62,1.36
+SIM-029,Inflatable dinosaur costume,64,1.33
+SIM-029,Inflatable dinosaur costume,66,1.25
+SIM-029,Inflatable dinosaur costume,68,1.16
+SIM-029,Inflatable dinosaur costume,70,1.08
+SIM-029,Inflatable dinosaur costume,72,1.03
+SIM-029,Inflatable dinosaur costume,74,1.00
+SIM-029,Inflatable dinosaur costume,76,0.99
+SIM-029,Inflatable dinosaur costume,78,0.99
+SIM-029,Inflatable dinosaur costume,80,1.00
+SIM-029,Inflatable dinosaur costume,82,1.00
+SIM-029,Inflatable dinosaur costume,84,1.01
+SIM-029,Inflatable dinosaur costume,86,1.02
+SIM-029,Inflatable dinosaur costume,88,1.03
+SIM-029,Inflatable dinosaur costume,90,1.04
+SIM-029,Inflatable dinosaur costume,92,1.04
+SIM-029,Inflatable dinosaur costume,94,1.04
+SIM-029,Inflatable dinosaur costume,96,1.05
+SIM-029,Inflatable dinosaur costume,98,1.04
+SIM-029,Inflatable dinosaur costume,100,1.04
+SIM-030,Inflatable dinosaur costume,0,0.09
+SIM-030,Inflatable dinosaur costume,2,0.32
+SIM-030,Inflatable dinosaur costume,4,0.56
+SIM-030,Inflatable dinosaur costume,6,0.83
+SIM-030,Inflatable dinosaur costume,8,1.11
+SIM-030,Inflatable dinosaur costume,10,1.41
+SIM-030,Inflatable dinosaur costume,12,1.69
+SIM-030,Inflatable dinosaur costume,14,1.92
+SIM-030,Inflatable dinosaur costume,16,2.09
+SIM-030,Inflatable dinosaur costume,18,2.18
+SIM-030,Inflatable dinosaur costume,20,2.16
+SIM-030,Inflatable dinosaur costume,22,2.06
+SIM-030,Inflatable dinosaur costume,24,1.90
+SIM-030,Inflatable dinosaur costume,26,1.70
+SIM-030,Inflatable dinosaur costume,28,1.50
+SIM-030,Inflatable dinosaur costume,30,1.32
+SIM-030,Inflatable dinosaur costume,32,1.17
+SIM-030,Inflatable dinosaur costume,34,1.06
+SIM-030,Inflatable dinosaur costume,36,0.98
+SIM-030,Inflatable dinosaur costume,38,0.94
+SIM-030,Inflatable dinosaur costume,40,0.91
+SIM-030,Inflatable dinosaur costume,42,0.90
+SIM-030,Inflatable dinosaur costume,44,0.90
+SIM-030,Inflatable dinosaur costume,46,0.90
+SIM-030,Inflatable dinosaur costume,48,0.91
+SIM-030,Inflatable dinosaur costume,50,0.93
+SIM-030,Inflatable dinosaur costume,52,0.97
+SIM-030,Inflatable dinosaur costume,54,1.03
+SIM-030,Inflatable dinosaur costume,56,1.11
+SIM-030,Inflatable dinosaur costume,58,1.21
+SIM-030,Inflatable dinosaur costume,60,1.28
+SIM-030,Inflatable dinosaur costume,62,1.31
+SIM-030,Inflatable dinosaur costume,64,1.29
+SIM-030,Inflatable dinosaur costume,66,1.22
+SIM-030,Inflatable dinosaur costume,68,1.13
+SIM-030,Inflatable dinosaur costume,70,1.06
+SIM-030,Inflatable dinosaur costume,72,1.00
+SIM-030,Inflatable dinosaur costume,74,0.97
+SIM-030,Inflatable dinosaur costume,76,0.94
+SIM-030,Inflatable dinosaur costume,78,0.93
+SIM-030,Inflatable dinosaur costume,80,0.92
+SIM-030,Inflatable dinosaur costume,82,0.92
+SIM-030,Inflatable dinosaur costume,84,0.91
+SIM-030,Inflatable dinosaur costume,86,0.91
+SIM-030,Inflatable dinosaur costume,88,0.91
+SIM-030,Inflatable dinosaur costume,90,0.91
+SIM-030,Inflatable dinosaur costume,92,0.92
+SIM-030,Inflatable dinosaur costume,94,0.92
+SIM-030,Inflatable dinosaur costume,96,0.93
+SIM-030,Inflatable dinosaur costume,98,0.94
+SIM-030,Inflatable dinosaur costume,100,0.95
