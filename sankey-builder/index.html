@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Sankey plot builder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='2' width='2.5' height='12' fill='%23232D4B'/%3E%3Crect x='12.5' y='2' width='2.5' height='5' fill='%23E57200'/%3E%3Crect x='12.5' y='9' width='2.5' height='5' fill='%23232D4B'/%3E%3Cpath d='M3.5 2C8 2 8 2 12.5 2V7C8 7 8 9 3.5 9Z' fill='%23E57200' opacity='.5'/%3E%3Cpath d='M3.5 9C8 9 8 9 12.5 9V14H3.5Z' fill='%23232D4B' opacity='.4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f8; --card:#ffffff; --ink:#1a2030; --muted:#566074; --line:#d4d9e3; --field:#ffffff; --primary:#232D4B; --primary-ink:#ffffff;
+  --accent:#C45F00; --focus:#E57200; --warn-bg:#fff3e0; --warn-ink:#6b3300; --info-bg:#eaf0fb; --info-ink:#1f3560; --ok-bg:#e6f4ea; --ok-ink:#14532d;
+  --shadow:0 1px 2px rgba(20,30,50,.08); color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10131a; --card:#1a1f2b; --ink:#e8ebf2; --muted:#a6b0c3; --line:#323a4e; --field:#131824; --primary:#9db0ea; --primary-ink:#0d1222;
+    --accent:#ffa24d; --focus:#ffa24d; --warn-bg:#3b2a12; --warn-ink:#ffd9ad; --info-bg:#1b2742; --info-ink:#c8d6f7; --ok-bg:#16301f; --ok-ink:#a7e3bb; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10131a; --card:#1a1f2b; --ink:#e8ebf2; --muted:#a6b0c3; --line:#323a4e; --field:#131824; --primary:#9db0ea; --primary-ink:#0d1222;
+  --accent:#ffa24d; --focus:#ffa24d; --warn-bg:#3b2a12; --warn-ink:#ffd9ad; --info-bg:#1b2742; --info-ink:#c8d6f7; --ok-bg:#16301f; --ok-ink:#a7e3bb; --shadow:none; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:9;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+h2{font-size:15px;margin:0 0 8px}
+h3{font-size:13px;margin:10px 0 6px}
+.app{display:grid;grid-template-columns:minmax(340px,520px) minmax(0,1fr);gap:16px;max-width:1600px;margin:0 auto;padding:14px 16px 40px;align-items:start}
+@media (max-width:980px){.app{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;padding-right:2px}
+@media (max-width:980px){.stage{position:static;max-height:none;overflow:visible}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.hint,.meta{color:var(--muted);font-size:12.5px;margin:4px 0 8px}
+.btn{font:inherit;padding:7px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--primary)}
+.btn.primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:600}
+.btn.small{padding:4px 9px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:default}
+.icon{font:inherit;width:28px;height:28px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer;padding:0;line-height:1;flex:none}
+.icon:hover{border-color:var(--primary)}
+.icon:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted);min-width:0}
+.fld input,.fld select,.fld textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%;min-width:0}
+.fld input[type=color]{padding:2px;height:32px}
+.fld textarea{min-height:52px;resize:vertical}
+.chk{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.chk input{width:auto;margin:0}
+.add-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.setgrp{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:8px 10px}
+.setgrp legend{font-weight:600;font-size:12.5px;padding:0 4px}
+.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.setgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+@media (max-width:560px){.setgrid,.setgrid3{grid-template-columns:minmax(0,1fr)}}
+.item{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:color-mix(in srgb,var(--card) 92%,var(--ink) 4%)}
+.tprow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:end}
+.tprow .rn{font-weight:700;align-self:center}
+.btns{display:flex;gap:4px;align-items:center}
+.catrow{display:grid;grid-template-columns:auto 46px minmax(0,1fr) auto;gap:8px;align-items:end}
+.catrow .fld input[type=color]{width:46px}
+.collist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;max-height:220px;overflow:auto;padding:4px 2px}
+@media (max-width:560px){.collist{grid-template-columns:minmax(0,1fr)}}
+.collist .chk{color:var(--ink)}
+.collist small{color:var(--muted)}
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto}
+.paper svg{display:block;max-width:none}
+.paper.fit svg{width:100%;height:auto}
+.paper [data-tb]{cursor:move}
+.paper [data-tb]:focus{outline:1.5px dashed #E57200;outline-offset:2px}
+.paper [data-edit]{cursor:text}
+.empty{color:#555;margin:8px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#checks li{padding:6px 10px;border-radius:8px;font-size:13px}
+#checks .warn{background:var(--warn-bg);color:var(--warn-ink)} #checks .info{background:var(--info-bg);color:var(--info-ink)} #checks .ok{background:var(--ok-bg);color:var(--ok-ink)}
+.export-grid{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+#status{min-height:1.4em;margin:8px 0 0;font-size:13px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+details.tips summary{cursor:pointer;font-weight:600}
+details.tips ul,details.tips ol{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+.privacy{background:var(--ok-bg);color:var(--ok-ink);border-radius:8px;padding:6px 10px;font-size:12.5px;margin:0 0 10px}
+.samplenote{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:6px 10px;font-size:12.5px;margin:8px 0 0}
+table.tx{border-collapse:collapse;font-size:12.5px;margin:4px 0 12px}
+table.tx th,table.tx td{border:1px solid var(--line);padding:3px 7px;text-align:right}
+table.tx th{background:color-mix(in srgb,var(--card) 85%,var(--ink) 8%);font-weight:600}
+table.tx th[scope=row]{text-align:left}
+.txwrap{overflow:auto}
+.dropzone{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:13px}
+.dropzone.over{border-color:var(--focus);background:var(--info-bg)}
+.varhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+@media (max-width:560px){.varhead{grid-template-columns:minmax(0,1fr)}}
+.tbgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin-top:6px}
+@media (max-width:560px){.tbgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Sankey plot builder</h1><p class="sub">Show how patients move between statuses across timepoints. Export a high-resolution PNG or an editable SVG.</p></div>
+  <div class="btns"><a class="btn" href="#previewCard">Preview ↓</a><button class="btn" type="button" data-act="help">How to use</button></div>
+</header>
+<main class="app">
+  <section class="editor" aria-label="Editor">
+    <details class="card tips" id="helpBox" open><summary>How to use this tool</summary>
+      <ol>
+        <li><b>Load data</b>: a CSV or Excel (.xlsx) file with one row per patient and one column per timepoint holding that patient's status (for example, return-to-sport status at 6, 12 and 24 months). Or try a sample dataset.</li>
+        <li><b>Pick the timepoint columns</b> in order, and give each a heading.</li>
+        <li><b>Set up the status categories</b>: rename them, set their colors and order, and choose how to handle missing values.</li>
+        <li>Optional: add <b>descriptives</b> (for example, mean ± SD quadriceps LSI) for each status at each timepoint, and <b>text boxes</b>.</li>
+        <li>Adjust size and appearance, then <b>download PNG or SVG</b>. Double-click a label in the preview to jump to its setting. Drag text boxes to move them.</li>
+      </ol>
+      <p class="hint">Everything runs in this browser window. Your file is never uploaded, saved or sent anywhere, and the page blocks all network connections.</p>
+    </details>
+
+    <div class="card"><h2>1. Data</h2>
+      <p class="privacy">Private: the file is read in this browser only. Nothing is uploaded, and patient data are not saved when you close the page.</p>
+      <div class="dropzone" id="drop">
+        <label class="btn primary" for="fileIn" style="display:inline-block">Choose CSV or Excel file…</label>
+        <input type="file" id="fileIn" class="vh" accept=".csv,.tsv,.txt,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        <div style="margin-top:6px">or drop a file here</div>
+      </div>
+      <div class="add-row" style="margin-top:10px"><span class="note meta" style="margin:0">Or try made-up sample data:</span>
+        <button class="btn small" type="button" data-act="sample2">Sample: 2 timepoints</button>
+        <button class="btn small" type="button" data-act="sample4">Sample: 4 timepoints</button></div>
+      <div id="dataInfo"></div>
+    </div>
+
+    <div class="card"><h2>2. Timepoints</h2>
+      <p class="hint">Tick the columns that hold status at each timepoint. They are drawn left to right in the order listed below; use the arrows to reorder.</p>
+      <div id="tpBox"><p class="meta">Load data first.</p></div>
+    </div>
+
+    <div class="card"><h2>3. Status categories and colors</h2>
+      <div id="missBox"></div>
+      <div id="catBox"><p class="meta">Pick timepoints first.</p></div>
+    </div>
+
+    <div class="card"><h2>4. Descriptives (optional)</h2>
+      <p class="hint">Summarize a continuous variable (for example, quadriceps LSI or IKDC) for the patients in each status at each timepoint. Values appear under the node labels.</p>
+      <div id="descBox"><p class="meta">Load data first.</p></div>
+    </div>
+
+    <div class="card"><h2>5. Text boxes</h2>
+      <p class="hint">Add notes, a title or a footnote. Drag a text box in the preview to move it, or click it and use the arrow keys (Shift moves farther). You can also type exact positions below.</p>
+      <div class="add-row"><button class="btn small" type="button" data-act="tbAdd">Add text box</button></div>
+      <div id="tbBox" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card"><h2>6. Appearance and size</h2><div id="setBox"></div></div>
+
+    <div class="card"><h2>7. Settings file</h2>
+      <p class="hint">Save the figure setup (timepoints, labels, colors, descriptives, text boxes, appearance) to reuse with an updated dataset. The settings file contains <b>no patient data</b>; it does include your category labels and column names.</p>
+      <div class="add-row"><button class="btn small" type="button" data-act="saveCfg">Save settings (.json)</button>
+        <label class="btn small" for="cfgIn">Open settings…</label><input type="file" id="cfgIn" class="vh" accept=".json,application/json">
+        <button class="btn small" type="button" data-act="resetLook">Reset appearance</button></div>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="Preview and export">
+    <div class="card" id="previewCard"><div class="stage-head"><h2 style="margin:0">Live preview</h2>
+        <label class="fld" style="flex-direction:row;align-items:center;gap:6px">Zoom <select id="zoom" style="width:auto"><option value="fit">Fit to window</option><option value="print">Print size</option></select></label></div>
+      <p class="meta" id="sizeInfo"></p>
+      <div class="paper fit" id="paper"><p class="empty">Load a spreadsheet or a sample dataset to start.</p></div></div>
+    <div class="card"><h2>Export</h2>
+      <div class="export-grid">
+        <label class="fld">File name<input id="projName" data-s="projectName" style="min-width:160px"></label>
+        <label class="fld">PNG resolution<select id="dpi" data-s="dpi" data-num="1"><option value="300">300 dpi</option><option value="600">600 dpi</option><option value="1200">1200 dpi</option></select></label>
+        <label class="chk" style="margin-bottom:8px"><input type="checkbox" data-s="transparent"> Transparent PNG background</label>
+      </div>
+      <div class="add-row" style="margin-top:10px">
+        <button class="btn primary" type="button" data-act="exPng">Download PNG</button>
+        <button class="btn primary" type="button" data-act="exSvg">Download SVG</button>
+        <button class="btn" type="button" data-act="exCsv">Download summary table (.csv)</button></div>
+      <p class="hint" style="margin-bottom:0">The summary table holds counts, transitions and descriptives only (no patient rows).</p>
+      <p id="status" role="status" aria-live="polite"></p></div>
+    <div class="card"><h2>Checks</h2><ul id="checks"></ul></div>
+    <div class="card"><h2>Transitions</h2><p class="hint">Counts moving from each status (rows) to each status at the next timepoint (columns).</p><div id="txBox" class="txwrap"></div></div>
+    <details class="card tips"><summary>Tips and limits</summary>
+      <ul>
+        <li>The figure is built in millimetres at its final size. Typical journal widths are about 85–90 mm (one column) and 170–190 mm (two columns). Text of 6–8 pt or larger at final size is usually required.</li>
+        <li>Node percentages use the patients shown at that timepoint as the denominator. Link percentages use the patients in the source node.</li>
+        <li><b>Missing values</b>: blank cells and the codes listed in step 3 count as missing. "Show as a category" keeps everyone in every column. "Hide" drops missing statuses from each column, so column totals can differ. "Complete cases only" keeps patients observed at every chosen timepoint.</li>
+        <li>Descriptives use the sample SD (n − 1) and the median with the 25th–75th percentiles (the same method as R's default and Excel's PERCENTILE.INC).</li>
+        <li>SVG files are vector and can be edited in Illustrator, Inkscape or PowerPoint. PNG files record their resolution (dpi).</li>
+        <li>Excel files: the first sheet is used unless you pick another. Older .xls files are not supported; save as .xlsx or CSV.</li>
+      </ul></details>
+  </section>
+</main>
+
+<script>
+(function () {
+'use strict';
+
+/* ================= helpers ================= */
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function f3(v) { return String(+(+v).toFixed(3)); }
+function clamp(v, a, b) { v = +v; if (!isFinite(v)) return a; return Math.min(b, Math.max(a, v)); }
+var PT = 25.4 / 72;
+var MISS = String.fromCharCode(0) + 'missing';
+var SEP = String.fromCharCode(1);   // joins two status keys into one link key
+var LS = 'sankeyBuilder.prefs.v1';
+
+var FONTS = {
+  arial: { label: 'Arial / Helvetica', stack: 'Arial, Helvetica, "Liberation Sans", sans-serif' },
+  times: { label: 'Times New Roman', stack: '"Times New Roman", Times, "Liberation Serif", serif' },
+  calibri: { label: 'Calibri', stack: 'Calibri, Carlito, Arial, sans-serif' }
+};
+var PALETTES = {
+  okabe: { label: 'Colorblind-safe (Okabe–Ito)', c: ['#D55E00', '#E69F00', '#56B4E9', '#0072B2', '#009E73', '#CC79A7', '#F0E442', '#000000'] },
+  uva: { label: 'UVA', c: ['#232D4B', '#E57200', '#5B7FA6', '#F2A65A', '#8A9BB8', '#B35A00', '#2F6F73', '#C9A227'] },
+  seq: { label: 'Blues (ordered statuses)', c: ['#C6DBEF', '#9ECAE1', '#6BAED6', '#3182BD', '#08519C', '#08306B', '#DEEBF7', '#4292C6'] },
+  grey: { label: 'Greyscale', c: ['#252525', '#636363', '#969696', '#BDBDBD', '#D9D9D9', '#4D4D4D', '#7F7F7F', '#A6A6A6'] }
+};
+var DEF = {
+  widthMm: 170, heightMm: 110, fontKey: 'arial', fontPt: 8, headPt: 9, nodeW: 3.5, nodePad: 4, valign: 'center',
+  linkMode: 'source', linkOpacity: 0.4, linkGrey: '#9E9E9E', nodeStroke: false,
+  boldLabels: true, showN: true, showPct: true, pctDec: 0, nFormat: 'eq', countPlace: 'below', midSide: 'right', halo: true,
+  linkLabels: 'n', linkMin: 1, linkPt: 7, linkPos: 'target', linkThin: true, wrapMid: true, headings: true, headBold: true,
+  dpi: 300, transparent: false, projectName: 'sankey-plot'
+};
+function loadPrefs() { try { var p = JSON.parse(localStorage.getItem(LS)); return p && typeof p === 'object' ? p : {}; } catch (e) { return {}; } }
+function savePrefs() { try { localStorage.setItem(LS, JSON.stringify(cfg.S)); } catch (e) {} }
+function freshCfg() {
+  return {
+    tps: [], cats: [],
+    missing: { mode: 'category', label: 'Missing / lost to follow-up', tokens: 'NA, N/A, ., -, missing, not assessed' },
+    caseIns: true,
+    desc: { show: true, vars: [], mean: true, median: false, range: false, n: false, dec: 1, layout: 'inline' },
+    tbs: [], S: Object.assign({}, DEF, loadPrefs())
+  };
+}
+
+var data = null;      // { name, sheets:[{name, rows}], sheet, headers, rows, info, sample }
+var cfg = freshCfg();
+var hIdx = {};
+var tbSeq = 1;
+var lastModel = null, lastLayout = null;
+
+/* ================= file reading ================= */
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);   // drop a byte-order mark
+  var first = text.split(/\r?\n/, 1)[0] || '', delim = ',', best = 0;
+  [',', ';', '\t'].forEach(function (d) { var n = first.split(d).length; if (n > best) { best = n; delim = d; } });
+  var rows = [], row = [], f = '', q = false, i, c;
+  for (i = 0; i < text.length; i++) {
+    c = text.charAt(i);
+    if (q) {
+      if (c === '"') { if (text.charAt(i + 1) === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"' && f === '') q = true;
+    else if (c === delim) { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text.charAt(i + 1) === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+
+async function readXlsx(buf) {
+  var u8 = new Uint8Array(buf), dv = new DataView(buf), eocd = -1, i;
+  for (i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+  if (eocd < 0) throw new Error('This does not look like an .xlsx file. Save it from Excel as .xlsx or CSV.');
+  var cnt = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true), files = {}, td = new TextDecoder();
+  for (i = 0; i < cnt; i++) {
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    var method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true), nlen = dv.getUint16(off + 28, true),
+      elen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true), lho = dv.getUint32(off + 42, true);
+    files[td.decode(u8.subarray(off + 46, off + 46 + nlen)).toLowerCase()] = { method: method, csize: csize, lho: lho };
+    off += 46 + nlen + elen + clen;
+  }
+  async function read(name) {
+    var f = files[name.toLowerCase()]; if (!f) return null;
+    var l = f.lho, n = dv.getUint16(l + 26, true), e = dv.getUint16(l + 28, true), d = u8.subarray(l + 30 + n + e, l + 30 + n + e + f.csize);
+    if (f.method === 0) return td.decode(d);
+    if (f.method !== 8) throw new Error('This .xlsx file uses an unsupported compression method. Save it as CSV.');
+    if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot open .xlsx files. Use a current Chrome or Edge, or save the sheet as CSV.');
+    return await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  }
+  var P = function (t) { return new DOMParser().parseFromString(t, 'application/xml'); };
+  var tags = function (node, name) { return Array.prototype.slice.call(node.getElementsByTagNameNS('*', name)); };
+  var ss = [], sst = await read('xl/sharedStrings.xml');
+  if (sst) ss = tags(P(sst), 'si').map(function (si) { return tags(si, 't').filter(function (t) { return t.parentNode.localName !== 'rPh'; }).map(function (t) { return t.textContent; }).join(''); });
+  var wbx = await read('xl/workbook.xml'); if (!wbx) throw new Error('No workbook found in this file.');
+  var relx = await read('xl/_rels/workbook.xml.rels'), rel = {};
+  if (relx) tags(P(relx), 'Relationship').forEach(function (r) { rel[r.getAttribute('Id')] = r.getAttribute('Target'); });
+  var RNS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', sheets = [];
+  var sheetEls = tags(P(wbx), 'sheet');
+  for (i = 0; i < sheetEls.length; i++) {
+    var s = sheetEls[i], rid = s.getAttributeNS(RNS, 'id') || s.getAttribute('r:id'), tgt = rel[rid] || ('worksheets/sheet' + (i + 1) + '.xml');
+    var path = tgt.charAt(0) === '/' ? tgt.slice(1) : 'xl/' + tgt.replace(/^\.\//, '');
+    var x = await read(path); if (!x) continue;
+    var rows = [], rEls = tags(P(x), 'row');
+    rEls.forEach(function (r, ri) {
+      var rn = parseInt(r.getAttribute('r'), 10); rn = isFinite(rn) ? rn - 1 : ri;
+      var out = [], seq = 0;
+      tags(r, 'c').forEach(function (c) {
+        var ref = c.getAttribute('r'), col = seq;
+        if (ref) { var m = /^([A-Z]+)/i.exec(ref); if (m) { col = 0; for (var k = 0; k < m[1].length; k++) col = col * 26 + (m[1].toUpperCase().charCodeAt(k) - 64); col--; } }
+        seq = col + 1;
+        var t = c.getAttribute('t'), vEl = c.getElementsByTagNameNS('*', 'v')[0], v = vEl ? vEl.textContent : '', val;
+        if (t === 's') val = ss[+v] == null ? '' : ss[+v];
+        else if (t === 'inlineStr') val = tags(c, 't').map(function (z) { return z.textContent; }).join('');
+        else if (t === 'b') val = v === '1' ? 'TRUE' : 'FALSE';
+        else if (t === 'str' || t === 'e') val = v;
+        else { var num = parseFloat(v); val = v === '' ? '' : (isFinite(num) ? String(num) : v); }
+        out[col] = val;
+      });
+      rows[rn] = out;
+    });
+    for (var j = 0; j < rows.length; j++) { if (!rows[j]) rows[j] = []; for (var k2 = 0; k2 < rows[j].length; k2++) if (rows[j][k2] == null) rows[j][k2] = ''; }
+    sheets.push({ name: s.getAttribute('name') || ('Sheet ' + (i + 1)), rows: rows });
+  }
+  if (!sheets.length) throw new Error('No worksheets could be read from this file.');
+  return sheets;
+}
+
+function tableFromRows(rows) {
+  rows = rows.map(function (r) { return (r || []).map(function (c) { return String(c == null ? '' : c).trim(); }); });
+  var hi = rows.findIndex(function (r) { return r.some(function (c) { return c !== ''; }); });
+  if (hi < 0) throw new Error('The sheet is empty.');
+  var width = 0; rows.forEach(function (r) { width = Math.max(width, r.length); });
+  var seen = {}, headers = [];
+  for (var i = 0; i < width; i++) {
+    var h = rows[hi][i] || ('Column ' + (i + 1)), base = h, n = 2;
+    while (seen[h]) h = base + ' (' + (n++) + ')';
+    seen[h] = 1; headers.push(h);
+  }
+  var body = rows.slice(hi + 1).filter(function (r) { return r.some(function (c) { return c !== ''; }); })
+    .map(function (r) { var o = r.slice(0, width); while (o.length < width) o.push(''); return o; });
+  return { headers: headers, rows: body };
+}
+
+/* ================= data model ================= */
+function missSet() { var s = {}; String(cfg.missing.tokens || '').split(',').forEach(function (t) { t = t.trim().toLowerCase(); if (t) s[t] = 1; }); return s; }
+function isMissing(v, ms) { var t = String(v == null ? '' : v).trim(); return !t || !!ms[t.toLowerCase()]; }
+function keyOf(v, ms) { var t = String(v == null ? '' : v).trim(); if (!t || ms[t.toLowerCase()]) return MISS; return cfg.caseIns ? t.toLowerCase().replace(/\s+/g, ' ') : t; }
+function numOf(v, ms) { var t = String(v == null ? '' : v).trim(); if (!t || ms[t.toLowerCase()]) return NaN; return /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t) ? parseFloat(t) : NaN; }
+
+function analyzeColumns() {
+  var ms = missSet();
+  data.info = data.headers.map(function (h, i) {
+    var nonMiss = 0, nums = 0, distinct = {};
+    data.rows.forEach(function (r) { var v = r[i]; if (isMissing(v, ms)) return; nonMiss++; if (isFinite(numOf(v, ms))) nums++; distinct[v.trim().toLowerCase()] = 1; });
+    var nd = Object.keys(distinct).length;
+    return { name: h, nonMiss: nonMiss, distinct: nd, numeric: nonMiss > 0 && nums / nonMiss >= 0.8 };
+  });
+  hIdx = {}; data.headers.forEach(function (h, i) { hIdx[h] = i; });
+}
+
+function prettyTp(name) {
+  var m = /(\d+(?:\.\d+)?)\s*[-_ ]?\s*(mo|mos|month|months|m|wk|wks|week|weeks|w|yr|yrs|year|years|y|d|day|days)\b/i.exec(String(name).replace(/_/g, ' '));
+  if (m) {
+    var u = m[2].toLowerCase(), n = +m[1], unit = /^m/.test(u) ? 'month' : /^w/.test(u) ? 'week' : /^y/.test(u) ? 'year' : 'day';
+    return n + ' ' + unit + (n === 1 ? '' : 's');
+  }
+  return String(name).replace(/[_.]+/g, ' ').trim();
+}
+
+function syncCats() {
+  if (!data) return;
+  var ms = missSet(), seen = {}, order = [];
+  cfg.tps.forEach(function (tp) {
+    var ci = hIdx[tp.col]; if (ci == null) return;
+    data.rows.forEach(function (r) { var k = keyOf(r[ci], ms); if (k === MISS) return; if (!seen[k]) { seen[k] = r[ci].trim(); order.push(k); } });
+  });
+  var have = {}; cfg.cats.forEach(function (c) { have[c.key] = c; });
+  var fresh = cfg.cats.filter(function (c) { return c.key !== MISS; }).length === 0;
+  if (fresh) order.sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }); });
+  var pal = PALETTES.okabe.c, used = cfg.cats.length;
+  order.forEach(function (k) { if (!have[k]) { var c = { key: k, label: seen[k], color: pal[(used++) % pal.length], show: true }; cfg.cats.push(c); have[k] = c; } });
+  if (!have[MISS]) cfg.cats.push({ key: MISS, label: cfg.missing.label, color: '#BDBDBD', show: true });
+  // keep missing last if newly appended items landed after it
+  var mi = cfg.cats.findIndex(function (c) { return c.key === MISS; });
+  if (fresh && mi !== cfg.cats.length - 1) { var mc = cfg.cats.splice(mi, 1)[0]; cfg.cats.push(mc); }
+}
+function presentKeys() {
+  var ms = missSet(), p = {};
+  if (!data) return p;
+  cfg.tps.forEach(function (tp) { var ci = hIdx[tp.col]; if (ci == null) return; data.rows.forEach(function (r) { p[keyOf(r[ci], ms)] = 1; }); });
+  return p;
+}
+function catLabel(c) { return c.key === MISS ? cfg.missing.label : c.label; }
+
+function compute() {
+  if (!data) return { err: 'Load a spreadsheet or a sample dataset to start.' };
+  var tps = cfg.tps.filter(function (tp) { return hIdx[tp.col] != null; });
+  if (tps.length < 2) return { err: 'Pick at least two timepoint columns in step 2.' };
+  var T = tps.length, ci = tps.map(function (tp) { return hIdx[tp.col]; }), ms = missSet(), mode = cfg.missing.mode;
+  var catMap = {}; cfg.cats.forEach(function (c) { catMap[c.key] = c; });
+  var cols = [], links = [], t, missCount = [], hiddenCount = [], excluded = 0, used = 0;
+  for (t = 0; t < T; t++) { cols.push({}); missCount.push(0); hiddenCount.push(0); if (t < T - 1) links.push({}); }
+  data.rows.forEach(function (r, ri) {
+    var ks = ci.map(function (i) { return keyOf(r[i], ms); });
+    ks.forEach(function (k, tt) { if (k === MISS) missCount[tt]++; });
+    if (mode === 'complete' && ks.indexOf(MISS) >= 0) { excluded++; return; }
+    used++;
+    var vis = ks.map(function (k, tt) {
+      if (k === MISS && mode !== 'category') return null;
+      var c = catMap[k]; if (!c || !c.show) { hiddenCount[tt]++; return null; }
+      return k;
+    });
+    vis.forEach(function (k, tt) { if (k == null) return; var nd = cols[tt][k] || (cols[tt][k] = { key: k, n: 0, rows: [] }); nd.n++; nd.rows.push(ri); });
+    for (var tt = 0; tt < T - 1; tt++) if (vis[tt] != null && vis[tt + 1] != null) { var lk = vis[tt] + SEP + vis[tt + 1]; links[tt][lk] = (links[tt][lk] || 0) + 1; }
+  });
+  var nodes = [], totals = [];
+  for (t = 0; t < T; t++) {
+    var arr = cfg.cats.filter(function (c) { return cols[t][c.key]; }).map(function (c) { var nd = cols[t][c.key]; return { t: t, key: c.key, cat: c, n: nd.n, rows: nd.rows }; });
+    nodes.push(arr); totals.push(arr.reduce(function (a, b) { return a + b.n; }, 0));
+  }
+  return { T: T, tps: tps, ci: ci, nodes: nodes, links: links, totals: totals, missCount: missCount, hiddenCount: hiddenCount, excluded: excluded, used: used, nAll: data.rows.length, mode: mode };
+}
+
+/* ================= descriptives ================= */
+function stats(vals) {
+  var n = vals.length; if (!n) return { n: 0 };
+  var s = vals.slice().sort(function (a, b) { return a - b; }), sum = 0, i;
+  for (i = 0; i < n; i++) sum += s[i];
+  var mean = sum / n, ss = 0; for (i = 0; i < n; i++) ss += (s[i] - mean) * (s[i] - mean);
+  var q = function (p) { var h = (n - 1) * p, lo = Math.floor(h), hi = Math.ceil(h); return s[lo] + (h - lo) * (s[hi] - s[lo]); };
+  return { n: n, mean: mean, sd: n > 1 ? Math.sqrt(ss / (n - 1)) : NaN, median: q(0.5), q1: q(0.25), q3: q(0.75), min: s[0], max: s[n - 1] };
+}
+function nodeStats(node, v) {
+  var col = v.cols[node.t]; if (!col || hIdx[col] == null) return null;
+  var ci = hIdx[col], ms = missSet(), vals = [];
+  node.rows.forEach(function (ri) { var x = numOf(data.rows[ri][ci], ms); if (isFinite(x)) vals.push(x); });
+  return stats(vals);
+}
+function fmtNum(x, d) { if (!isFinite(x)) return '–'; var s = x.toFixed(d); if (/^-0(\.0+)?$/.test(s)) s = s.slice(1); return s.replace(/^-/, '−'); }
+function statParts(st) {
+  var d = clamp(cfg.desc.dec, 0, 4), D = cfg.desc, p = [];
+  if (!st || !st.n) return ['no data'];
+  if (D.mean) p.push(fmtNum(st.mean, d) + ' ± ' + fmtNum(st.sd, d));
+  if (D.median) p.push(fmtNum(st.median, d) + ' (' + fmtNum(st.q1, d) + '–' + fmtNum(st.q3, d) + ')');
+  if (D.range) p.push(fmtNum(st.min, d) + '–' + fmtNum(st.max, d));
+  if (D.n) p.push('n = ' + st.n);
+  return p;
+}
+function descLines(node) {
+  var out = [];
+  if (!cfg.desc.show || node.key === MISS) return out;
+  cfg.desc.vars.forEach(function (v) {
+    var st = nodeStats(node, v); if (st === null) return;
+    var parts = statParts(st), lab = String(v.label || '').trim();
+    if (!parts.length) return;
+    if (cfg.desc.layout === 'stacked') { if (lab) out.push({ t: lab, it: true }); parts.forEach(function (p) { out.push({ t: p }); }); }
+    else out.push({ t: (lab ? lab + ': ' : '') + parts.join('; ') });
+  });
+  return out;
+}
+
+/* ================= layout ================= */
+var _ctx = null;
+function measure(t, bold, sizeMm, italic) {
+  if (!_ctx) _ctx = document.createElement('canvas').getContext('2d');
+  _ctx.font = (italic ? 'italic ' : '') + (bold ? '700 ' : '400 ') + '100px ' + FONTS[cfg.S.fontKey].stack;
+  return _ctx.measureText(String(t)).width / 100 * sizeMm;
+}
+function nTxt(n) { var f = cfg.S.nFormat; return f === 'tight' ? 'n=' + n : f === 'plain' ? String(n) : 'n = ' + n; }
+function pctTxt(n, tot) { return tot ? (n / tot * 100).toFixed(clamp(cfg.S.pctDec, 0, 2)) + '%' : ''; }
+function nodeLines(node, total) {
+  var S = cfg.S, lab = catLabel(node.cat), cnt = [], L = [];
+  if (S.showN) cnt.push(nTxt(node.n));
+  if (S.showPct) cnt.push(pctTxt(node.n, total));
+  if (S.countPlace === 'same' && cnt.length) L.push({ t: lab + ' (' + cnt.join(', ') + ')', b: S.boldLabels, el: 'cat' });
+  else {
+    if (lab) L.push({ t: lab, b: S.boldLabels, el: 'cat' });
+    if (cnt.length) L.push({ t: cnt.length === 2 ? cnt[0] + ' (' + cnt[1] + ')' : cnt[0] });
+  }
+  return L.concat(descLines(node));
+}
+
+function wrapText(text, maxW, m) {
+  var words = String(text).split(' '), lines = [], cur = '';
+  words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (cur && m(t) > maxW) { lines.push(cur); cur = w; } else cur = t; });
+  if (cur || !lines.length) lines.push(cur);
+  return lines;
+}
+function layout(M) {
+  var S = cfg.S, W = clamp(S.widthMm, 40, 500), H = clamp(S.heightMm, 30, 500), fs = clamp(S.fontPt, 4, 20) * PT, lh = fs * 1.2;
+  var hfs = clamp(S.headPt, 4, 24) * PT, lfs = clamp(S.linkPt, 4, 20) * PT, mg = 1.5, gap = 1.2, nodeW = clamp(S.nodeW, 0.5, 30), pad = clamp(S.nodePad, 0, 40);
+  var T = M.T, warnings = [], t, i;
+  var side = function (tt) { return tt === 0 ? 'left' : tt === T - 1 ? 'right' : (S.midSide === 'left' ? 'left' : 'right'); };
+  var cols = M.nodes.map(function (arr, tt) {
+    return arr.map(function (nd) {
+      var L = nodeLines(nd, M.totals[tt]), bw = 0;
+      L.forEach(function (l) { bw = Math.max(bw, measure(l.t, l.b, fs, l.it)); });
+      return { t: tt, key: nd.key, cat: nd.cat, n: nd.n, rows: nd.rows, lines: L, bw: bw, bh: L.length * lh, side: side(tt) };
+    });
+  });
+  var gutL = 0, gutR = 0;
+  cols[0].forEach(function (n) { gutL = Math.max(gutL, n.bw + gap); });
+  cols[T - 1].forEach(function (n) { gutR = Math.max(gutR, n.bw + gap); });
+  var headH = S.headings ? hfs * 1.25 + 1.5 : 0;
+  var x0 = mg + gutL, x1 = W - mg - gutR - nodeW;
+  if (x1 - x0 < 15 * (T - 1)) warnings.push('The plot area is very narrow. Make the figure wider, shorten labels, or use a smaller font.');
+  if (x1 < x0) x1 = x0;
+  var colX = []; for (t = 0; t < T; t++) colX.push(T === 1 ? x0 : x0 + t * (x1 - x0) / (T - 1));
+  if (S.wrapMid && T > 2) {
+    // wrap middle-column labels so they fit between this column and the next (leaving room for link labels)
+    var room = (x1 - x0) / (T - 1) - nodeW - 2 * gap - (S.linkLabels !== 'none' && (S.linkPos || 'target') === 'target' ? measure('000', false, lfs) + 1 : 1);
+    if (room > 8) cols.forEach(function (arr, tt) {
+      if (tt === 0 || tt === T - 1) return;
+      arr.forEach(function (n) {
+        var out = [];
+        n.lines.forEach(function (l) { wrapText(l.t, room, function (s) { return measure(s, l.b, fs, l.it); }).forEach(function (s) { out.push({ t: s, b: l.b, it: l.it, el: l.el }); }); });
+        n.lines = out; n.bw = 0; out.forEach(function (l) { n.bw = Math.max(n.bw, measure(l.t, l.b, fs, l.it)); }); n.bh = out.length * lh;
+      });
+    });
+  }
+  var top = mg + headH, avail = H - mg - top;
+  function stack(arr, k) {
+    // gaps between nodes leave room for labels; head/tail keep the first and last label blocks inside the plot
+    var gaps = [], h = 0, head = 0, tail = 0;
+    for (var j = 0; j < arr.length; j++) {
+      h += arr[j].n * k;
+      if (j) { var need = (arr[j - 1].bh + arr[j].bh) / 2 + 0.6 - (arr[j - 1].n + arr[j].n) * k / 2; gaps.push(Math.max(pad, need)); h += gaps[j - 1]; }
+    }
+    if (arr.length) { head = Math.max(0, (arr[0].bh - arr[0].n * k) / 2); tail = Math.max(0, (arr[arr.length - 1].bh - arr[arr.length - 1].n * k) / 2); }
+    return { h: h + head + tail, gaps: gaps, head: head };
+  }
+  var maxTot = Math.max.apply(null, M.totals.concat([1])), lo = 0, hi = Math.max(avail, 1) / maxTot, k;
+  var fits = function (kk) { return cols.every(function (arr) { return stack(arr, kk).h <= avail + 1e-9; }); };
+  if (fits(hi)) k = hi; else { for (i = 0; i < 50; i++) { var mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; } k = lo; }
+  if (k * maxTot < avail * 0.25) warnings.push('The nodes are squeezed by the labels. Make the figure taller, reduce the font size, or show fewer label lines.');
+  var nodes = [];
+  cols.forEach(function (arr, tt) {
+    var st = stack(arr, k), y = (S.valign === 'top' ? top : top + Math.max(0, (avail - st.h) / 2)) + st.head;
+    arr.forEach(function (n, j) { if (j) y += st.gaps[j - 1]; n.x = colX[tt]; n.y = y; n.h = Math.max(n.n * k, 0.05); y += n.n * k; n.so = 0; n.to = 0; nodes.push(n); });
+  });
+  var byKey = cols.map(function (arr) { var o = {}; arr.forEach(function (n) { o[n.key] = n; }); return o; });
+  var links = [];
+  for (t = 0; t < T - 1; t++) {
+    cols[t].forEach(function (a) { cols[t + 1].forEach(function (b) {
+      var c = M.links[t][a.key + SEP + b.key]; if (!c) return;
+      links.push({ t: t, a: a, b: b, n: c });
+    }); });
+  }
+  // source offsets in target order; target offsets in source order
+  links.forEach(function (l) { l.y0 = l.a.y + l.a.so; l.a.so += l.n * k; });
+  links.slice().sort(function (p, q) { return p.t - q.t || cfg.cats.indexOf(p.b.cat) - cfg.cats.indexOf(q.b.cat) || cfg.cats.indexOf(p.a.cat) - cfg.cats.indexOf(q.a.cat); })
+    .forEach(function (l) { l.y1 = l.b.y + l.b.to; l.b.to += l.n * k; });
+  links.forEach(function (l) { l.h = l.n * k; });
+  // label boxes (for collision checks)
+  var boxes = [];
+  nodes.forEach(function (n) {
+    var cy = n.y + n.h / 2;
+    n.ly0 = cy - n.bh / 2; n.ly1 = cy + n.bh / 2;
+    if (n.side === 'left') { n.lx1 = n.x - gap; n.lx0 = n.lx1 - n.bw; } else { n.lx0 = n.x + nodeW + gap; n.lx1 = n.lx0 + n.bw; }
+    if (n.bw > 0) boxes.push([n.lx0, n.ly0, n.lx1, n.ly1]);
+  });
+  var overRun = {};
+  nodes.forEach(function (n) {
+    if (n.t > 0 && n.side === 'left' && n.lx0 < colX[n.t - 1] + nodeW + 0.5) overRun[n.t] = 1;
+    if (n.t < T - 1 && n.side === 'right' && n.lx1 > colX[n.t + 1] - 0.5) overRun[n.t] = 1;
+  });
+  Object.keys(overRun).forEach(function (tt) {
+    warnings.push('Labels at “' + (M.tps[tt].label || M.tps[tt].col) + '” run into the next column. Make the figure wider, use a smaller font, put the count on the same line as the label, or shorten the labels.');
+  });
+  var hit = function (r) { return boxes.some(function (b) { return r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1]; }); };
+  var lls = [], llHidden = 0;
+  if (S.linkLabels !== 'none') {
+    var lpos = S.linkPos || 'target';
+    links.forEach(function (l) {
+      if (l.n < (+S.linkMin || 0)) return;
+      if (S.linkThin && l.h < lfs * 0.9) return;
+      var xa = l.a.x + nodeW, xb = l.b.x, x, y, anchor;
+      if (lpos === 'target') { x = xb - 0.8; y = l.y1 + l.h / 2; anchor = 'end'; }
+      else if (lpos === 'source') { x = xa + 0.8; y = l.y0 + l.h / 2; anchor = 'start'; }
+      else { x = (xa + xb) / 2; y = (l.y0 + l.y1 + l.h) / 2; anchor = 'middle'; }
+      var s = S.linkLabels === 'npct' ? l.n + ' (' + pctTxt(l.n, l.a.n) + ')' : S.linkLabels === 'pct' ? pctTxt(l.n, l.a.n) : String(l.n);
+      var w = measure(s, false, lfs), x0r = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2, r = [x0r - 0.3, y - lfs * 0.55, x0r + w + 0.3, y + lfs * 0.55];
+      if (hit(r)) { llHidden++; return; }
+      boxes.push(r);
+      lls.push({ x: x, y: y + lfs * 0.35, anchor: anchor, s: s });
+    });
+  }
+  // headings
+  var heads = [];
+  if (S.headings) {
+    M.tps.forEach(function (tp, tt) {
+      var txt = String(tp.label || '').trim(); if (!txt) return;
+      var tw = measure(txt, S.headBold, hfs), cx = colX[tt] + nodeW / 2, lx = clamp(cx - tw / 2, mg, Math.max(mg, W - mg - tw));
+      heads.push({ t: tt, x: lx, w: tw, s: txt });
+    });
+    for (i = 1; i < heads.length; i++) if (heads[i].x < heads[i - 1].x + heads[i - 1].w + 1) { warnings.push('Timepoint headings overlap. Shorten them or make the figure wider.'); break; }
+  }
+  return { W: W, H: H, fs: fs, lh: lh, hfs: hfs, lfs: lfs, mg: mg, gap: gap, nodeW: nodeW, k: k, nodes: nodes, links: links, heads: heads, warnings: warnings, M: M, lls: lls, llHidden: llHidden };
+}
+
+/* ================= SVG ================= */
+function toSVG(L, opt) {
+  opt = opt || {};
+  var S = cfg.S, ex = !!opt.export, o = [], fam = esc(FONTS[S.fontKey].stack);
+  var halo = function (sz) { return S.halo ? ' stroke="#FFFFFF" stroke-width="' + f3(sz * 0.28) + '" stroke-linejoin="round" paint-order="stroke"' : ''; };
+  var baseOff = function (lh, fs) { return (lh - 1.117 * fs) / 2 + 0.905 * fs; };
+  var title = esc(S.projectName || 'Sankey plot');
+  var descTxt = 'Sankey plot of status across ' + L.M.T + ' timepoints: ' + L.M.tps.map(function (tp) { return tp.label; }).join(', ') + '.';
+  o.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + f3(L.W) + 'mm" height="' + f3(L.H) + 'mm" viewBox="0 0 ' + f3(L.W) + ' ' + f3(L.H) + '" font-family="' + fam + '" role="img" aria-labelledby="svgT svgD">');
+  o.push('<title id="svgT">' + title + '</title><desc id="svgD">' + esc(descTxt) + '</desc>');
+  if (!(ex && opt.transparent)) o.push('<rect x="0" y="0" width="' + f3(L.W) + '" height="' + f3(L.H) + '" fill="#FFFFFF"/>');
+  o.push('<g id="links" fill-opacity="' + clamp(S.linkOpacity, 0.05, 1) + '">');
+  L.links.forEach(function (l) {
+    var xa = l.a.x + L.nodeW, xb = l.b.x, cx = (xa + xb) / 2, col = S.linkMode === 'target' ? l.b.cat.color : S.linkMode === 'grey' ? S.linkGrey : l.a.cat.color;
+    var d = 'M' + f3(xa) + ' ' + f3(l.y0) + 'C' + f3(cx) + ' ' + f3(l.y0) + ' ' + f3(cx) + ' ' + f3(l.y1) + ' ' + f3(xb) + ' ' + f3(l.y1) +
+      'L' + f3(xb) + ' ' + f3(l.y1 + l.h) + 'C' + f3(cx) + ' ' + f3(l.y1 + l.h) + ' ' + f3(cx) + ' ' + f3(l.y0 + l.h) + ' ' + f3(xa) + ' ' + f3(l.y0 + l.h) + 'Z';
+    o.push('<path d="' + d + '" fill="' + esc(col) + '"><title>' + esc(catLabel(l.a.cat) + ' → ' + catLabel(l.b.cat) + ': ' + l.n) + '</title></path>');
+  });
+  o.push('</g><g id="nodes">');
+  L.nodes.forEach(function (n) {
+    o.push('<rect x="' + f3(n.x) + '" y="' + f3(n.y) + '" width="' + f3(L.nodeW) + '" height="' + f3(n.h) + '" fill="' + esc(n.cat.color) + '"' +
+      (S.nodeStroke ? ' stroke="#000000" stroke-width="' + f3(0.25 * PT * 2) + '"' : '') + '><title>' + esc(catLabel(n.cat) + ': ' + n.n) + '</title></rect>');
+  });
+  o.push('</g><g id="node-labels" fill="#000000" font-size="' + f3(L.fs) + '"' + halo(L.fs) + '>');
+  var bo = baseOff(L.lh, L.fs);
+  L.nodes.forEach(function (n) {
+    var cy = n.y + n.h / 2, y0 = cy - n.bh / 2 + bo, left = n.side === 'left', x = left ? n.x - L.gap : n.x + L.nodeW + L.gap;
+    o.push('<text x="' + f3(x) + '" y="' + f3(y0) + '" text-anchor="' + (left ? 'end' : 'start') + '"' + (ex ? '' : ' data-edit="cat:' + esc(n.key) + '"') + '>');
+    n.lines.forEach(function (ln, j) {
+      o.push('<tspan x="' + f3(x) + '" y="' + f3(y0 + j * L.lh) + '"' + (ln.b ? ' font-weight="700"' : '') + (ln.it ? ' font-style="italic"' : '') + '>' + esc(ln.t) + '</tspan>');
+    });
+    o.push('</text>');
+  });
+  o.push('</g>');
+  if (L.lls.length) {
+    o.push('<g id="link-labels" fill="#000000" font-size="' + f3(L.lfs) + '"' + halo(L.lfs) + '>');
+    L.lls.forEach(function (q) { o.push('<text x="' + f3(q.x) + '" y="' + f3(q.y) + '" text-anchor="' + q.anchor + '">' + esc(q.s) + '</text>'); });
+    o.push('</g>');
+  }
+  if (L.heads.length) {
+    o.push('<g id="headings" fill="#000000" font-size="' + f3(L.hfs) + '"' + (S.headBold ? ' font-weight="700"' : '') + '>');
+    var hy = L.mg + baseOff(L.hfs * 1.25, L.hfs);
+    L.heads.forEach(function (h) { o.push('<text x="' + f3(h.x) + '" y="' + f3(hy) + '"' + (ex ? '' : ' data-edit="tp:' + h.t + '"') + '>' + esc(h.s) + '</text>'); });
+    o.push('</g>');
+  }
+  if (cfg.tbs.length) {
+    o.push('<g id="text-boxes">');
+    cfg.tbs.forEach(function (tb) {
+      var sz = clamp(tb.pt, 3, 40) * PT, lines = String(tb.text || '').split('\n'), anchor = tb.align === 'center' ? 'middle' : tb.align === 'right' ? 'end' : 'start';
+      if (!String(tb.text || '').trim() && ex) return;
+      o.push('<text x="' + f3(tb.x) + '" y="' + f3(tb.y + 0.905 * sz) + '" font-size="' + f3(sz) + '" fill="' + esc(tb.color || '#000000') + '" text-anchor="' + anchor + '"' +
+        (tb.bold ? ' font-weight="700"' : '') + (tb.italic ? ' font-style="italic"' : '') +
+        (ex ? '' : ' data-tb="' + tb.id + '" tabindex="0" role="button" aria-label="Text box: ' + esc(lines[0] || '(empty)') + '. Arrow keys move it; Enter edits it."') + '>');
+      lines.forEach(function (ln, j) { o.push('<tspan x="' + f3(tb.x) + '" y="' + f3(tb.y + 0.905 * sz + j * sz * 1.2) + '">' + (esc(ln) || (ex ? '' : String.fromCharCode(160))) + '</tspan>'); });
+      if (!ex && !String(tb.text || '').trim()) o.push('<tspan x="' + f3(tb.x) + '" y="' + f3(tb.y + 0.905 * sz) + '" fill="#999999">(empty text box)</tspan>');
+      o.push('</text>');
+    });
+    o.push('</g>');
+  }
+  o.push('</svg>');
+  return o.join('');
+}
+
+/* ================= editor rendering ================= */
+function renderDataInfo() {
+  var b = $('dataInfo');
+  if (!data) { b.innerHTML = ''; return; }
+  var h = '<p class="meta" style="margin-top:10px"><b style="color:var(--ink)">' + esc(data.name) + '</b>: ' + data.rows.length + ' rows × ' + data.headers.length + ' columns.</p>';
+  if (data.sheets && data.sheets.length > 1) {
+    h += '<label class="fld" style="max-width:280px">Worksheet<select data-k="sheet">' + data.sheets.map(function (s, i) { return '<option value="' + i + '"' + (i === data.sheet ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label>';
+  }
+  if (data.sample) h += '<p class="samplenote"><b>Sample data:</b> these ' + data.rows.length + ' patients are simulated (made up) for trying the tool. They are not real study data.</p>';
+  b.innerHTML = h;
+}
+function renderTps() {
+  var b = $('tpBox');
+  if (!data) { b.innerHTML = '<p class="meta">Load data first.</p>'; return; }
+  var sel = {}; cfg.tps.forEach(function (tp) { sel[tp.col] = 1; });
+  var h = '<fieldset class="setgrp"><legend>Columns in the file</legend><div class="collist">';
+  data.info.forEach(function (c, i) {
+    h += '<label class="chk"><input type="checkbox" data-k="tpToggle" data-col="' + esc(c.name) + '"' + (sel[c.name] ? ' checked' : '') + '> <span>' + esc(c.name) +
+      ' <small>(' + (c.numeric && c.distinct > 12 ? 'numeric' : (c.numeric ? 'numeric, ' : '') + c.distinct + ' value' + (c.distinct === 1 ? '' : 's')) + ')</small></span></label>';
+  });
+  h += '</div></fieldset>';
+  if (!cfg.tps.length) h += '<p class="meta">No timepoints selected yet.</p>';
+  else {
+    h += '<h3>Timepoints, left to right</h3>';
+    cfg.tps.forEach(function (tp, i) {
+      h += '<div class="item tprow"><span class="rn" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<label class="fld">Heading for column “' + esc(tp.col) + '”<input data-k="tpLabel" data-i="' + i + '" data-edit-target="tp:' + i + '" value="' + esc(tp.label) + '"></label>' +
+        '<div class="btns"><button class="icon" type="button" data-act="tpUp" data-i="' + i + '" aria-label="Move ' + esc(tp.label) + ' earlier"' + (i ? '' : ' disabled') + '>↑</button>' +
+        '<button class="icon" type="button" data-act="tpDown" data-i="' + i + '" aria-label="Move ' + esc(tp.label) + ' later"' + (i < cfg.tps.length - 1 ? '' : ' disabled') + '>↓</button>' +
+        '<button class="icon" type="button" data-act="tpDel" data-i="' + i + '" aria-label="Remove ' + esc(tp.label) + '">✕</button></div></div>';
+    });
+    if (cfg.tps.length === 1) h += '<p class="meta">Pick at least one more timepoint.</p>';
+  }
+  b.innerHTML = h;
+}
+function renderMiss() {
+  var m = cfg.missing;
+  $('missBox').innerHTML = '<fieldset class="setgrp"><legend>Missing values</legend>' +
+    '<div role="radiogroup" aria-label="How to handle missing values" style="display:grid;gap:4px">' +
+    [['category', 'Show missing as its own category'], ['hide', 'Hide missing (column totals can differ)'], ['complete', 'Complete cases only (observed at every timepoint)']].map(function (o) {
+      return '<label class="chk" style="color:var(--ink)"><input type="radio" name="missMode" data-k="missMode" value="' + o[0] + '"' + (m.mode === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>';
+    }).join('') + '</div>' +
+    '<div class="setgrid" style="margin-top:8px"><label class="fld">Codes that mean missing (comma-separated; blank cells always count)<input data-k="missTokens" value="' + esc(m.tokens) + '"></label>' +
+    '<label class="chk" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-k="caseIns"' + (cfg.caseIns ? ' checked' : '') + '> Ignore capitalization and extra spaces in statuses</label></div></fieldset>';
+}
+function renderCats() {
+  var b = $('catBox');
+  if (!data || !cfg.tps.length) { b.innerHTML = '<p class="meta">Pick timepoints first.</p>'; return; }
+  var pk = presentKeys(), M = compute(), ms = cfg.missing.mode;
+  var counts = function (key) { if (M.err) return ''; return M.nodes.map(function (arr) { var n = arr.find(function (x) { return x.key === key; }); return n ? n.n : 0; }).join(' · '); };
+  var list = cfg.cats.filter(function (c) { return pk[c.key] && (c.key !== MISS || ms === 'category'); });
+  var h = '<div class="add-row" style="margin:0 0 8px"><label class="fld" style="flex:1;min-width:180px">Color palette<select id="palSel">' +
+    Object.keys(PALETTES).map(function (k) { return '<option value="' + k + '">' + esc(PALETTES[k].label) + '</option>'; }).join('') + '</select></label>' +
+    '<button class="btn small" type="button" data-act="applyPal" style="align-self:end">Apply to categories</button></div>';
+  h += '<p class="hint">Edit the label shown in the plot, the color and the order (top to bottom). Untick a category to leave it out. Counts are shown for each timepoint.</p>';
+  list.forEach(function (c, i) {
+    var gi = cfg.cats.indexOf(c), raw = c.key === MISS ? 'missing values' : 'value “' + c.key + '”';
+    h += '<div class="item catrow"><label class="chk" title="Show this category"><input type="checkbox" data-k="catShow" data-g="' + gi + '"' + (c.show ? ' checked' : '') + ' aria-label="Show ' + esc(catLabel(c)) + '"></label>' +
+      '<label class="fld">Color<input type="color" data-k="catColor" data-g="' + gi + '" value="' + esc(c.color) + '"></label>' +
+      '<label class="fld">Label for ' + esc(raw) + ' <span>n: ' + esc(counts(c.key)) + '</span><input data-k="catLabel" data-g="' + gi + '" data-edit-target="cat:' + esc(c.key) + '" value="' + esc(catLabel(c)) + '"></label>' +
+      '<div class="btns"><button class="icon" type="button" data-act="catUp" data-g="' + gi + '" aria-label="Move ' + esc(catLabel(c)) + ' up"' + (i ? '' : ' disabled') + '>↑</button>' +
+      '<button class="icon" type="button" data-act="catDown" data-g="' + gi + '" aria-label="Move ' + esc(catLabel(c)) + ' down"' + (i < list.length - 1 ? '' : ' disabled') + '>↓</button></div></div>';
+  });
+  if (!list.length) h += '<p class="meta">No statuses found in the chosen columns.</p>';
+  h += '<fieldset class="setgrp" style="margin-top:6px"><legend>Link (flow) colors</legend><div class="setgrid">' +
+    '<label class="fld">Color links by<select data-s="linkMode"><option value="source">Status at the earlier timepoint (source)</option><option value="target">Status at the later timepoint (target)</option><option value="grey">One neutral color</option></select></label>' +
+    '<label class="fld">Neutral link color<input type="color" data-s="linkGrey"></label>' +
+    '<label class="fld">Link opacity<input type="range" min="0.1" max="1" step="0.05" data-s="linkOpacity" data-num="1"></label></div></fieldset>';
+  b.innerHTML = h;
+  syncSettingInputs(b);
+}
+function numericCols() { return data ? data.info.filter(function (c) { return c.numeric; }).map(function (c) { return c.name; }) : []; }
+function tpTokens() {
+  // the distinctive part of each timepoint column name (e.g. "6mo" in Status_6mo)
+  var parts = cfg.tps.map(function (tp) { return tp.col.split(/[_\s.\-]+/).filter(Boolean); });
+  return parts.map(function (p) { return p.filter(function (tok) { return !parts.every(function (q) { return q.indexOf(tok) >= 0; }); }).join('_') || null; });
+}
+function autoMap(base) {
+  var toks = tpTokens(), from = null;
+  toks.forEach(function (tk) { if (tk && !from && base.indexOf(tk) >= 0) from = tk; });
+  return cfg.tps.map(function (tp, i) {
+    if (!from) return base;
+    var cand = toks[i] ? base.replace(from, toks[i]) : null;
+    return cand && hIdx[cand] != null ? cand : '';
+  });
+}
+function stemLabel(base) {
+  var toks = tpTokens(), s = base;
+  toks.forEach(function (tk) { if (tk) s = s.replace(tk, ''); });
+  s = s.replace(/[_.]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return s || base;
+}
+function renderDesc() {
+  var b = $('descBox'), D = cfg.desc;
+  if (!data) { b.innerHTML = '<p class="meta">Load data first.</p>'; return; }
+  var nc = numericCols();
+  var h = '<div class="setgrid"><label class="chk"><input type="checkbox" data-k="descShow"' + (D.show ? ' checked' : '') + '> Show descriptives in the plot</label>' +
+    '<label class="fld">Decimal places<input type="number" min="0" max="4" step="1" data-k="descDec" value="' + D.dec + '"></label></div>' +
+    '<fieldset class="setgrp" style="margin-top:8px"><legend>Statistics</legend><div class="setgrid">' +
+    '<label class="chk"><input type="checkbox" data-k="descStat" data-stat="mean"' + (D.mean ? ' checked' : '') + '> Mean ± SD</label>' +
+    '<label class="chk"><input type="checkbox" data-k="descStat" data-stat="median"' + (D.median ? ' checked' : '') + '> Median (IQR: 25th–75th)</label>' +
+    '<label class="chk"><input type="checkbox" data-k="descStat" data-stat="range"' + (D.range ? ' checked' : '') + '> Min–max</label>' +
+    '<label class="chk"><input type="checkbox" data-k="descStat" data-stat="n"' + (D.n ? ' checked' : '') + '> n with a value</label></div>' +
+    '<label class="fld" style="margin-top:8px;max-width:300px">Layout<select data-k="descLayout"><option value="inline"' + (D.layout === 'inline' ? ' selected' : '') + '>One line per variable</option><option value="stacked"' + (D.layout === 'stacked' ? ' selected' : '') + '>Variable name, then one statistic per line</option></select></label></fieldset>';
+  if (!nc.length) h += '<p class="meta">No numeric columns were found in this file.</p>';
+  D.vars.forEach(function (v, vi) {
+    h += '<div class="item"><div class="varhead">' +
+      '<label class="fld">Variable column<select data-k="varBase" data-v="' + vi + '">' + nc.map(function (c) { return '<option' + (c === v.base ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="fld">Label in plot<input data-k="varLabel" data-v="' + vi + '" value="' + esc(v.label) + '"></label>' +
+      '<button class="icon" type="button" data-act="varDel" data-v="' + vi + '" aria-label="Remove variable ' + esc(v.label) + '">✕</button></div>' +
+      '<details style="margin-top:6px"><summary class="meta" style="cursor:pointer;display:list-item">Column used at each timepoint</summary><div class="setgrid" style="margin-top:6px">' +
+      cfg.tps.map(function (tp, ti) {
+        return '<label class="fld">' + esc(tp.label || tp.col) + '<select data-k="varCol" data-v="' + vi + '" data-t="' + ti + '"><option value="">— none —</option>' +
+          nc.map(function (c) { return '<option' + (c === v.cols[ti] ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>';
+      }).join('') + '</div><p class="hint">Matched automatically from the column names where possible (for example LSI_6mo with Status_6mo). A variable measured once (such as age) uses the same column at every timepoint.</p></details></div>';
+  });
+  h += '<div class="add-row"><button class="btn small" type="button" data-act="varAdd"' + (nc.length && cfg.tps.length ? '' : ' disabled') + '>Add a variable</button></div>';
+  b.innerHTML = h;
+}
+function renderTbs() {
+  var b = $('tbBox');
+  if (!cfg.tbs.length) { b.innerHTML = '<p class="meta">No text boxes.</p>'; return; }
+  b.innerHTML = cfg.tbs.map(function (tb, i) {
+    var id = tb.id;
+    return '<div class="item" data-tbitem="' + id + '"><label class="fld">Text box ' + (i + 1) + ' (Enter starts a new line)<textarea data-k="tbText" data-id="' + id + '" data-edit-target="tb:' + id + '">' + esc(tb.text) + '</textarea></label>' +
+      '<div class="tbgrid"><label class="fld">Left (mm)<input type="number" step="0.5" data-k="tbX" data-id="' + id + '" value="' + tb.x + '"></label>' +
+      '<label class="fld">Top (mm)<input type="number" step="0.5" data-k="tbY" data-id="' + id + '" value="' + tb.y + '"></label>' +
+      '<label class="fld">Size (pt)<input type="number" step="0.5" min="3" max="40" data-k="tbPt" data-id="' + id + '" value="' + tb.pt + '"></label>' +
+      '<label class="fld">Color<input type="color" data-k="tbColor" data-id="' + id + '" value="' + esc(tb.color) + '"></label>' +
+      '<label class="fld">Align<select data-k="tbAlign" data-id="' + id + '"><option value="left"' + (tb.align === 'left' ? ' selected' : '') + '>Left</option><option value="center"' + (tb.align === 'center' ? ' selected' : '') + '>Center</option><option value="right"' + (tb.align === 'right' ? ' selected' : '') + '>Right</option></select></label>' +
+      '<label class="chk" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-k="tbBold" data-id="' + id + '"' + (tb.bold ? ' checked' : '') + '> Bold</label>' +
+      '<label class="chk" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-k="tbItalic" data-id="' + id + '"' + (tb.italic ? ' checked' : '') + '> Italic</label>' +
+      '<button class="btn small" type="button" data-act="tbDel" data-id="' + id + '" style="align-self:end">Delete</button></div></div>';
+  }).join('');
+}
+function sel(k, opts) { return '<select data-s="' + k + '"' + (opts.num ? ' data-num="1"' : '') + '>' + opts.o.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join('') + '</select>'; }
+function renderSettings() {
+  var b = $('setBox');
+  b.innerHTML =
+    '<fieldset class="setgrp"><legend>Size</legend><div class="setgrid3">' +
+    '<label class="fld">Width (mm)<input type="number" min="40" max="500" step="1" data-s="widthMm" data-num="1"></label>' +
+    '<label class="fld">Height (mm)<input type="number" min="30" max="500" step="1" data-s="heightMm" data-num="1"></label>' +
+    '<label class="fld">Vertical alignment' + sel('valign', { o: [['center', 'Centered'], ['top', 'Top']] }) + '</label></div>' +
+    '<p class="hint">One journal column ≈ 85 mm; two columns ≈ 170–190 mm.</p></fieldset>' +
+    '<fieldset class="setgrp"><legend>Text</legend><div class="setgrid3">' +
+    '<label class="fld">Font' + sel('fontKey', { o: Object.keys(FONTS).map(function (k) { return [k, FONTS[k].label]; }) }) + '</label>' +
+    '<label class="fld">Label size (pt)<input type="number" min="4" max="20" step="0.5" data-s="fontPt" data-num="1"></label>' +
+    '<label class="fld">Heading size (pt)<input type="number" min="4" max="24" step="0.5" data-s="headPt" data-num="1"></label></div>' +
+    '<div class="setgrid" style="margin-top:6px"><label class="chk"><input type="checkbox" data-s="headings"> Show timepoint headings</label>' +
+    '<label class="chk"><input type="checkbox" data-s="headBold"> Bold headings</label>' +
+    '<label class="chk"><input type="checkbox" data-s="boldLabels"> Bold status labels</label>' +
+    '<label class="chk"><input type="checkbox" data-s="halo"> White outline behind labels (readable over links)</label></div></fieldset>' +
+    '<fieldset class="setgrp"><legend>Node labels</legend><div class="setgrid">' +
+    '<label class="chk"><input type="checkbox" data-s="showN"> Show n</label>' +
+    '<label class="chk"><input type="checkbox" data-s="showPct"> Show % of the timepoint</label>' +
+    '<label class="fld">n format' + sel('nFormat', { o: [['eq', 'n = 45'], ['tight', 'n=45'], ['plain', '45']] }) + '</label>' +
+    '<label class="fld">% decimal places' + sel('pctDec', { num: 1, o: [['0', '0'], ['1', '1'], ['2', '2']] }) + '</label>' +
+    '<label class="fld">Count position' + sel('countPlace', { o: [['below', 'Line below the label'], ['same', 'Same line as the label']] }) + '</label>' +
+    '<label class="fld">Middle-column labels' + sel('midSide', { o: [['right', 'Right of the node'], ['left', 'Left of the node']] }) + '</label>' +
+    '<label class="chk"><input type="checkbox" data-s="wrapMid"> Wrap middle-column labels to fit between columns</label></div></fieldset>' +
+    '<fieldset class="setgrp"><legend>Nodes and links</legend><div class="setgrid">' +
+    '<label class="fld">Node width (mm)<input type="number" min="0.5" max="30" step="0.5" data-s="nodeW" data-num="1"></label>' +
+    '<label class="fld">Minimum gap between nodes (mm)<input type="number" min="0" max="40" step="0.5" data-s="nodePad" data-num="1"></label>' +
+    '<label class="fld">Link labels' + sel('linkLabels', { o: [['none', 'None'], ['n', 'n'], ['npct', 'n (% of source)'], ['pct', '% of source']] }) + '</label>' +
+    '<label class="fld">Hide link labels below n =<input type="number" min="0" step="1" data-s="linkMin" data-num="1"></label>' +
+    '<label class="fld">Link label position' + sel('linkPos', { o: [['target', 'Where the link ends'], ['source', 'Where the link starts'], ['middle', 'Middle of the link']] }) + '</label>' +
+    '<label class="fld">Link label size (pt)<input type="number" min="4" max="20" step="0.5" data-s="linkPt" data-num="1"></label>' +
+    '<label class="chk" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="linkThin"> Hide labels on links thinner than the text</label>' +
+    '<label class="chk" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="nodeStroke"> Black outline on nodes</label></div></fieldset>';
+  syncSettingInputs(b);
+}
+function syncSettingInputs(scope) {
+  (scope || document).querySelectorAll('[data-s]').forEach(function (el) {
+    var v = cfg.S[el.getAttribute('data-s')];
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : String(v);
+  });
+}
+function renderAll() { renderDataInfo(); renderTps(); renderMiss(); renderCats(); renderDesc(); renderTbs(); renderSettings(); syncSettingInputs(); redraw(); }
+
+/* ================= preview ================= */
+function redraw() {
+  var paper = $('paper'), M = compute(), act = document.activeElement, focusTb = act && act.getAttribute && act.getAttribute('data-tb');
+  lastModel = M; lastLayout = null;
+  if (M.err) { paper.innerHTML = '<p class="empty">' + esc(M.err) + '</p>'; $('sizeInfo').textContent = ''; renderChecks(M, null); renderTx(M); return; }
+  var L;
+  try { L = layout(M); } catch (e) { paper.innerHTML = '<p class="empty">Could not draw the plot: ' + esc(e.message) + '</p>'; return; }
+  lastLayout = L;
+  paper.innerHTML = toSVG(L, {});
+  applyZoom(L);
+  var px = Math.round(L.W / 25.4 * cfg.S.dpi), py = Math.round(L.H / 25.4 * cfg.S.dpi);
+  $('sizeInfo').textContent = 'Final size ' + L.W.toFixed(0) + ' × ' + L.H.toFixed(0) + ' mm (' + (L.W / 25.4).toFixed(2) + ' × ' + (L.H / 25.4).toFixed(2) + ' in). PNG at ' + cfg.S.dpi + ' dpi: ' + px + ' × ' + py + ' px.';
+  renderChecks(M, L); renderTx(M);
+  if (focusTb) { var el = paper.querySelector('[data-tb="' + focusTb + '"]'); if (el) el.focus(); }
+}
+function applyZoom(L) {
+  var paper = $('paper'), svg = paper.querySelector('svg'), z = $('zoom').value;
+  paper.classList.toggle('fit', z === 'fit');
+  if (svg && z !== 'fit') { svg.style.width = L.W + 'mm'; svg.style.height = L.H + 'mm'; }
+}
+function renderChecks(M, L) {
+  var out = [];
+  if (M.err) { $('checks').innerHTML = '<li class="info">' + esc(M.err) + '</li>'; return; }
+  out.push(['info', M.nAll + ' rows in the file. ' + (M.mode === 'complete' ? M.used + ' complete cases shown; ' + M.excluded + ' excluded for a missing status at one or more timepoints.' : 'All rows are included.')]);
+  out.push(['info', 'Missing status by timepoint: ' + M.tps.map(function (tp, t) { return (tp.label || tp.col) + ' ' + M.missCount[t]; }).join(', ') + (M.mode === 'hide' ? ' (hidden from the plot).' : M.mode === 'category' ? ' (shown as “' + cfg.missing.label + '”).' : '.')]);
+  out.push(['info', 'Patients shown at each timepoint: ' + M.tps.map(function (tp, t) { return (tp.label || tp.col) + ' ' + M.totals[t]; }).join(', ') + '.']);
+  var hid = M.hiddenCount.reduce(function (a, b) { return a + b; }, 0);
+  if (hid) out.push(['warn', 'Categories you unticked leave out ' + hid + ' status value' + (hid === 1 ? '' : 's') + ' across timepoints, so node and link totals are smaller.']);
+  if (cfg.desc.show && cfg.desc.vars.length) {
+    var anyStat = cfg.desc.mean || cfg.desc.median || cfg.desc.range || cfg.desc.n;
+    if (!anyStat) out.push(['warn', 'Descriptives are on but no statistic is ticked.']);
+    cfg.desc.vars.forEach(function (v) { if (!v.cols.some(function (c) { return c; })) out.push(['warn', 'Variable “' + v.label + '” has no column picked at any timepoint.']); });
+    if (L) { var small = L.nodes.filter(function (n) { return n.n < 5; }).length; if (small) out.push(['info', small + ' node' + (small === 1 ? ' has' : 's have') + ' fewer than 5 patients; descriptives there are unstable.']); }
+  }
+  if (L && L.llHidden) out.push(['info', L.llHidden + ' link label' + (L.llHidden === 1 ? ' was' : 's were') + ' left out because ' + (L.llHidden === 1 ? 'it' : 'they') + ' would overlap other text. Try another link label position, or see the Transitions table for all counts.']);
+  if (L) L.warnings.forEach(function (w) { out.push(['warn', w]); });
+  if (L && !L.warnings.length) out.push(['ok', 'Layout fits at the chosen size.']);
+  $('checks').innerHTML = out.map(function (x) { return '<li class="' + x[0] + '">' + esc(x[1]) + '</li>'; }).join('');
+}
+function renderTx(M) {
+  var b = $('txBox');
+  if (M.err) { b.innerHTML = '<p class="meta">Nothing to show yet.</p>'; return; }
+  var h = '';
+  for (var t = 0; t < M.T - 1; t++) {
+    var A = M.nodes[t], B = M.nodes[t + 1];
+    h += '<table class="tx"><caption class="meta" style="text-align:left">' + esc(M.tps[t].label) + ' → ' + esc(M.tps[t + 1].label) + '</caption><thead><tr><th scope="col">From \\ To</th>' +
+      B.map(function (bn) { return '<th scope="col">' + esc(catLabel(bn.cat)) + '</th>'; }).join('') + '<th scope="col">Total</th></tr></thead><tbody>';
+    A.forEach(function (an) {
+      var tot = 0, cells = B.map(function (bn) { var c = M.links[t][an.key + SEP + bn.key] || 0; tot += c; return '<td>' + c + '</td>'; }).join('');
+      h += '<tr><th scope="row">' + esc(catLabel(an.cat)) + '</th>' + cells + '<td>' + tot + '</td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+  b.innerHTML = h;
+}
+
+/* ================= actions ================= */
+function setData(name, sheets, sample) {
+  data = { name: name, sheets: sheets, sheet: 0, sample: !!sample };
+  var best = 0; sheets.forEach(function (s, i) { if (s.rows.length > sheets[best].rows.length) best = i; });   // start on the sheet with the most rows
+  loadSheet(best);
+}
+function loadSheet(i) {
+  var tb = tableFromRows(data.sheets[i].rows);
+  data.sheet = i; data.headers = tb.headers; data.rows = tb.rows;
+  analyzeColumns();
+  // keep settings that still apply; otherwise guess timepoint columns
+  cfg.tps = cfg.tps.filter(function (tp) { return hIdx[tp.col] != null; });
+  if (!cfg.tps.length) {
+    data.info.forEach(function (c) { if (!c.numeric && c.distinct >= 2 && c.distinct <= 12 && /status|rts|return|stage|level|cleared/i.test(c.name)) cfg.tps.push({ col: c.name, label: prettyTp(c.name) }); });
+  }
+  cfg.desc.vars = cfg.desc.vars.filter(function (v) { return hIdx[v.base] != null; });
+  syncCats();
+}
+async function openFile(file) {
+  if (!file) return;
+  status('Reading ' + file.name + '…');
+  try {
+    var sheets;
+    if (/\.xlsx$/i.test(file.name)) sheets = await readXlsx(await file.arrayBuffer());
+    else if (/\.xls$/i.test(file.name)) throw new Error('Older .xls files are not supported. In Excel, use File > Save As > .xlsx or CSV.');
+    else sheets = [{ name: file.name, rows: parseCSV(await file.text()) }];
+    var keep = cfg; cfg = freshCfg(); cfg.S = keep.S; cfg.tbs = keep.tbs.filter(function (t) { return !t.sample; });
+    if (pendingCfg) { applyCfg(pendingCfg, true); }
+    setData(file.name, sheets, false);
+    renderAll();
+    status('Loaded ' + file.name + ' (' + data.rows.length + ' rows). Nothing was uploaded.');
+  } catch (e) { status('Could not read that file: ' + e.message, true); }
+}
+var pendingCfg = null;
+
+function move(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return false; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; return true; }
+function moveCat(gi, d) {
+  // move among the categories currently listed
+  var pk = presentKeys(), ms = cfg.missing.mode;
+  var vis = cfg.cats.map(function (c, i) { return i; }).filter(function (i) { var c = cfg.cats[i]; return pk[c.key] && (c.key !== MISS || ms === 'category'); });
+  var p = vis.indexOf(gi), q = p + d; if (p < 0 || q < 0 || q >= vis.length) return;
+  move(cfg.cats, gi, vis[q] - gi);
+}
+function newTb(text, x, y, extra) {
+  var L = lastLayout, W = L ? L.W : cfg.S.widthMm, H = L ? L.H : cfg.S.heightMm;
+  return Object.assign({ id: 'tb' + (tbSeq++), text: text, x: x == null ? Math.round(W / 2) : x, y: y == null ? Math.round(H - 6) : y, pt: 7, bold: false, italic: false, color: '#000000', align: 'left' }, extra || {});
+}
+function addVar(base) {
+  cfg.desc.vars.push({ base: base, label: stemLabel(base), cols: autoMap(base) });
+}
+
+function act(a, el) {
+  var i = +el.getAttribute('data-i'), gi = +el.getAttribute('data-g'), vi = +el.getAttribute('data-v'), id = el.getAttribute('data-id');
+  switch (a) {
+    case 'help': $('helpBox').open = true; $('helpBox').scrollIntoView({ behavior: 'smooth' }); $('helpBox').querySelector('summary').focus(); return;
+    case 'sample2': loadSample(2); return;
+    case 'sample4': loadSample(4); return;
+    case 'tpUp': move(cfg.tps, i, -1); remapVars(); renderTps(); renderDesc(); redraw(); focusAfter('[data-act="tpUp"][data-i="' + (i - 1) + '"]', '[data-act="tpDown"][data-i="' + (i - 1) + '"]'); return;
+    case 'tpDown': move(cfg.tps, i, 1); remapVars(); renderTps(); renderDesc(); redraw(); focusAfter('[data-act="tpDown"][data-i="' + (i + 1) + '"]', '[data-act="tpUp"][data-i="' + (i + 1) + '"]'); return;
+    case 'tpDel': cfg.tps.splice(i, 1); remapVars(); syncCats(); renderTps(); renderCats(); renderDesc(); redraw(); return;
+    case 'catUp': moveCat(gi, -1); renderCats(); redraw(); return;
+    case 'catDown': moveCat(gi, 1); renderCats(); redraw(); return;
+    case 'applyPal': {
+      var pal = PALETTES[$('palSel').value].c, n = 0, pk = presentKeys();
+      cfg.cats.forEach(function (c) { if (c.key === MISS || !pk[c.key]) return; c.color = pal[n++ % pal.length]; });
+      renderCats(); redraw(); return;
+    }
+    case 'varAdd': {
+      var nc = numericCols(), usedB = cfg.desc.vars.map(function (v) { return v.base; }), idLike = /(^|[_\s.])(id|record|subject|participant|pid|mrn)([_\s.]|$)|^id/i;
+      addVar(nc.find(function (c) { return usedB.indexOf(c) < 0 && !idLike.test(c); }) || nc.find(function (c) { return usedB.indexOf(c) < 0; }) || nc[0]); renderDesc(); redraw(); return;
+    }
+    case 'varDel': cfg.desc.vars.splice(vi, 1); renderDesc(); redraw(); return;
+    case 'tbAdd': { var t = newTb('Text'); cfg.tbs.push(t); renderTbs(); redraw(); var ta = document.querySelector('[data-k="tbText"][data-id="' + t.id + '"]'); if (ta) { ta.focus(); ta.select(); } return; }
+    case 'tbDel': cfg.tbs = cfg.tbs.filter(function (t) { return t.id !== id; }); renderTbs(); redraw(); status('Text box deleted.'); return;
+    case 'exPng': exPng(); return;
+    case 'exSvg': exSvg(); return;
+    case 'exCsv': exCsv(); return;
+    case 'saveCfg': saveCfg(); return;
+    case 'resetLook': cfg.S = Object.assign({}, DEF, { projectName: cfg.S.projectName }); savePrefs(); renderSettings(); renderCats(); syncSettingInputs(); redraw(); status('Appearance reset.'); return;
+  }
+}
+function focusAfter(a, b) { var el = document.querySelector(a + ':not([disabled])') || document.querySelector(b + ':not([disabled])'); if (el) el.focus(); }
+function remapVars() { cfg.desc.vars.forEach(function (v) { v.cols = autoMap(v.base); }); }
+
+function onField(e) {
+  var el = e.target, k = el.getAttribute('data-k'), s = el.getAttribute('data-s');
+  if (s) {
+    var v = el.type === 'checkbox' ? el.checked : el.getAttribute('data-num') ? parseFloat(el.value) : el.value;
+    if (el.getAttribute('data-num') && !isFinite(v)) return;
+    cfg.S[s] = v; savePrefs(); redraw(); return;
+  }
+  if (!k) return;
+  var i = +el.getAttribute('data-i'), gi = +el.getAttribute('data-g'), vi = +el.getAttribute('data-v'), id = el.getAttribute('data-id');
+  var tb = id ? cfg.tbs.find(function (t) { return t.id === id; }) : null;
+  switch (k) {
+    case 'sheet': loadSheet(+el.value); renderAll(); return;
+    case 'tpToggle': {
+      var col = el.getAttribute('data-col');
+      if (el.checked) cfg.tps.push({ col: col, label: prettyTp(col) }); else cfg.tps = cfg.tps.filter(function (t) { return t.col !== col; });
+      remapVars(); syncCats(); renderTps(); renderCats(); renderDesc(); redraw();
+      var again = document.querySelector('[data-k="tpToggle"][data-col="' + CSS.escape(col) + '"]'); if (again) again.focus();
+      return;
+    }
+    case 'tpLabel': cfg.tps[i].label = el.value; redraw(); return;
+    case 'missMode': cfg.missing.mode = el.value; renderCats(); redraw(); return;
+    case 'missTokens': cfg.missing.tokens = el.value; analyzeColumns(); syncCats(); renderCats(); redraw(); return;
+    case 'caseIns': cfg.caseIns = el.checked; syncCats(); renderCats(); redraw(); return;
+    case 'catShow': cfg.cats[gi].show = el.checked; redraw(); return;
+    case 'catColor': cfg.cats[gi].color = el.value; redraw(); return;
+    case 'catLabel': if (cfg.cats[gi].key === MISS) cfg.missing.label = el.value; else cfg.cats[gi].label = el.value; redraw(); return;
+    case 'descShow': cfg.desc.show = el.checked; redraw(); return;
+    case 'descDec': if (el.value !== '') { cfg.desc.dec = clamp(Math.round(+el.value), 0, 4); redraw(); } return;
+    case 'descStat': cfg.desc[el.getAttribute('data-stat')] = el.checked; redraw(); return;
+    case 'descLayout': cfg.desc.layout = el.value; redraw(); return;
+    case 'varBase': { var v = cfg.desc.vars[vi]; v.base = el.value; v.label = stemLabel(el.value); v.cols = autoMap(el.value); renderDesc(); redraw(); var b2 = document.querySelector('[data-k="varBase"][data-v="' + vi + '"]'); if (b2) b2.focus(); return; }
+    case 'varLabel': cfg.desc.vars[vi].label = el.value; redraw(); return;
+    case 'varCol': cfg.desc.vars[vi].cols[+el.getAttribute('data-t')] = el.value; redraw(); return;
+    case 'tbText': if (tb) { tb.text = el.value; redraw(); } return;
+    case 'tbX': if (tb && el.value !== '') { tb.x = +el.value; redraw(); } return;
+    case 'tbY': if (tb && el.value !== '') { tb.y = +el.value; redraw(); } return;
+    case 'tbPt': if (tb && el.value !== '') { tb.pt = clamp(+el.value, 3, 40); redraw(); } return;
+    case 'tbColor': if (tb) { tb.color = el.value; redraw(); } return;
+    case 'tbAlign': if (tb) { tb.align = el.value; redraw(); } return;
+    case 'tbBold': if (tb) { tb.bold = el.checked; redraw(); } return;
+    case 'tbItalic': if (tb) { tb.italic = el.checked; redraw(); } return;
+  }
+}
+
+/* ---------- preview interaction: drag / keyboard text boxes, double-click to edit ---------- */
+var drag = null;
+function keepIn(v, axis) {   // snap to 0.5 mm and keep the anchor point inside the figure
+  var max = lastLayout ? (axis === 'x' ? lastLayout.W : lastLayout.H - 1) : 500;
+  return clamp(Math.round(v * 2) / 2, 0, max);
+}
+function svgPoint(e) {
+  var svg = $('paper').querySelector('svg'); if (!svg) return null;
+  var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+function syncTbInputs(tb) {
+  var x = document.querySelector('[data-k="tbX"][data-id="' + tb.id + '"]'), y = document.querySelector('[data-k="tbY"][data-id="' + tb.id + '"]');
+  if (x) x.value = tb.x; if (y) y.value = tb.y;
+}
+function initPreview() {
+  var paper = $('paper');
+  paper.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest('[data-tb]'); if (!el || e.button !== 0) return;
+    var tb = cfg.tbs.find(function (t) { return t.id === el.getAttribute('data-tb'); }), p = svgPoint(e); if (!tb || !p) return;
+    drag = { tb: tb, el: el, sx: p.x, sy: p.y, ox: tb.x, oy: tb.y, moved: false, pid: e.pointerId };
+    paper.setPointerCapture(e.pointerId); el.focus(); e.preventDefault();
+  });
+  paper.addEventListener('pointermove', function (e) {
+    if (!drag) return; var p = svgPoint(e); if (!p) return;
+    var dx = p.x - drag.sx, dy = p.y - drag.sy; if (Math.abs(dx) + Math.abs(dy) > 0.2) drag.moved = true;
+    drag.tb.x = keepIn(drag.ox + dx, 'x'); drag.tb.y = keepIn(drag.oy + dy, 'y');
+    drag.el.setAttribute('transform', 'translate(' + f3(drag.tb.x - drag.ox) + ' ' + f3(drag.tb.y - drag.oy) + ')');
+  });
+  var end = function () { if (!drag) return; var d = drag; drag = null; if (d.moved) { syncTbInputs(d.tb); redraw(); } };
+  paper.addEventListener('pointerup', end); paper.addEventListener('pointercancel', end);
+  paper.addEventListener('keydown', function (e) {
+    var el = e.target.closest && e.target.closest('[data-tb]'); if (!el) return;
+    var tb = cfg.tbs.find(function (t) { return t.id === el.getAttribute('data-tb'); }); if (!tb) return;
+    var st = e.shiftKey ? 5 : 0.5, mv = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
+    if (mv) { e.preventDefault(); tb.x = keepIn(tb.x + mv[0], 'x'); tb.y = keepIn(tb.y + mv[1], 'y'); syncTbInputs(tb); redraw(); return; }
+    if (e.key === 'Enter') { e.preventDefault(); focusEdit('tb:' + tb.id); }
+  });
+  paper.addEventListener('dblclick', function (e) {
+    var t = e.target.closest('[data-tb]'); if (t) { focusEdit('tb:' + t.getAttribute('data-tb')); return; }
+    var ed = e.target.closest('[data-edit]'); if (ed) focusEdit(ed.getAttribute('data-edit'));
+  });
+}
+function focusEdit(target) {
+  var el = document.querySelector('[data-edit-target="' + CSS.escape(target) + '"]');
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); if (el.select) el.select(); }
+}
+
+/* ================= export ================= */
+function status(msg, bad) { var s = $('status'); s.textContent = msg; s.style.color = bad ? 'var(--warn-ink)' : 'var(--ok-ink)'; }
+function baseName() { return String(cfg.S.projectName || 'sankey-plot').trim().replace(/[^\w\-. ]+/g, '').replace(/\s+/g, '-') || 'sankey-plot'; }
+function saveFile(name, dataOut, mime) {
+  var blob = dataOut instanceof Blob ? dataOut : new Blob([dataOut], { type: mime }), url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  status('Downloaded ' + name + ' (check your Downloads folder).');
+}
+function ready() { if (!lastLayout) { status(lastModel && lastModel.err ? lastModel.err : 'Nothing to export yet.', true); return null; } return lastLayout; }
+function exportSVGText(transparent) { return '<?xml version="1.0" encoding="UTF-8"?>\n' + toSVG(lastLayout, { export: true, transparent: transparent }); }
+function exSvg() { if (!ready()) return; saveFile(baseName() + '.svg', exportSVGText(false), 'image/svg+xml'); }
+var _crc = null;
+function crc32(buf, start, end) {
+  if (!_crc) { _crc = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; _crc[n] = c >>> 0; } }
+  var crc = 0xFFFFFFFF; for (var i = start; i < end; i++) crc = _crc[(crc ^ buf[i]) & 255] ^ (crc >>> 8); return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function pngSetDpi(bytes, dpi) {
+  var ppm = Math.round(dpi / 0.0254), chunk = new Uint8Array(21), dv = new DataView(chunk.buffer);
+  dv.setUint32(0, 9); chunk.set([0x70, 0x48, 0x59, 0x73], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); chunk[16] = 1;
+  dv.setUint32(17, crc32(chunk, 4, 17));
+  var out = new Uint8Array(bytes.length + 21), cut = 33;
+  out.set(bytes.subarray(0, cut), 0); out.set(chunk, cut); out.set(bytes.subarray(cut), cut + 21);
+  return out;
+}
+async function renderPng() {
+  var L = lastLayout, dpi = clamp(cfg.S.dpi, 72, 1200), cw = Math.round(L.W / 25.4 * dpi), ch = Math.round(L.H / 25.4 * dpi);
+  if (cw * ch > 190e6) throw new Error('That size is too large for this browser. Choose a lower resolution.');
+  var svg = toSVG(L, { export: true, transparent: cfg.S.transparent }), img = new Image();
+  await new Promise(function (res, rej) { img.onload = res; img.onerror = function () { rej(new Error('The browser could not render the plot.')); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; var cx = cv.getContext('2d');
+  if (!cfg.S.transparent) { cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cw, ch); }
+  cx.drawImage(img, 0, 0, cw, ch);
+  var blob = await new Promise(function (res) { cv.toBlob(res, 'image/png'); }); if (!blob) throw new Error('The browser could not create the PNG.');
+  return { bytes: pngSetDpi(new Uint8Array(await blob.arrayBuffer()), dpi), w: cw, h: ch, dpi: dpi };
+}
+async function exPng() {
+  if (!ready()) return;
+  status('Rendering PNG…');
+  try { var r = await renderPng(); saveFile(baseName() + '.png', new Blob([r.bytes], { type: 'image/png' }), 'image/png'); status('Downloaded ' + baseName() + '.png (' + r.w + ' × ' + r.h + ' px, ' + r.dpi + ' dpi). Check your Downloads folder.'); }
+  catch (e) { status('PNG export failed: ' + e.message, true); }
+}
+function csvCell(v) { var s = String(v == null ? '' : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function summaryRows() {
+  var M = lastModel, rows = [], d = 4;
+  if (!M || M.err) return null;
+  var vars = cfg.desc.vars;
+  var head = ['section', 'timepoint', 'status', 'n', 'percent_of_timepoint'];
+  vars.forEach(function (v) { ['n', 'mean', 'sd', 'median', 'q1', 'q3', 'min', 'max'].forEach(function (s) { head.push((v.label || v.base) + '_' + s); }); });
+  rows.push(head);
+  M.nodes.forEach(function (arr, t) {
+    arr.forEach(function (nd) {
+      var r = ['node', M.tps[t].label, catLabel(nd.cat), nd.n, (nd.n / M.totals[t] * 100).toFixed(1)];
+      vars.forEach(function (v) {
+        var st = nodeStats(nd, v);
+        if (!st || !st.n) { r.push(st ? 0 : '', '', '', '', '', '', '', ''); return; }
+        [st.n, st.mean, st.sd, st.median, st.q1, st.q3, st.min, st.max].forEach(function (x, j) { r.push(j === 0 ? x : isFinite(x) ? +x.toFixed(d) : ''); });
+      });
+      rows.push(r);
+    });
+  });
+  rows.push([]);
+  rows.push(['section', 'from_timepoint', 'from_status', 'to_timepoint', 'to_status', 'n', 'percent_of_source']);
+  for (var t = 0; t < M.T - 1; t++) {
+    M.nodes[t].forEach(function (a) { M.nodes[t + 1].forEach(function (b) {
+      var c = M.links[t][a.key + SEP + b.key] || 0;
+      rows.push(['transition', M.tps[t].label, catLabel(a.cat), M.tps[t + 1].label, catLabel(b.cat), c, (c / a.n * 100).toFixed(1)]);
+    }); });
+  }
+  rows.push([]);
+  rows.push(['note', 'Missing handling: ' + M.mode + '. Rows in file: ' + M.nAll + '. Rows used: ' + M.used + '.']);
+  return rows;
+}
+function exCsv() {
+  var rows = summaryRows(); if (!rows) return status(lastModel && lastModel.err ? lastModel.err : 'Nothing to export yet.', true);
+  saveFile(baseName() + '-summary.csv', String.fromCharCode(0xFEFF) + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n'), 'text/csv');
+}
+function cfgObject() {
+  return { app: 'sankey-builder', version: 1, note: 'Figure settings only. Contains no patient data.',
+    tps: cfg.tps, cats: cfg.cats.map(function (c) { return { key: c.key === MISS ? '__missing__' : c.key, label: c.label, color: c.color, show: c.show }; }),
+    missing: cfg.missing, caseIns: cfg.caseIns, desc: cfg.desc, tbs: cfg.tbs.map(function (t) { var o = Object.assign({}, t); delete o.sample; return o; }), settings: cfg.S };
+}
+function saveCfg() { saveFile(baseName() + '-settings.json', JSON.stringify(cfgObject(), null, 2), 'application/json'); }
+function applyCfg(o, quiet) {
+  if (!o || o.app !== 'sankey-builder') throw new Error('This is not a Sankey builder settings file.');
+  cfg.tps = (o.tps || []).map(function (t) { return { col: String(t.col), label: String(t.label == null ? '' : t.label) }; });
+  cfg.cats = (o.cats || []).map(function (c) { return { key: c.key === '__missing__' ? MISS : String(c.key), label: String(c.label == null ? '' : c.label), color: /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#888888', show: c.show !== false }; });
+  cfg.missing = Object.assign({}, freshCfg().missing, o.missing || {});
+  cfg.caseIns = o.caseIns !== false;
+  cfg.desc = Object.assign({}, freshCfg().desc, o.desc || {});
+  cfg.desc.vars = (cfg.desc.vars || []).map(function (v) { return { base: String(v.base), label: String(v.label == null ? '' : v.label), cols: (v.cols || []).map(String) }; });
+  cfg.tbs = (o.tbs || []).map(function (t) { return newTb(String(t.text == null ? '' : t.text), +t.x || 0, +t.y || 0, { pt: +t.pt || 7, bold: !!t.bold, italic: !!t.italic, color: /^#[0-9a-f]{6}$/i.test(t.color) ? t.color : '#000000', align: t.align || 'left' }); });
+  cfg.S = Object.assign({}, DEF, o.settings || {});
+  savePrefs();
+}
+async function openCfg(file) {
+  try {
+    var o = JSON.parse(await file.text());
+    applyCfg(o);
+    if (data) {
+      cfg.tps = cfg.tps.filter(function (tp) { return hIdx[tp.col] != null; });
+      cfg.desc.vars = cfg.desc.vars.filter(function (v) { return hIdx[v.base] != null; });
+      syncCats(); pendingCfg = null;
+      status('Settings applied.' + (cfg.tps.length < (o.tps || []).length ? ' Some timepoint columns were not found in the current data.' : ''));
+    } else { pendingCfg = o; status('Settings loaded. They will be applied when you open a data file.'); }
+    renderAll();
+  } catch (e) { status('Could not open those settings: ' + e.message, true); }
+}
+
+/* ================= sample data (made up) ================= */
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeSample() {
+  var rnd = mulberry32(20261202), norm = function () { var u = 1 - rnd(), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  var C = ['Not cleared', 'Cleared, not returned', 'Returned, lower level', 'Returned, preinjury level'];
+  var pick = function (p) { var r = rnd(), s = 0; for (var i = 0; i < p.length; i++) { s += p[i]; if (r < s) return i; } return p.length - 1; };
+  var P6 = [0.55, 0.25, 0.12, 0.08], TR = [[0.40, 0.38, 0.13, 0.09], [0.04, 0.42, 0.26, 0.28], [0.02, 0.07, 0.56, 0.35], [0.01, 0.03, 0.10, 0.86]];
+  var miss = [0.02, 0.06, 0.10, 0.18], tps = ['6mo', '9mo', '12mo', '24mo'], lsiB = [72, 82, 88, 93], ikB = [66, 77, 84, 90];
+  var head = ['Participant_ID', 'Sex', 'Age'];
+  tps.forEach(function (t) { head.push('Status_' + t, 'LSI_' + t, 'IKDC_' + t); });
+  var rows = [head];
+  for (var p = 0; p < 140; p++) {
+    var r = ['SIM-' + String(p + 1).padStart(3, '0'), rnd() < 0.55 ? 'F' : 'M', String(Math.round(15 + rnd() * 18))], s = pick(P6), lost = false;
+    for (var t = 0; t < 4; t++) {
+      if (t) s = pick(TR[s]);
+      if (lost) lost = rnd() > 0.3; else lost = rnd() < miss[t];
+      if (lost) { r.push(rnd() < 0.5 ? '' : 'NA', '', ''); continue; }
+      var lsi = lsiB[s] + t * 1.2 + norm() * 8, ik = Math.min(100, ikB[s] + t * 1.5 + norm() * 9);
+      r.push(C[s], rnd() < 0.05 ? '' : lsi.toFixed(1), ik.toFixed(1));
+    }
+    rows.push(r);
+  }
+  return rows;
+}
+function loadSample(nTp) {
+  var keepS = cfg.S;
+  cfg = freshCfg(); cfg.S = keepS;
+  var cols = nTp === 2 ? ['6mo', '12mo'] : ['6mo', '9mo', '12mo', '24mo'];
+  cfg.tps = cols.map(function (c) { return { col: 'Status_' + c, label: prettyTp(c) }; });
+  var colors = ['#D55E00', '#E69F00', '#56B4E9', '#0072B2'], C = ['Not cleared', 'Cleared, not returned', 'Returned, lower level', 'Returned, preinjury level'];
+  cfg.cats = C.map(function (c, i) { return { key: c.toLowerCase(), label: c, color: colors[i], show: true }; });
+  cfg.cats.push({ key: MISS, label: cfg.missing.label, color: '#BDBDBD', show: true });
+  setData('Sample data (simulated, ' + nTp + ' timepoints)', [{ name: 'Sample', rows: makeSample() }], true);
+  if (nTp === 2) addVar('LSI_6mo'); else addVar('IKDC_6mo');
+  if (nTp === 2) cfg.desc.vars[0].label = 'Quad LSI (%)'; else { cfg.desc.vars[0].label = 'IKDC'; cfg.desc.show = false; }  // 4 columns: descriptives set up but off, so labels fit at 170 mm
+  cfg.tbs = [newTb('Simulated data\n(demonstration only)', 1.5, 0.8, { pt: 6, italic: true, color: '#555555', sample: true })];
+  renderAll();
+  status('Loaded made-up sample data with ' + nTp + ' timepoints.');
+}
+
+/* ================= wiring ================= */
+document.addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b.getAttribute('data-act'), b); });
+document.addEventListener('input', onField);
+$('fileIn').addEventListener('change', function (e) { openFile(e.target.files[0]); e.target.value = ''; });
+$('cfgIn').addEventListener('change', function (e) { if (e.target.files[0]) openCfg(e.target.files[0]); e.target.value = ''; });
+$('zoom').addEventListener('change', function () { if (lastLayout) applyZoom(lastLayout); else $('paper').classList.toggle('fit', $('zoom').value === 'fit'); });
+var dz = $('drop');
+['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
+['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });
+dz.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) openFile(f); });
+window.addEventListener('dragover', function (e) { e.preventDefault(); });
+window.addEventListener('drop', function (e) { e.preventDefault(); });
+initPreview();
+renderAll();
+
+// hooks used for automated testing
+window.__sankey = { parseCSV: parseCSV, readXlsx: readXlsx, openFile: openFile, compute: compute, stats: stats, cfg: function () { return cfg; }, renderPng: renderPng, summaryRows: summaryRows, exportSVGText: exportSVGText, cfgObject: cfgObject, openCfg: openCfg };
+})();
+</script>
+</body>
+</html>
