@@ -1,0 +1,172 @@
+ID,Rehab_playlist,Sex,Months_post_op,IKDC_score,KOOS_QOL
+SIM-001,Yacht rock,F,3,55.7,43
+SIM-001,Yacht rock,F,6,70.6,48
+SIM-001,Yacht rock,F,9,75.6,62
+SIM-001,Yacht rock,F,12,84.8,79
+SIM-002,Yacht rock,F,3,58.0,35
+SIM-002,Yacht rock,F,6,72.8,53
+SIM-002,Yacht rock,F,9,83.2,54
+SIM-002,Yacht rock,F,12,77.9,66
+SIM-003,Yacht rock,M,3,65.4,39
+SIM-003,Yacht rock,M,6,87.4,74
+SIM-003,Yacht rock,M,9,92.0,77
+SIM-003,Yacht rock,M,12,100.0,89
+SIM-004,Yacht rock,M,3,62.4,36
+SIM-004,Yacht rock,M,6,64.9,41
+SIM-004,Yacht rock,M,9,93.2,74
+SIM-004,Yacht rock,M,12,100.0,83
+SIM-005,Yacht rock,F,3,46.7,29
+SIM-005,Yacht rock,F,6,65.1,46
+SIM-005,Yacht rock,F,9,74.8,50
+SIM-005,Yacht rock,F,12,83.5,58
+SIM-006,Yacht rock,F,3,44.7,25
+SIM-006,Yacht rock,F,6,49.2,22
+SIM-007,Yacht rock,F,3,33.7,27
+SIM-007,Yacht rock,F,6,43.8,36
+SIM-007,Yacht rock,F,9,59.2,60
+SIM-007,Yacht rock,F,12,54.0,43
+SIM-008,Yacht rock,F,3,54.2,36
+SIM-008,Yacht rock,F,6,61.6,41
+SIM-008,Yacht rock,F,9,77.6,56
+SIM-008,Yacht rock,F,12,91.8,71
+SIM-009,Yacht rock,F,3,58.7,37
+SIM-009,Yacht rock,F,6,74.0,50
+SIM-009,Yacht rock,F,9,94.1,90
+SIM-009,Yacht rock,F,12,100.0,94
+SIM-010,Yacht rock,M,3,49.6,39
+SIM-010,Yacht rock,M,6,73.9,72
+SIM-010,Yacht rock,M,9,74.4,41
+SIM-010,Yacht rock,M,12,73.5,43
+SIM-011,Yacht rock,M,3,54.1,36
+SIM-011,Yacht rock,M,6,77.4,58
+SIM-011,Yacht rock,M,9,80.6,65
+SIM-012,Yacht rock,F,3,49.7,28
+SIM-012,Yacht rock,F,6,62.7,45
+SIM-012,Yacht rock,F,9,74.1,46
+SIM-013,Death metal,M,3,71.8,54
+SIM-013,Death metal,M,6,83.0,72
+SIM-013,Death metal,M,9,91.7,71
+SIM-014,Death metal,M,3,58.7,16
+SIM-014,Death metal,M,6,63.9,41
+SIM-014,Death metal,M,9,79.9,58
+SIM-014,Death metal,M,12,92.4,73
+SIM-015,Death metal,M,3,48.6,35
+SIM-015,Death metal,M,6,62.1,42
+SIM-016,Death metal,F,3,57.1,33
+SIM-016,Death metal,F,6,71.8,71
+SIM-016,Death metal,F,9,61.0,36
+SIM-016,Death metal,F,12,78.8,67
+SIM-017,Death metal,F,3,52.0,37
+SIM-017,Death metal,F,6,69.0,58
+SIM-017,Death metal,F,9,82.3,
+SIM-017,Death metal,F,12,89.9,89
+SIM-018,Death metal,M,3,73.6,63
+SIM-018,Death metal,M,6,89.4,75
+SIM-019,Death metal,F,3,53.5,49
+SIM-019,Death metal,F,6,77.8,71
+SIM-019,Death metal,F,9,78.0,66
+SIM-019,Death metal,F,12,85.4,81
+SIM-020,Death metal,M,3,63.2,44
+SIM-020,Death metal,M,6,81.4,56
+SIM-020,Death metal,M,9,82.7,73
+SIM-020,Death metal,M,12,78.7,63
+SIM-021,Death metal,M,3,57.6,48
+SIM-021,Death metal,M,6,74.2,58
+SIM-021,Death metal,M,9,88.1,69
+SIM-022,Death metal,M,3,67.6,46
+SIM-022,Death metal,M,6,86.1,80
+SIM-022,Death metal,M,9,81.5,54
+SIM-022,Death metal,M,12,86.6,56
+SIM-023,Death metal,M,3,44.9,21
+SIM-023,Death metal,M,6,54.4,37
+SIM-023,Death metal,M,9,70.8,56
+SIM-023,Death metal,M,12,62.3,53
+SIM-024,Death metal,F,3,43.5,14
+SIM-024,Death metal,F,6,60.0,45
+SIM-024,Death metal,F,9,73.5,64
+SIM-024,Death metal,F,12,76.3,49
+SIM-025,Lo-fi beats,M,3,31.9,18
+SIM-025,Lo-fi beats,M,6,42.3,17
+SIM-026,Lo-fi beats,M,3,60.5,21
+SIM-026,Lo-fi beats,M,6,73.4,56
+SIM-026,Lo-fi beats,M,9,85.0,78
+SIM-026,Lo-fi beats,M,12,90.2,83
+SIM-027,Lo-fi beats,M,3,57.0,35
+SIM-027,Lo-fi beats,M,6,61.3,47
+SIM-027,Lo-fi beats,M,9,79.5,40
+SIM-028,Lo-fi beats,M,3,52.9,28
+SIM-028,Lo-fi beats,M,6,65.6,49
+SIM-028,Lo-fi beats,M,9,72.2,53
+SIM-028,Lo-fi beats,M,12,85.4,67
+SIM-029,Lo-fi beats,M,3,64.7,55
+SIM-029,Lo-fi beats,M,6,76.6,52
+SIM-029,Lo-fi beats,M,9,82.0,81
+SIM-029,Lo-fi beats,M,12,95.3,74
+SIM-030,Lo-fi beats,F,3,56.4,36
+SIM-030,Lo-fi beats,F,6,67.2,48
+SIM-030,Lo-fi beats,F,9,71.1,63
+SIM-030,Lo-fi beats,F,12,71.1,52
+SIM-031,Lo-fi beats,M,3,61.8,50
+SIM-031,Lo-fi beats,M,6,73.6,52
+SIM-031,Lo-fi beats,M,9,84.8,99
+SIM-032,Lo-fi beats,F,3,46.4,41
+SIM-032,Lo-fi beats,F,6,67.2,49
+SIM-032,Lo-fi beats,F,9,68.5,46
+SIM-033,Lo-fi beats,M,3,58.5,42
+SIM-033,Lo-fi beats,M,6,64.5,51
+SIM-033,Lo-fi beats,M,9,85.5,63
+SIM-033,Lo-fi beats,M,12,81.2,65
+SIM-034,Lo-fi beats,M,3,56.5,51
+SIM-034,Lo-fi beats,M,6,68.9,61
+SIM-035,Lo-fi beats,F,3,60.7,57
+SIM-035,Lo-fi beats,F,6,70.3,52
+SIM-035,Lo-fi beats,F,9,89.8,72
+SIM-035,Lo-fi beats,F,12,86.4,74
+SIM-036,Lo-fi beats,M,3,49.7,48
+SIM-036,Lo-fi beats,M,6,66.2,42
+SIM-036,Lo-fi beats,M,9,71.0,43
+SIM-036,Lo-fi beats,M,12,80.0,58
+SIM-037,Silence,F,3,56.3,37
+SIM-037,Silence,F,6,76.6,61
+SIM-037,Silence,F,9,91.0,79
+SIM-037,Silence,F,12,100.0,91
+SIM-038,Silence,F,3,38.2,16
+SIM-038,Silence,F,6,58.1,42
+SIM-038,Silence,F,9,78.5,72
+SIM-039,Silence,M,3,67.4,50
+SIM-039,Silence,M,6,89.5,71
+SIM-040,Silence,F,3,54.1,30
+SIM-040,Silence,F,6,66.5,24
+SIM-040,Silence,F,9,75.0,60
+SIM-040,Silence,F,12,77.1,68
+SIM-041,Silence,F,3,57.5,48
+SIM-041,Silence,F,6,62.4,42
+SIM-041,Silence,F,9,75.6,57
+SIM-041,Silence,F,12,82.2,69
+SIM-042,Silence,M,3,55.5,36
+SIM-042,Silence,M,6,58.5,47
+SIM-042,Silence,M,9,67.3,59
+SIM-042,Silence,M,12,67.4,54
+SIM-043,Silence,M,3,44.3,17
+SIM-043,Silence,M,6,60.2,56
+SIM-043,Silence,M,9,71.4,54
+SIM-044,Silence,F,3,63.7,35
+SIM-044,Silence,F,6,72.4,66
+SIM-044,Silence,F,9,97.0,76
+SIM-044,Silence,F,12,85.6,71
+SIM-045,Silence,M,3,53.3,47
+SIM-045,Silence,M,6,67.9,63
+SIM-045,Silence,M,9,76.7,53
+SIM-045,Silence,M,12,81.8,62
+SIM-046,Silence,M,3,49.4,31
+SIM-046,Silence,M,6,75.4,57
+SIM-046,Silence,M,9,83.5,84
+SIM-046,Silence,M,12,87.0,69
+SIM-047,Silence,M,3,59.1,44
+SIM-047,Silence,M,6,71.0,54
+SIM-047,Silence,M,9,81.4,69
+SIM-047,Silence,M,12,99.0,73
+SIM-048,Silence,F,3,56.5,50
+SIM-048,Silence,F,6,65.1,39
+SIM-048,Silence,F,9,82.9,56
+SIM-048,Silence,F,12,96.5,69
