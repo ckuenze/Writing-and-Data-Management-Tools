@@ -98,11 +98,11 @@ matplotlib, scipy) for changes the lab can't make.
 
 | Question | Charts |
 |---|---|
-| Compare groups | Dot/strip (mean ± SD, 95% CI, SE, or median + IQR, beside or over the points), raincloud, box + points, bar + points. Any of these can add a **second factor** (e.g. sex) that splits and colors each group. |
+| Compare groups | Dot/strip (mean ± SD, 95% CI, SE, or median + IQR, beside or over the points), raincloud, box + points, bar + points. Any of these can add a **second factor** (e.g. sex) that splits and colors each group (up to 8 levels). |
 | Two factors | **Interaction plot**: means ± error for each combination, one line per level of the second factor, with the interaction F test. |
 | Change over time | Spaghetti plot with group means and error bars (individual participant lines can be turned off to show means only, or means plus points); paired pre/post (color lines by group, direction of change, or grey). |
 | Curves (waveforms) | **Waveform plot**: group mean curves with ± SD, 95% CI or ± SE bands and optional individual curves, for time-normalized data such as joint angles or forces across 0–100% of stance or a landing. Wide (one column per point; x from the trailing numbers in the column names) or long (ID, time, value). Rows sharing an ID are averaged into one curve per participant first. |
-| Many variables | **Correlation heatmap**: Pearson or Spearman for 2–15 variables, fixed −1 to +1 blue–white–red scale, lower triangle or full matrix, r (and optionally n) printed in each cell, labels set next to the variable list. |
+| Many variables | **Correlation heatmap**: Pearson or Spearman for 2–15 variables, fixed −1 to +1 scale with white at 0 that follows the palette (first color negative, second positive; greyscale shows strength only) or uses the standard blue–white–red, lower triangle or full matrix, r (and optionally n) printed in each cell, labels set next to the variable list. |
 | Relationships | Scatter with least-squares line and 95% CI band; Pearson r or Spearman rho, R², equation, n, p; one line overall, **one line per group** (with a test of different slopes), or **simple slopes** at −1 SD, mean and +1 SD of a continuous moderator. |
 | Agreement | **Bland–Altman**: difference vs mean, bias with 95% CI, 95% limits of agreement, proportional-bias check. |
 | Distributions | Histogram (count or percent, bin control), density plot (bandwidth control), **normal Q–Q plot**. |
@@ -146,7 +146,8 @@ observation with ID, time and value columns).
 - Normality: how to read a Q–Q plot, and why small samples wander.
 - Waveforms: trials averaged per participant (n is participants), an ID column that repeats but isn't selected,
   misaligned time values (not time-normalized), gaps, SD vs CI bands, and that pointwise bands are not a test (SPM).
-- Heatmaps: number of correlations and chance findings, pairwise n, values printed for greyscale, the strongest pair
+- Heatmaps: palette scale ends that look alike (also with red–green color-vision deficiency) or are too light,
+  greyscale hiding the sign, number of correlations and chance findings, pairwise n, values printed for greyscale, the strongest pair
   with a one-click jump to its scatter plot, raw column names as labels.
 - Missing or placeholder alt text and caption, for single charts and for multi-panel figures.
 
@@ -157,7 +158,7 @@ observation with ID, time and value columns).
   circles when the points are hidden (default); step 5 can instead always circle them, or not mark them at all.
 - Density curves and raincloud clouds use a Gaussian kernel with Silverman's bandwidth × the smoothing factor.
 - Regression is ordinary least squares; the band is the 95% CI for the mean prediction by default (or ± 1 SE, or the
-  95% prediction interval). The r CI uses Fisher's z.
+  95% prediction interval). The r CI uses Fisher's z (for Spearman, with the Fieller et al. standard error, √(1.06 / (n − 3))).
   With Spearman selected, rho and its p value are rank-based, while R², the line and the equation stay OLS.
 - Two-factor interaction: F test comparing the cell-means model with the additive model (the interaction test of a
   two-way ANOVA; with unbalanced cells it matches a Type II/III test only when no cell is empty).
