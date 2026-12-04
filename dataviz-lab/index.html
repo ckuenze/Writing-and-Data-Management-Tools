@@ -250,6 +250,7 @@ code{font-family:Consolas,Menlo,monospace;font-size:12.5px;background:color-mix(
         <label class="fld" data-for="paired">Color individual lines by<select data-s="pairColor"><option value="group">Group</option><option value="direction">Direction of change</option><option value="grey">Grey (no color)</option></select></label>
         <label class="fld" data-for="scatter">Fitted line<select data-s="fit"><option value="overall">One line (all participants)</option><option value="group">One line per group (tests the interaction)</option><option value="mod">Simple slopes by a continuous moderator</option><option value="none">No line</option></select></label>
         <label class="fld" data-for="scatter heat">Correlation<select data-s="corr"><option value="pearson">Pearson r</option><option value="spearman">Spearman rho (ranks)</option></select></label>
+        <label class="fld" data-for="heat">Heatmap colors<select data-s="hCol"><option value="palette">Follow the palette (color 1 = negative, color 2 = positive)</option><option value="rdbu">Blue–white–red (RdBu, standard)</option></select></label>
         <label class="fld" data-for="heat">Cells<select data-s="hTri"><option value="lower">Lower triangle (no repeats)</option><option value="full">Full matrix</option></select></label>
         <label class="chk" data-for="heat" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="hVals"> Print r in each cell</label>
         <label class="chk" data-for="heat" style="align-self:end;margin-bottom:8px"><input type="checkbox" data-s="hN"> Print n in each cell</label>
@@ -594,7 +595,7 @@ var DEF_S = {
   fit: 'overall', corr: 'pearson', stats: 'tl', band: true, pVal: true, bins: 0, histY: 'count', bwAdj: 1,
   ticksY: 'out', ticksX: 'out', yStep: '', xStep: '', jitSeed: 1, jitW: 1, bandKind: 'ci', bandSame: true, bandColor: '#808080', bandAlpha: 0.15, fitColor: '#000000',
   yMin: '', yMax: '', xMin: '', xMax: '', possLo: '', possHi: '', meanDash: 'solid', meanAlpha: 1, labels: 'auto', title: '', showN: true, grid: false, note: false,
-  wband: 'sd', wInd: true, hTri: 'lower', hVals: true, hN: false,
+  wband: 'sd', wInd: true, hTri: 'lower', hVals: true, hN: false, hCol: 'palette',
   legPos: 'top-left', legDx: 0, legDy: 0, statsDx: 0, statsDy: 0,
   facetCols: 0, facetShared: true, sim: 'none', zoom: 'fit', name: 'figure', dpi: 600
 };
@@ -869,6 +870,7 @@ function clipErr(e) {
   var p = possRange();
   if (p.lo != null && e.lo < p.lo) { e.lo = p.lo; CLIPPED = true; }
   if (p.hi != null && e.hi > p.hi) { e.hi = p.hi; CLIPPED = true; }
+  if (e.lo > e.hi) { if (p.lo != null && e.lo === p.lo) e.hi = e.lo; else e.lo = e.hi; }   // whole bar outside the range: no inverted bar
   return e;
 }
 // Line connecting group means/medians (spaghetti, paired, interaction): dash pattern and opacity.
@@ -888,7 +890,7 @@ function fitXY(xs, ys) {
   o.rho = pearson(ranks(xs), ranks(ys));
   o.rUse = st.S.corr === 'spearman' ? o.rho : o.r;
   o.p = pFromR(o.rUse, n); o.pSlope = pFromR(o.r, n);
-  if (n > 3) { var z = Math.atanh(Math.max(-0.999999, Math.min(0.999999, o.rUse))), se = 1 / Math.sqrt(n - 3); o.rlo = Math.tanh(z - 1.959964 * se); o.rhi = Math.tanh(z + 1.959964 * se); }
+  if (n > 3) { var z = Math.atanh(Math.max(-0.999999, Math.min(0.999999, o.rUse))), se = Math.sqrt((st.S.corr === 'spearman' ? 1.06 : 1) / (n - 3)); o.rlo = Math.tanh(z - 1.959964 * se); o.rhi = Math.tanh(z + 1.959964 * se); }
   return o;
 }
 function kde(vals, bwAdj) {
@@ -1022,7 +1024,14 @@ function geom(sp) {
   }
   g.showYL = !!sp.yLabel && !OV.noYLab;
   var tickW = 0; sp.y.ticks.forEach(function (t) { tickW = Math.max(tickW, tw(fmt(t, sp.y.dec), fpt)); });
-  var L = 1.2 + (g.showYL ? fm * 1.1 + 1.5 : 0) + tickW + 1 + 1.5;
+  // A y-axis title longer than the plot is tall wraps onto a second line (estimate of plot height before x labels wrap).
+  g.yLines = g.showYL ? [sp.yLabel] : [];
+  if (g.showYL) {
+    var estB = 1.5 + 1 + fm * 0.8 + (sp.nLine ? slh : 0) + (sp.xLabel ? lh + 0.6 : 0) + (sp.note ? slh + 0.6 : 0) + fm * 0.3 + 1 + (legItems && LP.side === 'bottom' ? legH + 1 : 0);
+    var estH = H - estB - (top + fm * 0.6);
+    if (tw(sp.yLabel, fpt) > estH * 1.02) { var wl = wrap(sp.yLabel, Math.max(10, estH), fpt); g.yLines = wl.length > 2 ? [wl[0], wl.slice(1).join(' ')] : wl; }
+  }
+  var L = 1.2 + (g.showYL ? fm * 1.1 + 1.5 + (g.yLines.length - 1) * lh : 0) + tickW + 1 + 1.5;
   var R = 2.5;
   var dirR = 0;
   if (sp.direct && sp.direct.length) { var dw = 0; sp.direct.forEach(function (d) { dw = Math.max(dw, tw(d, fpt, true)); }); dirR = dw + 3.5; R = Math.max(R, dirR); }
@@ -1033,14 +1042,16 @@ function geom(sp) {
   var xLines = 1;
   if (sp.cats) { g.band = pw / sp.cats.length; g.catLines = sp.cats.map(function (c) { return wrap(c.label, g.band * 0.94, fpt); }); xLines = Math.max.apply(null, g.catLines.map(function (l) { return l.length; })); }
   g.x0 = L; g.x1 = L + pw; g.y0 = top + fm * 0.6;
-  var B = 1.5 + 1 + fm * 0.8 + (xLines - 1) * lh + (sp.nLine ? slh : 0) + (sp.xLabel ? lh + 0.6 : 0) + (sp.note ? slh + 0.6 : 0) + fm * 0.3 + 1;
+  g.xLabLines = sp.xLabel ? wrap(sp.xLabel, W - 2.4, fpt) : [];
+  var xlx = Math.max(0, g.xLabLines.length - 1) * lh;
+  var B = 1.5 + 1 + fm * 0.8 + (xLines - 1) * lh + (sp.nLine ? slh : 0) + (sp.xLabel ? lh + 0.6 + xlx : 0) + (sp.note ? slh + 0.6 : 0) + fm * 0.3 + 1;
   if (legItems && LP.side === 'bottom') { B += legH + 1; g.legTop = H - 0.8 - legH; }
   g.y1 = H - B;
   if (g.y1 - g.y0 < 15) return { err: 'The figure is too short for these labels. Increase the height or reduce the text size.' };
   g.xTickY = g.y1 + 1.5 + 1 + fm * 0.8;
   g.nY = g.xTickY + (xLines - 1) * lh + slh;
   g.xLabY = (sp.nLine ? g.nY : g.xTickY + (xLines - 1) * lh) + lh + 0.6;
-  g.noteY = (sp.xLabel ? g.xLabY : (sp.nLine ? g.nY : g.xTickY + (xLines - 1) * lh)) + slh + 0.6;
+  g.noteY = (sp.xLabel ? g.xLabY + xlx : (sp.nLine ? g.nY : g.xTickY + (xLines - 1) * lh)) + slh + 0.6;
   var y = sp.y; g.sy = function (v) { return g.y1 - (v - y.lo) / (y.hi - y.lo) * (g.y1 - g.y0); };
   if (sp.x) { var xa = sp.x; g.sx = function (v) { return g.x0 + (v - xa.lo) / (xa.hi - xa.lo) * pw; }; }
   if (sp.cats) g.cx = function (i) { return g.x0 + g.band * (i + 0.5); };
@@ -1080,7 +1091,7 @@ function axesSvg(g) {
   var tyM = S.ticksY || 'out', txM = S.ticksX || 'out', tyD = tyM === 'in' ? -1 : 1, txD = txM === 'in' ? -1 : 1, tyGap = tyM === 'out' ? tk : 0;
   o.push(LN(g.x0, g.y0, g.x0, g.y1, ink, lw, ' stroke-linecap="square"'));
   sp.y.ticks.forEach(function (t) { var y = g.sy(t); if (tyM !== 'none') o.push(LN(g.x0 - tk * tyD, y, g.x0, y, ink, lw)); o.push(T(g.x0 - tyGap - 1, y + g.fm * 0.35, fmt(t, sp.y.dec), g.fpt, { anchor: 'end' })); });
-  if (g.showYL) o.push(T(1.2 + g.fm * 0.85, (g.y0 + g.y1) / 2, sp.yLabel, g.fpt, { anchor: 'middle', rot: -90 }));
+  if (g.showYL) (g.yLines || [sp.yLabel]).forEach(function (ln, k) { o.push(T(1.2 + g.fm * 0.85 + k * g.lh, (g.y0 + g.y1) / 2, ln, g.fpt, { anchor: 'middle', rot: -90 })); });
   o.push(LN(g.x0, g.y1, g.x1, g.y1, ink, lw, ' stroke-linecap="square"'));
   if (sp.cats) {
     sp.cats.forEach(function (c, i) {
@@ -1091,7 +1102,7 @@ function axesSvg(g) {
   } else if (sp.x) {
     sp.x.ticks.forEach(function (t) { var x = g.sx(t); if (txM !== 'none') o.push(LN(x, g.y1, x, g.y1 + tk * txD, ink, lw)); o.push(T(x, g.xTickY, fmt(t, sp.x.dec), g.fpt, { anchor: 'middle' })); });
   }
-  if (sp.xLabel) o.push(T((g.x0 + g.x1) / 2, g.xLabY, sp.xLabel, g.fpt, { anchor: 'middle' }));
+  if (sp.xLabel) (g.xLabLines && g.xLabLines.length ? g.xLabLines : [sp.xLabel]).forEach(function (ln, k) { var hw = tw(ln, g.fpt) / 2, cx = Math.min(Math.max((g.x0 + g.x1) / 2, 1.2 + hw), g.W - 1.2 - hw); o.push(T(cx, g.xLabY + k * g.lh, ln, g.fpt, { anchor: 'middle' })); });
   if (sp.note) o.push(T(g.x0, g.noteY, sp.note, g.spt, { fill: '#333333' }));
   if (S.title && !OV.panel) o.push(T(1.2, g.titleY, S.title, g.fpt + 1, { bold: true }));
   if (OV.strip) o.push(T((g.x0 + g.x1) / 2, g.stripY, OV.strip, g.fpt, { anchor: 'middle', bold: true }));
@@ -1115,6 +1126,15 @@ function directSvg(g, items, xAt) {
 }
 function statsSvg(g, lines, pos) {
   if (!lines.length || pos === 'none') return '';
+  // Lines wider than the plot break at commas so narrow panels keep the text inside the figure.
+  var maxW = Math.max(10, g.x1 - g.x0 - 3);
+  lines = [].concat.apply([], lines.map(function (l) {
+    if (tw(l.s, g.spt) <= maxW) return [l];
+    var parts = l.s.split(', '), out = [], cur = '';
+    parts.forEach(function (p, i) { var nx = cur ? cur + ', ' + p : p; if (cur && tw(nx + (i < parts.length - 1 ? ',' : ''), g.spt) > maxW) { out.push(cur + ','); cur = p; } else cur = nx; });
+    if (cur) out.push(cur);
+    return out.map(function (s) { return { s: s, c: l.c }; });
+  }));
   var h = pos.charAt(1), bottom = pos.charAt(0) === 'b', S = st.S;   // pos: tl, tc, tr, bl, bc, br
   var dx = clamp(S.statsDx || 0, -100, 100), dy = clamp(S.statsDy || 0, -100, 100);
   var x = (h === 'r' ? g.x1 - 1.5 : h === 'c' ? (g.x0 + g.x1) / 2 : g.x0 + 2) + dx;
@@ -1196,6 +1216,7 @@ function buildModel() {
     if (g2i >= 0) {
       M.sub = lvOf(st.g2).filter(function (l) { return l.show; }).map(function (l, i) { return { key: l.key, label: l.label, color: l.color, idx: i }; });
       if (!M.sub.length) return { err: 'All levels of the second factor are hidden (step 4).' };
+      if (M.sub.length > 8) return { err: 'The second factor (' + st.g2 + ') has ' + M.sub.length + ' visible levels; this lab allows up to 8. Choose a factor with a few levels (for example sex or limb), or untick levels in step 4. Continuous columns such as age or ID are not factors.' };
       M.groups.forEach(function (g) { g.cells = M.sub.map(function (s) { return { sub: s, vals: [] }; }); });
       M.obs = [];
     }
@@ -1253,9 +1274,12 @@ function buildModel() {
   M.times = times; var subj = {}, order = [], dup = 0, ii = st.id && hIdx[st.id] != null ? hIdx[st.id] : -1;
   var tset = {}; times.forEach(function (t) { tset[t.key] = 1; });
   rows.forEach(function (r, ri) {
-    var k = gOf(r); if (k === null) { M.drop.group++; return; }
-    var g = gmap[k]; if (!g) { M.drop.hidden++; return; }
-    var id = ii >= 0 ? (isMiss(r[ii]) ? null : keyOf(r[ii])) : ('row' + ri); if (id === null) { M.drop.y++; return; }
+    var id = ii >= 0 ? (isMiss(r[ii]) ? null : keyOf(r[ii])) : ('row' + ri);
+    // Long layout: a blank group cell on a later row takes the group from the same participant's earlier rows.
+    var k = gOf(r), g;
+    if (k === null) { if (st.layout !== 'wide' && id !== null && subj[id]) g = subj[id].g; else { M.drop.group++; return; } }
+    else { g = gmap[k]; if (!g) { M.drop.hidden++; return; } }
+    if (id === null) { M.drop.y++; return; }
     var s = subj[id]; if (!s) { s = subj[id] = { id: id, g: g, v: {}, c: {} }; order.push(s); }
     var put = function (tk, v) { if (s.c[tk]) { dup++; s.v[tk] = (s.v[tk] * s.c[tk] + v) / (s.c[tk] + 1); s.c[tk]++; } else { s.v[tk] = v; s.c[tk] = 1; } };
     if (st.layout === 'wide') times.forEach(function (t) { var v = numOf(r[hIdx[t.key]]); if (isFinite(v)) put(t.key, v); });
@@ -1577,7 +1601,9 @@ function drawBA(M) {
   B.pts.forEach(function (p) { if (p.m < xa.lo || p.m > xa.hi || p.d < ya.lo || p.d > ya.hi) hidden++; o.push(MARK(shapeFor(p.g.idx), g.sx(p.m), g.sy(p.d), r, G.length > 1 ? p.g.color : G[0].color, S.ptAlpha)); });
   refs.forEach(function (x) { o.push(LN(g.x0, g.sy(x.v), g.x1, g.sy(x.v), '#000000', lw * (x.dash ? 1.2 : 1.8), x.dash ? ' stroke-dasharray="' + x.dash + '"' : '')); });
   var R = { y: ya, x: xa, hidden: hidden, sumKind: null, colors: G.length > 1 ? G.map(function (gr) { return { label: gr.label, color: gr.color }; }) : [], colorRedundant: S.shapes, labelMode: mode, W: g.W, H: g.H };
-  R.directSvg = directSvg(g, refs.map(function (x) { return { label: x.label, color: '#000000', y: g.sy(x.v) }; }));
+  var refsIn = refs.filter(function (x) { return x.v >= ya.lo && x.v <= ya.hi; });   // no label for a line outside a manual axis range
+  if (refsIn.length < refs.length) R.baOff = refs.length - refsIn.length;
+  R.directSvg = refsIn.length ? directSvg(g, refsIn.map(function (x) { return { label: x.label, color: '#000000', y: g.sy(x.v) }; })) : '';
   R.inner = assemble(g, o, R); return R;
 }
 function drawQQ(M) {
@@ -1649,7 +1675,13 @@ function drawDist(M) {
     }
   });
   var ds = '';
-  if (mode === 'direct') ds = directItems.map(function (d) { return T(clamp(d.x, g.x0 + 5, g.x1 - 5), Math.max(g.y0 + g.fm, d.y - 1.2), d.label, g.fpt, { anchor: 'middle', bold: true, fill: textSafe(d.color) }); }).join('');
+  if (mode === 'direct') ds = directItems.map(function (d) {
+    // Keep the whole label inside the plot: wrap labels wider than the plot, then clamp the center by half the width.
+    var pw = g.x1 - g.x0, lines = tw(d.label, g.fpt) > pw ? wrap(d.label, pw, g.fpt) : [d.label], lh = g.fpt * PT * 1.15;
+    var hw = Math.min(pw / 2, Math.max.apply(null, lines.map(function (l) { return tw(l, g.fpt); })) / 2), cx = clamp(d.x, g.x0 + hw, g.x1 - hw);
+    var y1 = Math.max(g.y0 + g.fm, d.y - 1.2 - (lines.length - 1) * lh);
+    return lines.map(function (l, i) { return T(cx, y1 + i * lh, l, g.fpt, { anchor: 'middle', bold: true, fill: textSafe(d.color) }); }).join('');
+  }).join('');
   Object.assign(R, { y: ya, x: xa, labelMode: mode, colorRedundant: mode === 'direct', W: g.W, H: g.H, directSvg: ds });
   R.inner = assemble(g, o, R); return R;
 }
@@ -1750,7 +1782,7 @@ function buildHeat(M, rows) {
       var n = xs.length, o = { n: n, r: NaN }; ns.push(n);
       if (n >= 3) {
         o.r = st.S.corr === 'spearman' ? pearson(ranks(xs), ranks(ys)) : pearson(xs, ys);
-        if (isFinite(o.r)) { o.p = pFromR(o.r, n); if (n > 3) { var z = Math.atanh(Math.max(-0.999999, Math.min(0.999999, o.r))), se = 1 / Math.sqrt(n - 3); o.lo = Math.tanh(z - 1.959964 * se); o.hi = Math.tanh(z + 1.959964 * se); } }
+        if (isFinite(o.r)) { o.p = pFromR(o.r, n); if (n > 3) { var z = Math.atanh(Math.max(-0.999999, Math.min(0.999999, o.r))), se = Math.sqrt((st.S.corr === 'spearman' ? 1.06 : 1) / (n - 3)); o.lo = Math.tanh(z - 1.959964 * se); o.hi = Math.tanh(z + 1.959964 * se); } }
       }
       M.mat[i][j] = o;
     });
@@ -1761,9 +1793,41 @@ function buildHeat(M, rows) {
 }
 function cellOf(M, i, j) { return i === j ? null : M.mat[Math.min(i, j)][Math.max(i, j)]; }
 var DIV = ['#2166AC', '#67A9CF', '#D1E5F0', '#F7F7F7', '#FDDBC7', '#EF8A62', '#B2182B'];
+var HMID = '#F7F7F7';
+function mixHex(a, b, u) { var A = hexRgb(a), B = hexRgb(b); return rgbHex(A.map(function (v, k) { return v + (B[k] - v) * u; })); }
+// Heatmap scale: the palette's first color for negative r, its second (middle color for ordered palettes) for
+// positive r, white at 0; or the fixed RdBu scale. Greyscale shows strength only (dark = strong either way).
+function heatEnds() {
+  var S = st.S;
+  if (S.hCol === 'rdbu') return { neg: DIV[0], pos: DIV[DIV.length - 1], kind: 'rdbu' };
+  var p = PALETTES[S.palette] || PALETTES.okabe, c = p.c;
+  if (S.palette === 'grey') return { neg: '#1A1A1A', pos: '#1A1A1A', kind: 'mag' };
+  return { neg: c[0], pos: p.ordered ? c[Math.floor((c.length - 1) / 2)] : c[1 % c.length], kind: 'pal' };
+}
+function heatStops() {
+  var e = heatEnds();
+  if (e.kind === 'rdbu') return DIV.slice();
+  return [e.neg, mixHex(e.neg, HMID, 0.55), HMID, mixHex(e.pos, HMID, 0.55), e.pos];
+}
+function colorName(h) {
+  var c = hexRgb(h).map(function (v) { return v / 255; }), mx = Math.max.apply(null, c), mn = Math.min.apply(null, c), l = (mx + mn) / 2, d = mx - mn;
+  var s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  if (s < 0.18 || d < 0.08) return l < 0.2 ? 'black' : l > 0.85 ? 'white' : 'grey';
+  var hu = mx === c[0] ? 60 * (((c[1] - c[2]) / d) % 6) : mx === c[1] ? 60 * ((c[2] - c[0]) / d + 2) : 60 * ((c[0] - c[1]) / d + 4); if (hu < 0) hu += 360;
+  var n = hu < 15 ? 'red' : hu < 42 ? 'orange' : hu < 68 ? 'yellow' : hu < 160 ? 'green' : hu < 195 ? 'teal' : hu < 255 ? 'blue' : hu < 290 ? 'purple' : hu < 335 ? 'pink' : 'red';
+  return (l < 0.28 && n !== 'black' ? 'dark ' : '') + n;
+}
+function heatWords() {
+  var e = heatEnds();
+  if (e.kind === 'mag') return { scale: 'from white (0) to black (±1); darker cells are stronger correlations of either sign', short: 'darker = stronger, either sign' };
+  var a = e.kind === 'rdbu' ? 'blue' : colorName(e.neg), b = e.kind === 'rdbu' ? 'red' : colorName(e.pos);
+  if (a === b) { a = a + ' (' + e.neg + ')'; b = b + ' (' + e.pos + ')'; }
+  return { scale: 'from −1 (' + a + ') through 0 (white) to +1 (' + b + ')', short: a + ' negative, ' + b + ' positive, white near zero' };
+}
 function divCol(r) {
   if (!isFinite(r)) return '#EEEEEE';
-  var t = (clamp(r, -1, 1) + 1) / 2 * (DIV.length - 1), i = Math.min(DIV.length - 2, Math.floor(t)), u = t - i, A = hexRgb(DIV[i]), B = hexRgb(DIV[i + 1]);
+  var Dv = heatStops(); if (heatEnds().kind === 'mag') r = -Math.abs(r);
+  var t = (clamp(r, -1, 1) + 1) / 2 * (Dv.length - 1), i = Math.min(Dv.length - 2, Math.floor(t)), u = t - i, A = hexRgb(Dv[i]), B = hexRgb(Dv[i + 1]);
   return rgbHex(A.map(function (v, k) { return v + (B[k] - v) * u; }));
 }
 function rTxt(r) { return isFinite(r) ? fmt(r, 2).replace(/^(−?)0\./, '$1.') : '–'; }
@@ -1776,7 +1840,7 @@ function drawHeat(M) {
   if (S.title && !OV.panel) { var ty = top + (fpt + 1) * PT * 0.85; o.push(T(1.2, ty, S.title, fpt + 1, { bold: true })); top = ty + fm * 0.7; }
   if (OV.strip) { stripY = top + fm * 0.85; top = stripY + fm * 0.45; }
   var rowW = Math.max.apply(null, rowsI.map(function (i) { return tw(labs[i], fpt); })), colW = Math.max.apply(null, colsI.map(function (i) { return tw(labs[i], fpt); }));
-  var barW = 2.5 + 1.2 + tw('−0.5', spt) + 2, B = colW * sa + fm * 0.9 + 2.5, L = 1.2 + rowW + 1.5;
+  var barW = 2.5 + 3.8 + tw('−0.5', spt) + 1.2, B = colW * sa + fm * 0.9 + 2.5, L = 1.2 + rowW + 1.5;
   var cs = Math.min((W - L - barW - 2) / nc, (H - top - B - 1) / nr);
   L = Math.max(L, colW * sa + 1.2 - cs / 2); cs = Math.min((W - L - barW - 2) / nc, (H - top - B - 1) / nr);
   if (!(cs >= 3)) return { err: 'Too many variables or labels for this size. Make the figure larger, untick some variables or shorten the labels.' };
@@ -1796,10 +1860,15 @@ function drawHeat(M) {
   });
   rowsI.forEach(function (i, ri) { o.push(T(x0 - 1.5, y0 + (ri + 0.5) * cs + fm * 0.35, labs[i], fpt, { anchor: 'end' })); });
   colsI.forEach(function (j, ci) { var cx = x0 + (ci + 0.5) * cs, cy = y0 + nr * cs + 1.5 + fm * 0.35; o.push(T(cx, cy, labs[j], fpt, { anchor: 'end', rot: -45 })); });
-  var bx = x0 + nc * cs + 2.5, bh = Math.max(15, Math.min(nr * cs - fm * 1.3, 45)), by = y0 + (lower ? nr * cs - bh : fm * 1.3), steps = 40;
+  // Color bar: up to 45 mm, never taller than the room above the grid's bottom edge (leaves space for the r label).
+  var bTop = top + fm * 0.9 + 1.2, bh = Math.min(45, nr * cs - fm * 1.3);
+  if (lower) bh = Math.max(bh, Math.min(15, y0 + nr * cs - bTop));
+  bh = Math.max(bh, 4);
+  var bx = x0 + nc * cs + 2.5, by = y0 + (lower ? nr * cs - bh : fm * 1.3), steps = 40;
+  var bTicks = bh >= sm * 5.5 ? [1, 0.5, 0, -0.5, -1] : bh >= sm * 2.6 ? [1, 0, -1] : [1, -1];
   for (var q = 0; q < steps; q++) o.push(RECT(bx, by + q * bh / steps, 2.5, bh / steps + 0.05, divCol(1 - 2 * (q + 0.5) / steps), 1));
   o.push(RECT(bx, by, 2.5, bh, 'none', 1, '#666666', 0.15));
-  [1, 0.5, 0, -0.5, -1].forEach(function (v) { var yv = by + (1 - v) / 2 * bh; o.push(LN(bx + 2.5, yv, bx + 3.4, yv, '#000000', 0.15)); o.push(T(bx + 3.8, yv + sm * 0.35, fmt(v, v % 1 ? 1 : 0), spt)); });
+  bTicks.forEach(function (v) { var yv = by + (1 - v) / 2 * bh; o.push(LN(bx + 2.5, yv, bx + 3.4, yv, '#000000', 0.15)); o.push(T(bx + 3.8, yv + sm * 0.35, fmt(v, v % 1 ? 1 : 0), spt)); });
   o.push(T(bx + 1.25, by - 1.2, S.corr === 'spearman' ? 'ρ' : 'r', fpt, { anchor: 'middle' }));
   if (stripY != null) o.push(T(x0 + nc * cs / 2, stripY, OV.strip, fpt, { anchor: 'middle', bold: true }));
   return { inner: '<g font-family="' + (FONTS[S.font] || FONTS.arial).stack + '">' + o.join('') + '</g>', W: W, H: H, colors: [], hidden: 0, sumKind: null, valsHidden: valsHidden, cells: cells };
@@ -1887,6 +1956,7 @@ var FIX = {
   loadPanel: ['Open this panel in the editor', function (i) { loadPanel(i); }],
   figLetters: ['Turn on panel letters', function () { fig.letters = true; }],
   hVals: ['Print the values', function () { st.S.hVals = true; }],
+  heatRdbu: ['Use the blue–red scale', function () { st.S.hCol = 'rdbu'; }],
   hN: ['Print n in each cell', function () { st.S.hN = true; }],
   strongPair: ['Show this pair as a scatter plot', function (a) { st.type = 'scatter'; st.x = a[0]; st.y = a[1]; st.S.fit = 'overall'; }],
   waveCI: ['Show a 95% CI band', function () { st.S.wband = 'ci'; }],
@@ -1947,6 +2017,8 @@ function runChecks(M, R) {
   // axes
   if ((t === 'bar' || t === 'hist' || t === 'dens') && R.y.lo > 0) add('warn', 'The y axis does not start at 0, so bar heights or areas exaggerate differences (a truncated axis).', 'zero');
   if (R.hidden > 0) add('warn', R.hidden + ' data value(s) fall outside the axis range and are hidden. Never crop data with axis limits.', 'autoY');
+  ['y', 'x'].forEach(function (ax) { var a = userNum(S[ax + 'Min']), b = userNum(S[ax + 'Max']); if (a != null && b != null && a >= b) add('warn', 'The ' + ax + '-axis minimum (' + a + ') is not below the maximum (' + b + '), so the maximum was ignored.', 'autoY'); });
+  if (R.baOff) add('info', R.baOff + ' of the bias and limit-of-agreement lines fall outside the y-axis range, so they and their labels are hidden.', 'autoY');
   if (fam !== 'dist' && t !== 'bar' && R.y.umin != null && R.y.umin > 0 && !R.hidden) add('info', 'A y axis that does not start at 0 is fine for dot, box, line and scatter plots, as long as it is clearly labelled.');
   // error bars
   var sk = R.sumKind, cap = st.cap.toLowerCase();
@@ -2078,7 +2150,18 @@ function heatChecks(M, R, add) {
   if (!S.hVals) add('warn', 'Without printed values, readers must judge r from color alone, and positive and negative values of the same size look alike in greyscale.', 'hVals');
   else if (R.valsHidden) add('warn', 'The cells are too small to print the values. Make the figure larger, untick some variables or reduce the small-text size.', 'w85');
   else add('ok', 'Values are printed, so the figure still works in greyscale and for people with color-vision deficiency.');
-  add('ok', 'The color scale is fixed from −1 to +1 with white at 0 (a colorblind-safe blue–red diverging scale), so colors mean the same thing in every heatmap.');
+  var he = heatEnds();
+  if (he.kind === 'rdbu') add('ok', 'The color scale is fixed from −1 to +1 with white at 0 (a colorblind-safe blue–red diverging scale), so colors mean the same thing in every heatmap.');
+  else if (he.kind === 'mag') add(S.hVals ? 'info' : 'warn', 'With the greyscale palette, darkness shows the strength of a correlation but not its sign (−0.6 and +0.6 look the same).' + (S.hVals ? ' The printed values carry the sign; keep them on.' : ' Print the values so readers can tell negative from positive.'), S.hVals ? 'heatRdbu' : 'hVals');
+  else {
+    var dN = dE(lab(hexRgb(he.neg)), lab(hexRgb(he.pos))), dD = dE(lab(sim(he.neg, CVD.deut)), lab(sim(he.pos, CVD.deut)));
+    var weak = [he.neg, he.pos].filter(function (c) { return contrast(c, HMID) < 2.2; });
+    if (dN < 25) add('warn', 'The palette\'s first two colors (negative and positive ends of the scale) look alike, so readers can\'t tell negative from positive correlations by color.', 'heatRdbu');
+    else if (dD < 20) add('warn', 'The negative and positive ends of the scale (the palette\'s first two colors) look alike with red–green color-vision deficiency.', 'heatRdbu');
+    if (weak.length) add('warn', 'A scale end (' + weak.join(', ') + ') is so light that strong correlations look close to zero. Pick a palette with darker first colors or use blue–red.', 'heatRdbu');
+    if (dN >= 25 && dD >= 20 && !weak.length) add('ok', 'The color scale is fixed from −1 to +1 with white at 0, running from the palette\'s first color (' + colorName(he.neg) + ', negative) to its ' + ((PALETTES[S.palette] || {}).ordered ? 'middle' : 'second') + ' color (' + colorName(he.pos) + ', positive).');
+    if (PALETTES[S.palette] && (PALETTES[S.palette].cat === 'f' || PALETTES[S.palette].cat === 'd')) add('info', 'Fun and demo palettes rarely make good diverging scales. Blue–red (RdBu) is the familiar choice for correlation heatmaps.', 'heatRdbu');
+  }
   if (S.hTri === 'full') add('info', 'The full matrix shows every correlation twice. The lower triangle is easier to read.');
   if (k > 10) add('info', k + ' variables is a lot. Consider a supplement, or group related variables.');
   if (S.corr === 'pearson') add('info', 'Pearson r assumes straight-line relationships and is sensitive to outliers. Spearman rho is a rank-based alternative.');
@@ -2203,8 +2286,8 @@ function heatDrafts(M) {
   var top = pairs.slice(0, 3).map(function (p) { return varLab(p.a) + ' and ' + varLab(p.b) + ' (' + sym + ' = ' + rTxt(p.r) + ')'; });
   var nTxt = M.nMin === M.nMax ? 'n = ' + M.nMin : 'pairwise complete data, n = ' + M.nMin + ' to ' + M.nMax;
   return {
-    alt: 'Correlation heatmap of ' + V.length + ' variables: ' + andList(V.map(varLab)) + '. Cell color shows ' + rs + ' from −1 (blue) through 0 (white) to +1 (red)' + (st.S.hVals ? ', and each cell prints the value' : '') + '. Strongest: ' + top.join('; ') + '. [Main message: which variables go together and which are unrelated.]',
-    cap: ('Figure 1. ' + rs + ' correlations among ' + andList(V.map(varLab)) + '. Cell color and numbers show the correlation (blue negative, red positive, white near zero); ' + nTxt + '.' + (st.S.hTri !== 'full' ? ' Only the lower triangle is shown because the matrix is symmetric.' : '') + ' Correlations are descriptive and were not adjusted for multiple comparisons.' + sample).replace(/\s+/g, ' ').trim()
+    alt: 'Correlation heatmap of ' + V.length + ' variables: ' + andList(V.map(varLab)) + '. Cell color shows ' + rs + ' ' + heatWords().scale + (st.S.hVals ? ', and each cell prints the value' : '') + '. Strongest: ' + top.join('; ') + '. [Main message: which variables go together and which are unrelated.]',
+    cap: ('Figure 1. ' + rs + ' correlations among ' + andList(V.map(varLab)) + '. Cell color and numbers show the correlation (' + heatWords().short + ');' + nTxt + '.' + (st.S.hTri !== 'full' ? ' Only the lower triangle is shown because the matrix is symmetric.' : '') + ' Correlations are descriptive and were not adjusted for multiple comparisons.' + sample).replace(/\s+/g, ' ').trim()
   };
 }
 function waveDrafts(M, R) {
@@ -2368,7 +2451,7 @@ function lvBlock(col, title, withColor, hint) {
 function renderLevels() {
   var b = $('lvBox'), tb = $('tlBox');
   if (!data) { b.innerHTML = '<p class="meta">Load data first.</p>'; tb.innerHTML = ''; return; }
-  if (TYPES[st.type].fam === 'heat') { b.innerHTML = '<p class="meta">Heatmaps do not use groups or the palette. To compare groups, split the heatmap into panels (step 7).</p>'; tb.innerHTML = ''; return; }
+  if (TYPES[st.type].fam === 'heat') { b.innerHTML = '<p class="meta">Heatmaps do not use groups; the palette\'s first two colors set the color scale (see step 5). To compare groups, split the heatmap into panels (step 7).</p>'; tb.innerHTML = ''; return; }
   var cv = colorVar(), h = lvBlock(st.g, st.g ? 'Groups (' + st.g + ')' : 'Groups', cv === st.g, st.g ? (cv !== st.g ? 'Colors come from the second factor below.' : '') : 'No group variable chosen. Rename the single group or pick a color.');
   if (hasG2()) h += lvBlock(st.g2, 'Second factor (' + st.g2 + ')', true);
   b.innerHTML = h;
@@ -2417,7 +2500,11 @@ function showFor() {
   document.querySelectorAll('input[name=ctype]').forEach(function (r) { r.checked = r.value === st.type; });
   var p = PALETTES[st.S.palette] || PALETTES.okabe;
   $('palSw').innerHTML = p.c.map(function (c) { return '<span style="background:' + c + '"></span>'; }).join('');
-  $('palNote').textContent = st.type === 'heat' ? 'Heatmaps use a fixed blue–white–red scale that is colorblind-safe; the palette applies to the other charts.' : p.cat === 'f' ? 'Just for fun: many TV and film palettes have low-contrast or red–green pairs. Watch the Checks before using one in a paper.' : p.cat === 'j' ? 'Journal-inspired colors are not required by those journals. Check them like any other palette.' : p.cat === 'd' ? 'This palette is here to show what the color checks catch.' : '';
+  palNoteSet();
+}
+function palNoteSet() {
+  var p = PALETTES[st.S.palette] || PALETTES.okabe;
+  $('palNote').textContent = st.type === 'heat' ? (st.S.hCol === 'rdbu' ? 'This heatmap uses the fixed blue–white–red (RdBu) scale. Set "Heatmap colors" in step 5 to follow the palette instead.' : st.S.palette === 'grey' ? 'Greyscale heatmap: darker cells are stronger correlations of either sign; the printed values carry the sign.' : 'Heatmap scale: the palette\'s first color for negative r, its ' + (p.ordered ? 'middle' : 'second') + ' color for positive r, white at 0. Reorder or pick another palette to change it, or choose blue–red in step 5.') : p.cat === 'f' ? 'Just for fun: many TV and film palettes have low-contrast or red–green pairs. Watch the Checks before using one in a paper.' : p.cat === 'j' ? 'Journal-inspired colors are not required by those journals. Check them like any other palette.' : p.cat === 'd' ? 'This palette is here to show what the color checks catch.' : '';
 }
 function syncControls() {
   document.querySelectorAll('[data-s]').forEach(function (el) { var v = st.S[el.getAttribute('data-s')]; if (el.type === 'checkbox') el.checked = !!v; else if (document.activeElement !== el) el.value = v == null ? '' : v; });
@@ -2452,6 +2539,7 @@ function refresh() {
   paper.className = 'paper ' + (st.S.zoom === 'print' ? '' : 'fit');
   paper.style.filter = st.S.sim !== 'none' ? 'url(#sim-' + st.S.sim + ')' : '';
   $('sizeInfo').textContent = lastOut ? (view === 'figure' ? 'Multi-panel figure: ' : '') + f3(lastOut.W) + ' × ' + f3(lastOut.H) + ' mm (' + (lastOut.W / 25.4).toFixed(2) + ' × ' + (lastOut.H / 25.4).toFixed(2) + ' in) at final size' + (out.facet ? ' · ' + out.facet.k + ' panels' : '') + (st.S.sim !== 'none' ? ' · simulated view: exports stay in full color' : '') : '';
+  palNoteSet();
   lastChecks = checks;
   $('checks').innerHTML = checks.map(function (c, i) {
     var tag = c.lvl === 'warn' ? 'Check:' : c.lvl === 'info' ? 'Tip:' : 'OK:';
@@ -2677,7 +2765,7 @@ async function openFile(file) {
 }
 function useSheet(i, quiet) {
   var t = tableFromRows(data.sheets[i].rows); data.sheet = i; data.headers = t.headers; data.rows = t.rows;
-  buildMS(); analyze(); var keepS = st.S; st = freshState(); st.S = keepS; guessDefaults();
+  buildMS(); analyze(); var keepS = st.S; st = freshState(); st.S = Object.assign({}, keepS, { yMin: '', yMax: '', xMin: '', xMax: '', possLo: '', possHi: '', title: '', yStep: '', xStep: '' }); guessDefaults();
   if (pendingCfg) { var o = pendingCfg; pendingCfg = null; applyCfg(o); var miss = missingCols(); renderAll(); status('Loaded ' + data.name + ' and applied your saved settings.' + (miss.length ? ' Not found in this file: ' + miss.join(', ') + '.' : ''), !!miss.length); return; }
   renderAll();
   if (!quiet) status('Using sheet ' + data.sheets[i].name + '.');
@@ -2741,7 +2829,7 @@ function makeSample(kind) {
   return rows;
 }
 function loadSample(kind) {
-  var keepS = st.S; st = freshState(); st.S = Object.assign({}, keepS, { yMin: '', yMax: '', xMin: '', xMax: '', possLo: '', possHi: '', title: '' });
+  var keepS = st.S; st = freshState(); st.S = Object.assign({}, keepS, { yMin: '', yMax: '', xMin: '', xMax: '', possLo: '', possHi: '', title: '', yStep: '', xStep: '' });
   if (kind === 'groups') {
     rowsToData(makeSample('groups'), 'SAMPLE 1 (made up): knee extensor strength by group', 'Made-up cross-sectional data: 49 simulated participants in 3 groups (control, ACLR, ACLR revision) with sex, quadriceps strength (N·m/kg) and countermovement jump height (cm). Not real participants. Try Sex as a second factor or as panels.');
     st.type = 'strip'; st.y = 'Quad_strength_Nm_kg'; st.x = 'CMJ_height_cm'; st.g = 'Group'; st.vl = { Quad_strength_Nm_kg: 'Quadriceps strength (N·m/kg)', CMJ_height_cm: 'Jump height (cm)', Age_yr: 'Age (years)' };
@@ -2796,7 +2884,7 @@ var FUN = [
 ];
 function loadFun(k) {
   var d = FUN.find(function (x) { return x.k === k; }); if (!d || !FUNDATA[k]) { status('That dataset is not available in this copy of the tool.', true); return; }
-  var keepS = st.S; st = freshState(); st.S = Object.assign({}, keepS, { yMin: '', yMax: '', xMin: '', xMax: '', possLo: '', possHi: '', title: '', fit: 'overall' });
+  var keepS = st.S; st = freshState(); st.S = Object.assign({}, keepS, { yMin: '', yMax: '', xMin: '', xMax: '', possLo: '', possHi: '', title: '', yStep: '', xStep: '', fit: 'overall' });
   rowsToData(parseCSV(FUNDATA[k]), 'FUN (made up): ' + d.title, d.note);
   d.set(); view = 'chart'; renderAll();
   status('Loaded made-up dataset: ' + d.title + '. Same data as practice-data/' + d.file + '.');
@@ -2818,38 +2906,44 @@ function scriptCtx() {
   var panels = out.facet ? out.panels.filter(function (p) { return p.M && !p.M.err && p.R && !p.R.err; }) : [{ M: M0, R: R, label: '' }];
   var C = { type: t, fam: fam, label: TYPES[t].label, S: S, yl: oneLine(yLab()), xl: oneLine(xLab()), title: oneLine(S.title || ''), sk: R.sumKind || 'none', mode: R.labelMode || 'none', dec: Math.min(M0.dec == null ? 2 : M0.dec, 6), facet: null, nameBase: baseName() };
   C.key = S.note && fam !== 'heat' && fam !== 'dist' ? oneLine(noteFor(R.sumKind)) : '';
-  if (out.facet) C.facet = { name: oneLine(varLab(st.f)), levels: panels.map(function (p) { return oneLine(p.label); }), cols: out.facet.cols, shared: !!S.facetShared };
+  if (out.facet) C.facet = { name: oneLine(varLab(st.f)), levels: null, cols: out.facet.cols, shared: !!S.facetShared };
   var shared = !out.facet || S.facetShared;
   if (shared && R.y && R.y.ticks) C.yAxis = { lo: R.y.lo, hi: R.y.hi, ticks: R.y.ticks, dec: R.y.dec };
   if (shared && R.x && R.x.ticks) C.xAxis = { lo: R.x.lo, hi: R.x.hi, ticks: R.x.ticks, dec: R.x.dec };
-  C.groups = (M0.groups || []).map(function (g) { return { label: oneLine(g.label), color: g.color }; });
-  var rows = [], cols, lab = function (p) { return oneLine(p.label); };
+  // Blank or repeated labels would merge factor levels in R/Python, so make them unique.
+  var uniq = function (arr) { var seen = {}; return arr.map(function (x) { var b = oneLine(x) || '(blank)', l = b, k = 2; while (seen[l]) l = b + ' (' + (k++) + ')'; seen[l] = 1; return l; }); };
+  var gL = uniq((M0.groups || []).map(function (g) { return g.label; })), gl = function (g) { return gL[g.idx] != null ? gL[g.idx] : oneLine(g.label); };
+  C.groups = (M0.groups || []).map(function (g, i) { return { label: gL[i], color: g.color }; });
+  var fL = uniq(panels.map(function (p) { return p.label; })), pIdx = panels.slice();
+  var rows = [], cols, lab = function (p) { return out.facet ? fL[pIdx.indexOf(p)] : ''; };
   if (fam === 'group' || fam === 'dist') {
-    C.subs = M0.sub ? M0.sub.map(function (s) { return { label: oneLine(s.label), color: s.color }; }) : null;
+    var sL = M0.sub ? uniq(M0.sub.map(function (s) { return s.label; })) : [];
+    C.subs = M0.sub ? M0.sub.map(function (s, i) { return { label: sL[i], color: s.color }; }) : null;
     cols = ['group'].concat(C.subs ? ['sub'] : []).concat(['value']);
     panels.forEach(function (p) { p.M.groups.forEach(function (g) {
-      if (C.subs && g.cells) g.cells.forEach(function (c) { c.vals.forEach(function (v) { rows.push([lab(p), oneLine(g.label), oneLine(c.sub.label), v]); }); });
-      else g.vals.forEach(function (v) { rows.push([lab(p), oneLine(g.label), v]); });
+      if (C.subs && g.cells) g.cells.forEach(function (c) { c.vals.forEach(function (v) { rows.push([lab(p), gl(g), sL[c.sub.idx] != null ? sL[c.sub.idx] : oneLine(c.sub.label), v]); }); });
+      else g.vals.forEach(function (v) { rows.push([lab(p), gl(g), v]); });
     }); });
     if (t === 'hist') { C.binW = R.binW; C.e0 = R.e0; }
   } else if (fam === 'long') {
-    C.times = M0.times.map(function (x) { return oneLine(x.label); });
+    C.times = uniq(M0.times.map(function (x) { return x.label; }));
     cols = ['id', 'group', 'time', 'value'];
-    panels.forEach(function (p) { p.M.subjects.forEach(function (s) { p.M.times.forEach(function (tm) { var v = s.v[tm.key]; if (isFinite(v)) rows.push([lab(p), oneLine(s.id), oneLine(s.g.label), oneLine(tm.label), v]); }); }); });
+    panels.forEach(function (p) { p.M.subjects.forEach(function (s) { p.M.times.forEach(function (tm, j) { var v = s.v[tm.key]; if (isFinite(v)) rows.push([lab(p), oneLine(s.id), gl(s.g), C.times[j], v]); }); }); });
   } else if (fam === 'xy' || fam === 'ba') {
     C.mod = fam === 'xy' && S.fit === 'mod';
     cols = fam === 'ba' ? ['a', 'b', 'group'] : ['x', 'y', 'group'].concat(C.mod ? ['moderator'] : []);
-    panels.forEach(function (p) { p.M.pts.forEach(function (q) { rows.push([lab(p), q.x, q.y, oneLine(q.g.label)].concat(C.mod ? [q.m] : [])); }); });
+    panels.forEach(function (p) { p.M.pts.forEach(function (q) { rows.push([lab(p), q.x, q.y, gl(q.g)].concat(C.mod ? [q.m] : [])); }); });
     C.xName = oneLine(varLab(st.x)); C.yName = oneLine(varLab(st.y)); C.mName = C.mod ? oneLine(varLab(st.m)) : '';
   } else if (fam === 'wave') {
     cols = ['id', 'group', 'x', 'value'];
-    panels.forEach(function (p) { p.M.subjects.forEach(function (s) { s.y.forEach(function (v, j) { if (isFinite(v)) rows.push([lab(p), oneLine(s.id), oneLine(s.g.label), p.M.xs[j], v]); }); }); });
+    panels.forEach(function (p) { p.M.subjects.forEach(function (s) { s.y.forEach(function (v, j) { if (isFinite(v)) rows.push([lab(p), oneLine(s.id), gl(s.g), p.M.xs[j], v]); }); }); });
   } else if (fam === 'heat') {
-    var V = M0.vars; C.vars = V.map(function (v) { return { col: v, label: oneLine(varLab(v)) }; }); cols = V.slice();
+    var V = M0.vars; var vL = uniq(V.map(function (v) { return varLab(v); })); C.vars = V.map(function (v, i) { return { col: v, label: vL[i] }; }); cols = V.slice();
     var push = function (pl, r) { var vals = V.map(function (v) { return numOf(r[hIdx[v]]); }); if (vals.some(isFinite)) rows.push([pl].concat(vals)); };
-    if (out.facet) { var fi = hIdx[st.f]; lvOf(st.f).filter(function (l) { return l.show; }).forEach(function (l) { data.rows.forEach(function (r) { if (!isMiss(r[fi]) && keyOf(r[fi]) === l.key) push(oneLine(l.label), r); }); }); }
+    if (out.facet) { var fi = hIdx[st.f]; var shownF = lvOf(st.f).filter(function (l) { return l.show; }), hL = uniq(shownF.map(function (l) { return l.label; })); shownF.forEach(function (l, li) { data.rows.forEach(function (r) { if (!isMiss(r[fi]) && keyOf(r[fi]) === l.key) push(hL[li], r); }); }); }
     else data.rows.forEach(function (r) { push('', r); });
   }
+  if (C.facet) C.facet.levels = fL;
   C.cols = (C.facet ? ['panel'] : []).concat(cols);
   C.rows = C.facet ? rows : rows.map(function (r) { return r.slice(1); });
   return C;
@@ -2929,7 +3023,9 @@ function rScript(C, embed) {
     'band_colour <- ' + (S.bandSame !== false ? 'NULL   # NULL = same as the line' : jq(S.bandColor)));
   if (t === 'hist') add('bin_width <- ' + jn(C.binW), 'bin_start <- ' + jn(C.e0), 'y_type <- ' + jq(S.histY === 'pct' ? 'percent' : 'count') + '   # "count" or "percent"');
   if (fam === 'heat') add('vars <- c(' + C.vars.map(function (v) { return jq(v.col) + ' = ' + jq(v.label); }).join(', ') + ')   # column = label',
-    'method <- ' + jq(S.corr), 'lower_only <- ' + (S.hTri !== 'full' ? 'TRUE' : 'FALSE'), 'show_values <- ' + (S.hVals ? 'TRUE' : 'FALSE'), 'show_cell_n <- ' + (S.hN ? 'TRUE' : 'FALSE'));
+    'method <- ' + jq(S.corr), 'lower_only <- ' + (S.hTri !== 'full' ? 'TRUE' : 'FALSE'), 'show_values <- ' + (S.hVals ? 'TRUE' : 'FALSE'), 'show_cell_n <- ' + (S.hN ? 'TRUE' : 'FALSE'),
+    'heat_colors <- c(' + heatStops().map(jq).join(', ') + ')   # color scale from r = -1 to +1' + (heatEnds().kind === 'rdbu' ? ' (RdBu)' : ''),
+    'strength_only <- ' + (heatEnds().kind === 'mag' ? 'TRUE' : 'FALSE') + '   # TRUE: darkness shows |r| only (greyscale palette)');
   add('lw <- function(pt) pt / 2.134   # points to ggplot line widths', 'axis_pt <- max(0.5, line_pt * 0.85)',
     'if (.Platform$OS.type == "windows" && !font_family %in% names(grDevices::windowsFonts()))',
     '  do.call(grDevices::windowsFonts, setNames(list(grDevices::windowsFont(font_family)), font_family))');
@@ -2998,7 +3094,7 @@ function rScript(C, embed) {
     add('n_sub <- nlevels(plot_data$sub)', 'dodge <- 0.1   # horizontal offset between the lines', 'x_of <- function(df) as.numeric(df$group) + (as.numeric(df$sub) - (n_sub + 1) / 2) * dodge',
       'plot_data$x_pos <- x_of(plot_data)', 'summ$x_pos <- x_of(summ)');
     if (I.ptsShown) add('set.seed(jitter_seed)', 'plot_data$x_pt <- plot_data$x_pos + runif(nrow(plot_data), -1, 1) * 0.045 * spread');
-    if (!F) add('# Interaction test: the group:sub row matches the lab\'s F test (cell means vs additive model).', 'print(anova(lm(value ~ group * sub, data = plot_data)))');
+    if (!F) add('# Interaction test: the group:sub row matches the lab\'s F test (cell means vs additive model).', 'if (nlevels(droplevels(plot_data$group)) >= 2 && nlevels(droplevels(plot_data$sub)) >= 2) print(anova(lm(value ~ group * sub, data = plot_data)))');
     if (I.ptsShown) layers.push('  geom_point(data = plot_data, aes(x = x_pt, y = value, colour = sub), size = point_mm * 0.75, alpha = min(0.45, point_alpha), stroke = 0)');
     layers.push('  geom_errorbar(data = filter(summ, hi > lo), aes(x = x_pos, ymin = lo, ymax = hi, colour = sub), width = 0.08, linewidth = lw(line_pt * 1.4))',
       '  geom_line(data = summ, aes(x = x_pos, y = center, colour = sub, group = sub), linewidth = lw(line_pt * 2.2), linetype = mean_linetype, alpha = mean_alpha)',
@@ -3032,7 +3128,7 @@ function rScript(C, embed) {
       '  data.frame(grid, fit = pr$fit, lo = pr$fit - half, hi = pr$fit + half)', '}',
       'fit_lines <- plot_data %>% group_by(' + byFit + ') %>% filter(n() >= 3) %>% group_modify(~ fit_band(.x)) %>% ungroup()',
       'if (is.null(band_colour)) band_colour <- line_colour');
-    add('stat_text <- function(df, prefix = "") {', '  ct <- suppressWarnings(cor.test(df$x, df$y, method = method))',
+    add('stat_text <- function(df, prefix = "") {', '  if (nrow(df) < 3) return(paste0(prefix, "n = ", nrow(df), " (too few for r)"))', '  ct <- suppressWarnings(cor.test(df$x, df$y, method = method, exact = FALSE))',
       '  txt <- paste0(prefix, sym, " = ", sprintf("%.2f", ct$estimate))');
     if (fitOn) add('  f <- lm(y ~ x, data = df); b <- coef(f)', '  txt <- paste0(txt, ", R\\u00b2 = ", sprintf("%.2f", summary(f)$r.squared))');
     add('  txt <- paste0(txt, ", n = ", nrow(df), if (show_p) paste0(", ", fmt_p(ct$p.value)) else "")');
@@ -3040,7 +3136,7 @@ function rScript(C, embed) {
     add('  txt', '}');
     if (perGroup) add('stats_lab <- plot_data %>% group_by(' + P0 + ') %>%', '  group_modify(~ data.frame(label = paste(vapply(levels(droplevels(.x$group)), function(g) stat_text(.x[.x$group == g, ], paste0(g, ": ")), ""), collapse = "\\n"))) %>% ungroup()');
     else add('stats_lab <- plot_data %>% group_by(' + P0 + ') %>% group_modify(~ data.frame(label = stat_text(.x))) %>% ungroup()');
-    if (perGroup && !F) add('# Do the slopes differ between groups? (the lab\'s "Slopes differ?" test)', 'print(anova(lm(y ~ x + group, data = plot_data), lm(y ~ x * group, data = plot_data)))');
+    if (perGroup && !F) add('# Do the slopes differ between groups? (the lab\'s "Slopes differ?" test)', 'if (nlevels(droplevels(plot_data$group)) >= 2) print(anova(lm(y ~ x + group, data = plot_data), lm(y ~ x * group, data = plot_data)))');
     if (fitOn) layers.push(perGroup ? (S.bandSame !== false ? '  (if (show_band) geom_ribbon(data = fit_lines, aes(x = x, ymin = lo, ymax = hi, fill = group, group = group), alpha = band_alpha))' : '  (if (show_band) geom_ribbon(data = fit_lines, aes(x = x, ymin = lo, ymax = hi, group = group), fill = band_colour, alpha = band_alpha))')
       : '  (if (show_band) geom_ribbon(data = fit_lines, aes(x = x, ymin = lo, ymax = hi), fill = band_colour, alpha = band_alpha))');
     layers.push('  geom_point(data = plot_data, aes(x = x, y = y, colour = group' + (I.shp ? ', shape = group' : '') + '), size = point_mm, alpha = point_alpha, stroke = 0)');
@@ -3123,11 +3219,16 @@ function rScript(C, embed) {
       'cells <- cells %>% mutate(row = factor(vars[i], levels = rev(vars)), col = factor(vars[j], levels = vars),',
       '  label = ifelse(is.na(r) | !show_values, "", sub("^(-?)0\\\\.", "\\\\1.", sprintf("%.2f", r))),',
       '  label = ifelse(show_cell_n & !is.na(r), paste0(label, ifelse(label == "", "", "\\n"), "n = ", n), label),',
-      '  ink = ifelse(!is.na(r) & abs(r) >= 0.7, "white", "black"))');
-    layers.push('  geom_tile(aes(x = col, y = row, fill = r), colour = "white", linewidth = lw(0.85))',
+      '  fill_r = if (strength_only) -abs(r) else r)',
+      '# Text color: black on light cells, white on dark ones',
+      'heat_pal <- scales::gradient_n_pal(heat_colors)',
+      'cell_fill <- ifelse(is.na(cells$fill_r), "#E6E6E6", heat_pal((pmax(-1, pmin(1, cells$fill_r)) + 1) / 2))',
+      'cell_lum <- apply(grDevices::col2rgb(cell_fill) / 255, 2, function(v) sum(ifelse(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055)^2.4) * c(0.2126, 0.7152, 0.0722)))',
+      'cells$ink <- ifelse(cell_lum > 0.3, "black", "white")');
+    layers.push('  geom_tile(aes(x = col, y = row, fill = fill_r), colour = "white", linewidth = lw(0.85))',
       '  geom_text(aes(x = col, y = row, label = label, colour = ink), size = small_pt / .pt, family = font_family, lineheight = 0.9)',
       '  scale_colour_identity()',
-      '  scale_fill_gradientn(colours = c("#2166AC", "#67A9CF", "#D1E5F0", "#F7F7F7", "#FDDBC7", "#EF8A62", "#B2182B"), limits = c(-1, 1),\n                       breaks = c(-1, -0.5, 0, 0.5, 1), na.value = "#E6E6E6", name = ' + (S.corr === 'spearman' ? '"\\u03c1"' : '"r"') + ')',
+      '  scale_fill_gradientn(colours = heat_colors, limits = c(-1, 1),\n                       breaks = c(-1, -0.5, 0, 0.5, 1), na.value = "#E6E6E6", name = ' + (S.corr === 'spearman' ? '"\\u03c1"' : '"r"') + ')',
       '  coord_fixed()');
   }
   function statsLayer() {
@@ -3139,7 +3240,7 @@ function rScript(C, embed) {
   // ---- plot
   add('', '# ---- 4. Plot ---------------------------------------------------------------------------------');
   add('p <- ggplot(' + (fam === 'heat' ? 'cells' : '') + ') +\n' + layers.join(' +\n'));
-  if (I.shp && fam !== 'heat' && !C.mod) add('p <- p + scale_shape_manual(values = rep_len(c(16, 17, 15, 18, 25), nlevels(plot_data$' + (fam === 'group' ? cv : 'group') + ')))');
+  if (I.shp && fam !== 'heat' && !C.mod) add('p <- p + scale_shape_manual(values = rep_len(c(16, 17, 15, 18), nlevels(plot_data$' + (fam === 'group' ? cv : 'group') + ')))');
   if (I.catX) {
     var catVar = fam === 'long' ? 'time' : 'group';
     add('x_labels <- levels(plot_data$' + catVar + ')',
@@ -3247,7 +3348,9 @@ function pyScript(C, embed) {
   if (t === 'dens') add('x_from, x_to = ' + (C.xAxis ? pn(C.xAxis.lo) + ', ' + pn(C.xAxis.hi) : 'None, None') + '   # range the curves are drawn over (None = data range +/- 2.5 bandwidths)');
   if (fam === 'ba') add('decimals = ' + C.dec);
   if (fam === 'heat') add('vars = {' + C.vars.map(function (v) { return jq(v.col) + ': ' + jq(v.label); }).join(', ') + '}   # column: label',
-    'method = ' + jq(S.corr), 'lower_only = ' + pb(S.hTri !== 'full'), 'show_values = ' + pb(!!S.hVals), 'show_cell_n = ' + pb(!!S.hN));
+    'method = ' + jq(S.corr), 'lower_only = ' + pb(S.hTri !== 'full'), 'show_values = ' + pb(!!S.hVals), 'show_cell_n = ' + pb(!!S.hN),
+    'heat_colors = [' + heatStops().map(jq).join(', ') + ']   # color scale from r = -1 to +1' + (heatEnds().kind === 'rdbu' ? ' (RdBu)' : ''),
+    'strength_only = ' + pb(heatEnds().kind === 'mag') + '   # True: darkness shows |r| only (greyscale palette)');
   add('# Axis ranges and ticks copied from the lab (None = let matplotlib choose).',
     'y_range = ' + (C.yAxis && fam !== 'heat' ? '(' + pn(C.yAxis.lo) + ', ' + pn(C.yAxis.hi) + ')' : 'None') + '; y_ticks = ' + (C.yAxis && fam !== 'heat' ? pnums(C.yAxis.ticks) : 'None') + '; y_dec = ' + (C.yAxis ? C.yAxis.dec : 0),
     'x_range = ' + (!I.catX && C.xAxis && fam !== 'heat' ? '(' + pn(C.xAxis.lo) + ', ' + pn(C.xAxis.hi) + ')' : 'None') + '; x_ticks = ' + (!I.catX && C.xAxis && fam !== 'heat' ? pnums(C.xAxis.ticks) : 'None') + '; x_dec = ' + (C.xAxis ? C.xAxis.dec : 0));
@@ -3322,7 +3425,7 @@ function pyScript(C, embed) {
       '    stats_text(ax, interaction_text(d))', '    labels = list(group_levels)', '    if show_n:', '        n = d.groupby("group", observed=False).size()', '        labels = [f"{g}\\nn = {n.get(g, 0)}" for g in group_levels]',
       '    ax.set_xticks(range(1, len(group_levels) + 1), labels)', '    ax.set_xlim(0.5, len(group_levels) + 0.5)', '',
       'def interaction_text(d):', '    """F test of the group x sub interaction: cell-means model vs additive model (as in the lab)."""', '    y = d["value"].to_numpy(dtype=float)',
-      '    A = pd.get_dummies(d["group"], drop_first=True, dtype=float).to_numpy()', '    B = pd.get_dummies(d["sub"], drop_first=True, dtype=float).to_numpy()',
+      '    A = pd.get_dummies(d["group"], drop_first=True, dtype=float).to_numpy()', '    B = pd.get_dummies(d["sub"], drop_first=True, dtype=float).to_numpy()', '    if A.shape[1] == 0 or B.shape[1] == 0:', '        return ""',
       '    X0 = np.column_stack([np.ones(len(y)), A, B])', '    AB = np.column_stack([A[:, i] * B[:, j] for i in range(A.shape[1]) for j in range(B.shape[1])])', '    X1 = np.column_stack([X0, AB])',
       '    rss = lambda X: np.sum((y - X @ np.linalg.lstsq(X, y, rcond=None)[0]) ** 2)', '    p0, p1 = np.linalg.matrix_rank(X0), np.linalg.matrix_rank(X1)',
       '    df1, df2 = p1 - p0, len(y) - p1', '    if df1 < 1 or df2 < 1:', '        return ""', '    F = ((rss(X0) - rss(X1)) / df1) / (rss(X1) / df2)',
@@ -3410,15 +3513,18 @@ function pyScript(C, embed) {
       '    ok = X.notna().astype(int)', '    nn = ok.T @ ok   # pairwise n', '    k = len(cols)',
       '    rows_i = list(range(1, k)) if lower_only else list(range(k))', '    cols_j = list(range(k - 1)) if lower_only else list(range(k))',
       '    for ri, i in enumerate(rows_i):', '        for ci, j in enumerate(cols_j):', '            if lower_only and j >= i:', '                continue',
-      '            val = np.nan if i == j else r.iat[i, j]', '            face = "#E6E6E6" if np.isnan(val) else HEAT_CMAP((val + 1) / 2)',
+      '            val = np.nan if i == j else r.iat[i, j]', '            shown = -abs(val) if strength_only else val',
+      '            face = "#E6E6E6" if np.isnan(val) else HEAT_CMAP((shown + 1) / 2)',
       '            ax.add_patch(Rectangle((ci, ri), 1, 1, facecolor=face, edgecolor="white", linewidth=0.85))',
       '            txt = [] if np.isnan(val) else ([f"{val:.2f}".replace("0.", ".", 1)] if show_values else []) + ([f"n = {nn.iat[i, j]}"] if show_cell_n else [])',
-      '            if txt:', '                ax.text(ci + 0.5, ri + 0.5, "\\n".join(txt), ha="center", va="center", fontsize=small_pt,', '                        color="white" if abs(val) >= 0.7 else "black")',
+      '            if txt:', '                ax.text(ci + 0.5, ri + 0.5, "\\n".join(txt), ha="center", va="center", fontsize=small_pt,', '                        color="black" if luminance(face) > 0.3 else "white")',
       '    ax.set_xlim(0, len(cols_j))', '    ax.set_ylim(len(rows_i), 0)', '    ax.set_aspect("equal")',
       '    ax.set_xticks([c + 0.5 for c in range(len(cols_j))], [vars[cols[j]] for j in cols_j], rotation=45, ha="right")',
       '    ax.set_yticks([c + 0.5 for c in range(len(rows_i))], [vars[cols[i]] for i in rows_i])',
       '    for side in ax.spines.values():', '        side.set_visible(False)', '    ax.tick_params(length=0)', '',
-      'HEAT_CMAP = LinearSegmentedColormap.from_list("div", ["#2166AC", "#67A9CF", "#D1E5F0", "#F7F7F7", "#FDDBC7", "#EF8A62", "#B2182B"])');
+      'HEAT_CMAP = LinearSegmentedColormap.from_list("heat", heat_colors)', '',
+      'def luminance(c):', '    """Relative luminance, to pick black or white text."""', '    rgb = np.array(to_rgba(c)[:3])',
+      '    rgb = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)', '    return float(rgb @ [0.2126, 0.7152, 0.0722])');
   }
   // legend handles
   add('', '', 'def legend_handles():');
@@ -3447,7 +3553,7 @@ function pyScript(C, embed) {
     '    if x_range:', '        ax.set_xlim(*x_range)', '        ax.set_xticks(x_ticks)', '        ax.xaxis.set_major_formatter(FormatStrFormatter(f"%.{x_dec}f"))');
   add('', '', '# ---- 5. Figure ---------------------------------------------------------------------------------',
     'plt.rcParams.update({"font.family": [font_family, "DejaVu Sans"], "font.size": font_pt, "axes.linewidth": axis_pt,',
-    '                     "axes.labelsize": font_pt, "svg.fonttype": "none", "pdf.fonttype": 42})');
+    '                     "axes.labelsize": font_pt, "svg.fonttype": "none", "pdf.fonttype": 42, "text.parse_math": False})');
   if (F) add('n_cols = ' + C.facet.cols, 'n_rows = -(-len(panel_levels) // n_cols)',
     'fig, axes = plt.subplots(n_rows, n_cols, figsize=(fig_width_mm * MM, fig_height_mm * MM), squeeze=False, layout="constrained",',
     '                         sharex=' + pb(C.facet.shared && fam !== 'heat') + ', sharey=' + pb(C.facet.shared && fam !== 'heat') + ')',
